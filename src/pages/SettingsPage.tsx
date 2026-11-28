@@ -1,8 +1,9 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronRight, ShieldCheck, Download, ExternalLink, Cloud, KeyRound, LogOut, RefreshCw, Trash2, Upload, Wallet } from 'lucide-react'
+import { ChevronRight, ClipboardPaste, ShieldCheck, Download, ExternalLink, Cloud, KeyRound, LogOut, RefreshCw, Trash2, Upload, Wallet } from 'lucide-react'
 import { UNITS } from '../../shared/schema.js'
 import { toast, useCatalog, useUser } from '../lib/store'
+import { cleanToken, tokenCreateUrl } from '../lib/github'
 import { ingredientName } from '../lib/describe'
 import type { Recipe } from '../lib/types'
 import { Combobox } from '../components/Combobox'
@@ -36,15 +37,33 @@ function GitHubCard() {
   const lastSync = useUser((s) => s.lastSync)
   const [token, setToken] = useState('')
   const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [admin, setAdmin] = useState(false)
+  const canPaste = typeof navigator !== 'undefined' && !!navigator.clipboard?.readText
+
+  const paste = async () => {
+    try {
+      setToken(await navigator.clipboard.readText())
+      setError(null)
+    } catch {
+      setError('Pano okunamadı. Kutucuğa uzun basıp "Yapıştır"ı seç.')
+    }
+  }
 
   const connect = async () => {
+    const t = cleanToken(token)
+    if (!/^(ghp_|github_pat_|gho_)[A-Za-z0-9_]{20,}$/.test(t)) {
+      setError('Bu bir GitHub anahtarına benzemiyor. "ghp_" veya "github_pat_" ile başlayan yazının tamamını kopyaladığından emin ol.')
+      return
+    }
     setBusy(true)
+    setError(null)
     try {
-      await login(token.trim())
+      await login(t)
       setToken('')
       toast('success', 'GitHub hesabı bağlandı, tarifler senkronize edildi.')
     } catch (e) {
-      toast('error', (e as Error).message)
+      setError((e as Error).message)
     } finally {
       setBusy(false)
     }
@@ -77,35 +96,100 @@ function GitHubCard() {
           </div>
         </div>
       ) : (
-        <div className="mt-2 space-y-4">
+        <div className="mt-2 space-y-5">
           <p className="text-sm text-stone-600 dark:text-stone-400">
-            Kişisel tariflerin ve ayarların GitHub hesabındaki <strong>gizli bir Gist</strong> içinde saklanır. Böylece her cihazdan erişebilir ve
-            bağlantıyla paylaşabilirsin. Bunun için bir <em>kişisel erişim token'ı</em> gerekir:
+            Tariflerin GitHub hesabındaki <strong>gizli bir Gist</strong>'te saklanır. Böylece telefon ve bilgisayardan aynı tariflere ulaşır,
+            bağlantıyla paylaşabilirsin. Bağlanmak için GitHub'dan bir <strong>anahtar (token)</strong> alman gerekiyor; 1 dakika sürer.
           </p>
-          <ol className="list-inside list-decimal space-y-1 text-sm text-stone-600 dark:text-stone-400">
-            <li>
-              <a className="font-medium text-brand-700 underline dark:text-brand-300" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">
-                Fine-grained token oluştur
-              </a>{' '}
-              sayfasını aç.
+
+          <ol className="space-y-4">
+            <li className="flex gap-3">
+              <StepNo n={1} />
+              <div className="min-w-0 flex-1 space-y-2">
+                <p className="text-sm font-medium">GitHub'da anahtar oluştur</p>
+                <a href={tokenCreateUrl(admin)} target="_blank" rel="noreferrer" className="block">
+                  <Button variant="secondary" className="w-full sm:w-auto" icon={<ExternalLink size={16} />}>
+                    GitHub'da token oluştur
+                  </Button>
+                </a>
+                <p className="text-xs leading-relaxed text-stone-500">
+                  Açılan sayfada GitHub şifreni sorabilir. İzinler hazır işaretli gelir; sadece <strong>Expiration</strong> (süre) seç
+                  (ör. 90 gün veya "No expiration") ve en alttaki yeşil <strong>Generate token</strong> düğmesine bas.
+                </p>
+                <label className="flex items-start gap-2 text-xs text-stone-500">
+                  <input type="checkbox" className="mt-0.5 accent-brand-600" checked={admin} onChange={(e) => setAdmin(e.target.checked)} />
+                  <span>Öneri onaylayan yöneticiyim (uygulamadan onay/ret yapabilmek için ek "public_repo" izni ekler)</span>
+                </label>
+              </div>
             </li>
-            <li><strong>Account permissions → Gists</strong> iznini <strong>Read and write</strong> yap.</li>
-            <li>(Sadece yöneticiler) Repository access'te bu depoyu seçip <strong>Issues: Read and write</strong> ver.</li>
-            <li>Oluşan token'ı aşağıya yapıştır.</li>
+            <li className="flex gap-3">
+              <StepNo n={2} />
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium">Oluşan anahtarı kopyala</p>
+                <p className="mt-1 text-xs text-stone-500">
+                  <code className="rounded bg-stone-100 px-1 dark:bg-stone-800">ghp_</code> ile başlayan uzun yazının yanındaki kopyala simgesine bas.
+                  GitHub bu yazıyı sadece bir kez gösterir.
+                </p>
+              </div>
+            </li>
+            <li className="flex gap-3">
+              <StepNo n={3} />
+              <div className="min-w-0 flex-1 space-y-2">
+                <p className="text-sm font-medium">Buraya yapıştır ve bağlan</p>
+                <div className="relative">
+                  <KeyRound size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+                  <Input
+                    className="pl-9 pr-24 font-mono"
+                    value={token}
+                    onChange={(e) => { setToken(e.target.value); setError(null) }}
+                    placeholder="ghp_…"
+                    autoComplete="off"
+                    autoCapitalize="off"
+                    autoCorrect="off"
+                    spellCheck={false}
+                  />
+                  {canPaste && (
+                    <button
+                      type="button"
+                      onClick={paste}
+                      className="absolute right-1.5 top-1/2 inline-flex -translate-y-1/2 items-center gap-1 rounded-lg bg-stone-100 px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-200"
+                    >
+                      <ClipboardPaste size={13} /> Yapıştır
+                    </button>
+                  )}
+                </div>
+                {error && (
+                  <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-300">{error}</p>
+                )}
+                <Button size="lg" className="w-full sm:w-auto" onClick={connect} disabled={!cleanToken(token) || busy} icon={busy ? <Spinner /> : <Cloud size={18} />}>
+                  {busy ? 'Bağlanıyor…' : 'Bağlan'}
+                </Button>
+              </div>
+            </li>
           </ol>
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <div className="relative flex-1">
-              <KeyRound size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
-              <Input type="password" className="pl-9" value={token} onChange={(e) => setToken(e.target.value)} placeholder="github_pat_…" autoComplete="off" />
-            </div>
-            <Button onClick={connect} disabled={!token.trim() || busy} icon={busy ? <Spinner /> : <Cloud size={16} />}>Bağlan</Button>
-          </div>
+
           <p className="text-xs text-stone-500">
-            Token yalnızca bu tarayıcıda saklanır ve sadece api.github.com'a gönderilir. Ortak bir bilgisayarda işin bitince bağlantıyı kes.
+            Anahtar yalnızca bu cihazda saklanır ve sadece GitHub'a gönderilir. Her cihazda bir kez bağlanman yeterli; aynı anahtarı
+            telefonda ve bilgisayarda kullanabilirsin. Ortak bir bilgisayarda işin bitince bağlantıyı kes.
           </p>
+          <details className="text-xs text-stone-500">
+            <summary className="cursor-pointer font-medium">Fine-grained token kullanmak istiyorum</summary>
+            <p className="mt-2 leading-relaxed">
+              <a className="underline" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">Fine-grained token sayfasında</a>{' '}
+              <strong>Permissions → Account → Gists</strong> iznini <strong>Read and write</strong> yap. Yöneticiysen{' '}
+              <strong>Repository access → Only select repositories → Tabular_Recipes</strong> seçip{' '}
+              <strong>Permissions → Repositories → Issues: Read and write</strong> ekle.
+            </p>
+          </details>
         </div>
       )}
     </Card>
+  )
+}
+
+function StepNo({ n }: { n: number }) {
+  return (
+    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white">{n}</span>
   )
 }
 

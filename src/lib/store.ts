@@ -218,6 +218,8 @@ export const useUser = create<UserState>()(
 
         login: async (token) => {
           const user = await getUser(token)
+          if (user.scopes && !user.scopes.includes('gist'))
+            throw new Error('Bu token\'da "gist" izni işaretlenmemiş. "Token oluştur" düğmesiyle izinleri hazır gelen yeni bir token oluştur.')
           const gist = await findOrCreateGist(token)
           set({ auth: { token, login: user.login, avatar: user.avatar_url, gistId: gist.id } })
           await get().sync()

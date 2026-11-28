@@ -43,10 +43,52 @@ export interface Gist {
   files: Record<string, GistFile>
 }
 
-export const getUser = (token: string) => gh<{ login: string; avatar_url: string; name: string | null }>('/user', token)
+/** İzinleri önceden işaretlenmiş klasik token oluşturma sayfası. Kullanıcı sadece süreyi seçip "Generate token"a basar. */
+export function tokenCreateUrl(admin: boolean): string {
+  const scopes = admin ? 'gist,public_repo' : 'gist'
+  return `https://github.com/settings/tokens/new?scopes=${scopes}&description=${encodeURIComponent('Tabular Tarifler')}`
+}
+
+/** Yapıştırılan metni temizler (boşluk, satır sonu, tırnak, "Bearer " öneki). */
+export function cleanToken(raw: string): string {
+  return raw.replace(/^\s*(bearer|token)\s+/i, '').replace(/["'\s\u200B-\u200D\uFEFF]/g, '')
+}
+
+export interface GitHubUser {
+  login: string
+  avatar_url: string
+  name: string | null
+  /** Klasik token izinleri (fine-grained token'larda null) */
+  scopes: string[] | null
+}
+
+export async function getUser(token: string): Promise<GitHubUser> {
+  let res: Response
+  try {
+    res = await fetch(`${API}/user`, { headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` } })
+  } catch {
+    throw new GitHubError(0, 'GitHub\'a ulaşılamadı. İnternet bağlantını kontrol et.')
+  }
+  if (res.status === 401)
+    throw new GitHubError(401, 'GitHub bu token\'ı tanımadı. Kopyalarken eksik kalmış ya da token silinmiş/süresi dolmuş olabilir. Token\'ı yeniden kopyalayıp dene.')
+  if (!res.ok) throw new GitHubError(res.status, `GitHub hesabı okunamadı (HTTP ${res.status}).`)
+  const user = await res.json()
+  const header = res.headers.get('x-oauth-scopes')
+  return { ...user, scopes: header === null ? null : header.split(',').map((s) => s.trim()).filter(Boolean) }
+}
 
 /** Kullanıcının uygulamaya ait gizli Gist'ini bulur; yoksa oluşturur. */
 export async function findOrCreateGist(token: string): Promise<Gist> {
+  try {
+    return await findOrCreateGistInner(token)
+  } catch (e) {
+    if (e instanceof GitHubError && (e.status === 403 || e.status === 404))
+      throw new GitHubError(e.status, 'Token\'ın Gist izni yok. Token oluştururken "gist" kutusunun işaretli olduğundan emin ol (fine-grained token\'da: Account permissions → Gists → Read and write).')
+    throw e
+  }
+}
+
+async function findOrCreateGistInner(token: string): Promise<Gist> {
   for (let page = 1; page <= 10; page++) {
     const list = await gh<Gist[]>(`/gists?per_page=100&page=${page}`, token)
     const found = list.find((g) => g.description?.includes(GIST_MARKER))
