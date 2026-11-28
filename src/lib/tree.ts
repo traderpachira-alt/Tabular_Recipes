@@ -137,8 +137,52 @@ export function addStep(recipe: Recipe, step: Omit<RecipeStep, 'id'>): Recipe {
   return { ...recipe, steps: [...recipe.steps, { ...step, id, inputs }] }
 }
 
+/** Adımları dizide hedef adımdan hemen önceye ekler (yoksa sona). */
+function insertBeforeIndex(steps: RecipeStep[], step: RecipeStep, beforeId: string | undefined): RecipeStep[] {
+  const idx = beforeId ? steps.findIndex((s) => s.id === beforeId) : -1
+  return idx < 0 ? [...steps, step] : [...steps.slice(0, idx), step, ...steps.slice(idx)]
+}
+
+/**
+ * Bir düğümün (malzeme veya adım) SONRASINA yeni adım ekler:
+ * düğüm yeni adımın girdisi olur, yeni adım da düğümün eski üst adımına girer.
+ * ör. Karıştır → [Buzdolabında beklet] → Fırında pişir
+ */
+export function insertStepAfter(recipe: Recipe, nodeId: string, step: Omit<RecipeStep, 'id' | 'inputs'>): Recipe {
+  const id = newId('s', allNodeIds(recipe))
+  const parent = recipe.steps.find((s) => s.inputs.includes(nodeId))
+  const steps = recipe.steps.map((s) => (s === parent ? { ...s, inputs: s.inputs.map((i) => (i === nodeId ? id : i)) } : s))
+  return { ...recipe, steps: insertBeforeIndex(steps, { ...step, id, inputs: [nodeId] }, parent?.id) }
+}
+
+/**
+ * Bir adımın ÖNCESİNE yeni adım ekler: adımın seçilen girdileri önce yeni adımda işlenir,
+ * sonucu adımın girdisi olur. Tüm girdiler seçilirse adımın hemen öncesine bir işlem eklenmiş olur.
+ */
+export function insertStepBefore(recipe: Recipe, stepId: string, inputIds: string[], step: Omit<RecipeStep, 'id' | 'inputs'>): Recipe {
+  const target = recipe.steps.find((s) => s.id === stepId)
+  if (!target) throw new Error('Adım bulunamadı')
+  const chosen = target.inputs.filter((i) => inputIds.includes(i))
+  if (chosen.length === 0) throw new Error('En az bir girdi seçilmeli')
+  const id = newId('s', allNodeIds(recipe))
+  const firstIdx = target.inputs.indexOf(chosen[0])
+  const remaining = target.inputs.filter((i) => !chosen.includes(i))
+  const newInputs = [...remaining.slice(0, firstIdx), id, ...remaining.slice(firstIdx)]
+  const steps = recipe.steps.map((s) => (s.id === stepId ? { ...s, inputs: newInputs } : s))
+  return { ...recipe, steps: insertBeforeIndex(steps, { ...step, id, inputs: chosen }, stepId) }
+}
+
 export function updateStep(recipe: Recipe, id: string, patch: Partial<Omit<RecipeStep, 'id' | 'inputs'>>): Recipe {
-  return { ...recipe, steps: recipe.steps.map((s) => (s.id === id ? { ...s, ...patch } : s)) }
+  return {
+    ...recipe,
+    steps: recipe.steps.map((s) => {
+      if (s.id !== id) return s
+      const merged = { ...s, ...patch }
+      // undefined verilen alanları tamamen kaldır (ör. kaldırılan ek işlemler)
+      for (const k of Object.keys(patch) as (keyof typeof patch)[]) if (patch[k] === undefined) delete merged[k]
+      return merged
+    }),
+  }
 }
 
 /** Adımı siler; girdileri, adımın yerine üst adıma (varsa) aktarılır. Ağaç bütünlüğü korunur. */

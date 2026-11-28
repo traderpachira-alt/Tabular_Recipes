@@ -43,15 +43,21 @@ export interface RecipeIngredient {
   note?: string
 }
 
-/** Ağacın iç düğümü: girdileri (malzeme satırları veya önceki adımlar) birleştiren işlem */
-export interface RecipeStep {
-  id: string
+/** Tek bir işlem: teknik + ayarları */
+export interface StepAction {
   techniqueId: string
-  inputs: string[]
   tempC?: number | null
   durationMin?: number | null
   heat?: HeatLevel | null
   note?: string
+}
+
+/** Ağacın iç düğümü: girdileri (malzeme satırları veya önceki adımlar) birleştiren işlem */
+export interface RecipeStep extends StepAction {
+  id: string
+  inputs: string[]
+  /** Aynı hücrede, ilk işlemden sonra sırayla yapılan ek işlemler (ör. Şekil ver → Fırında pişir) */
+  then?: StepAction[]
 }
 
 export interface Recipe {

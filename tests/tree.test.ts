@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { addStep, computeLayout, getRoots, isComplete, layoutRows, removeIngredient, removeStep } from '../src/lib/tree'
+import { addStep, computeLayout, getRoots, insertStepAfter, insertStepBefore, isComplete, layoutRows, removeIngredient, removeStep, updateStep } from '../src/lib/tree'
+import { validateRecipe } from '../shared/schema.js'
 import type { Recipe } from '../src/lib/types'
 import recipes from '../public/data/recipes.json'
 
@@ -84,5 +85,65 @@ describe('tabular yerleşim', () => {
     expect(layout.cols).toBe(2)
     const c = layout.cells.find((x) => x.nodeId === 'c')!
     expect(c).toMatchObject({ col: 0, colSpan: 2, isRoot: true })
+  })
+})
+
+describe('araya adım ekleme', () => {
+  const full = () => {
+    let r = addStep(base(), { techniqueId: 'karistir', inputs: ['a', 'b', 'c'] })
+    r = addStep(r, { techniqueId: 'firinda-pisir', inputs: [r.steps[0].id], tempC: 180 })
+    return r
+  }
+
+  it('adımın sonrasına ekler (Karıştır → Beklet → Pişir)', () => {
+    let r = full()
+    const [mix, bake] = r.steps
+    r = insertStepAfter(r, mix.id, { techniqueId: 'buzdolabinda-beklet', durationMin: 40 })
+    const rest = r.steps.find((s) => s.techniqueId === 'buzdolabinda-beklet')!
+    expect(rest.inputs).toEqual([mix.id])
+    expect(r.steps.find((s) => s.id === bake.id)!.inputs).toEqual([rest.id])
+    expect(r.steps.map((s) => s.techniqueId)).toEqual(['karistir', 'buzdolabinda-beklet', 'firinda-pisir'])
+    expect(isComplete(r)).toBe(true)
+    expect(validateRecipe(r)).toEqual([])
+  })
+
+  it('son adımın sonrasına ekler', () => {
+    let r = full()
+    r = insertStepAfter(r, r.steps[1].id, { techniqueId: 'dinlendir' })
+    expect(getRoots(r)).toEqual([r.steps[2].id])
+    expect(validateRecipe(r)).toEqual([])
+  })
+
+  it('malzemenin sonrasına ekler (malzeme önce ayrıca işlenir)', () => {
+    let r = full()
+    r = insertStepAfter(r, 'c', { techniqueId: 'ele' })
+    const sift = r.steps.find((s) => s.techniqueId === 'ele')!
+    expect(r.steps.find((s) => s.techniqueId === 'karistir')!.inputs).toEqual(['a', 'b', sift.id])
+    expect(r.steps.indexOf(sift)).toBeLessThan(r.steps.findIndex((s) => s.techniqueId === 'karistir'))
+    expect(validateRecipe(r)).toEqual([])
+  })
+
+  it('adımın öncesine, girdilerin bir kısmıyla ekler', () => {
+    let r = full()
+    const mix = r.steps[0]
+    r = insertStepBefore(r, mix.id, ['a', 'b'], { techniqueId: 'cirp' })
+    const whisk = r.steps.find((s) => s.techniqueId === 'cirp')!
+    expect(whisk.inputs).toEqual(['a', 'b'])
+    expect(r.steps.find((s) => s.id === mix.id)!.inputs).toEqual([whisk.id, 'c'])
+    expect(validateRecipe(r)).toEqual([])
+    // yerleşim hâlâ boşluksuz
+    const layout = computeLayout(r)
+    expect(layout.cells.reduce((n, c) => n + c.rowSpan * c.colSpan, 0)).toBe(layout.rows * layout.cols)
+  })
+
+  it('ek işlemler (then) doğrulanır ve updateStep ile kaldırılabilir', () => {
+    let r = full()
+    const bake = r.steps[1]
+    r = updateStep(r, bake.id, { techniqueId: 'sekil-ver', then: [{ techniqueId: 'firinda-pisir', tempC: 180, durationMin: 20 }] })
+    expect(validateRecipe(r)).toEqual([])
+    expect(validateRecipe({ ...r, steps: r.steps.map((s) => ({ ...s, then: [{ techniqueId: 'yok' }] })) }, { ingredients: new Set(['yumurta', 'toz-seker', 'bugday-unu']), techniques: new Set(['karistir', 'sekil-ver']) }))
+      .toContain('Arşivde olmayan teknik: yok')
+    r = updateStep(r, bake.id, { then: undefined })
+    expect('then' in r.steps[1]).toBe(false)
   })
 })

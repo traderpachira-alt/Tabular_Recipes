@@ -186,6 +186,18 @@ export function validateRecipe(r, catalog) {
     if (!optNum(s.durationMin, 0, 100000)) e.push(`Adım ${s.id}: süre geçersiz`)
     if (s.heat !== undefined && s.heat !== null && !(s.heat in HEAT_LEVELS)) e.push(`Adım ${s.id}: geçersiz ateş seviyesi`)
     if (!optStr(s.note, 200)) e.push(`Adım ${s.id}: not en fazla 200 karakter`)
+    if (s.then !== undefined) {
+      if (!Array.isArray(s.then) || s.then.length > 5) e.push(`Adım ${s.id}: en fazla 5 ek işlem olabilir`)
+      else
+        for (const a of s.then) {
+          if (!isObj(a) || !ID_RE.test(a.techniqueId ?? '')) { e.push(`Adım ${s.id}: geçersiz ek işlem`); continue }
+          if (catalog && !catalog.techniques.has(a.techniqueId)) e.push(`Arşivde olmayan teknik: ${a.techniqueId}`)
+          if (!optNum(a.tempC, -50, 400)) e.push(`Adım ${s.id}: ek işlem sıcaklığı geçersiz`)
+          if (!optNum(a.durationMin, 0, 100000)) e.push(`Adım ${s.id}: ek işlem süresi geçersiz`)
+          if (a.heat !== undefined && a.heat !== null && !(a.heat in HEAT_LEVELS)) e.push(`Adım ${s.id}: geçersiz ateş seviyesi`)
+          if (!optStr(a.note, 200)) e.push(`Adım ${s.id}: not en fazla 200 karakter`)
+        }
+    }
     known.set(s.id, 'step')
   }
   return e

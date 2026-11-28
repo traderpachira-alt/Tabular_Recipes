@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Flame, Plus, Thermometer, Timer } from 'lucide-react'
+import { ArrowDown, Flame, Plus, Thermometer, Timer, Trash2 } from 'lucide-react'
 import { TECHNIQUE_KINDS, UNITS } from '../../shared/schema.js'
 import { UNIT_GROUPS } from '../lib/units'
 import { HEAT_LEVELS, kindStyles } from '../lib/describe'
-import type { Catalog, HeatLevel, RecipeIngredient, RecipeStep, TechniqueKind } from '../lib/types'
+import type { Catalog, HeatLevel, RecipeIngredient, RecipeStep, StepAction, TechniqueKind } from '../lib/types'
 import { Combobox, type ComboItem } from './Combobox'
 import { NewIngredientDialog, NewTechniqueDialog } from './CatalogDialogs'
 import { Button, Field, Input, Select, cx } from './ui'
@@ -157,9 +157,44 @@ export function IngredientLineForm({
   )
 }
 
-export type StepFields = Pick<RecipeStep, 'techniqueId' | 'tempC' | 'durationMin' | 'heat' | 'note'>
+export type StepFields = Pick<RecipeStep, 'techniqueId' | 'tempC' | 'durationMin' | 'heat' | 'note' | 'then'>
 
-/** Teknik seçimi (türe göre çoktan seçmeli + arama) ve adım ayarları. */
+interface ActionState {
+  key: number
+  techniqueId: string | null
+  tempC: string
+  durationMin: string
+  heat: HeatLevel | null
+  note: string
+}
+
+let actionKey = 0
+const toState = (a?: Partial<StepAction>): ActionState => ({
+  key: ++actionKey,
+  techniqueId: a?.techniqueId ?? null,
+  tempC: a?.tempC?.toString() ?? '',
+  durationMin: a?.durationMin?.toString() ?? '',
+  heat: a?.heat ?? null,
+  note: a?.note ?? '',
+})
+
+function toAction(a: ActionState, catalog: Catalog): StepAction | null {
+  if (!a.techniqueId) return null
+  const params = catalog.techniques.get(a.techniqueId)?.params ?? []
+  const n = (v: string) => (v.trim() === '' ? undefined : Number(v.replace(',', '.')))
+  return {
+    techniqueId: a.techniqueId,
+    ...(params.includes('temp') && n(a.tempC) !== undefined ? { tempC: n(a.tempC) } : {}),
+    ...(params.includes('duration') && n(a.durationMin) !== undefined ? { durationMin: n(a.durationMin) } : {}),
+    ...(params.includes('heat') && a.heat ? { heat: a.heat } : {}),
+    ...(a.note.trim() ? { note: a.note.trim() } : {}),
+  }
+}
+
+/**
+ * Adım formu: ana işlem (türe göre çoktan seçmeli + arama) ve isteğe bağlı olarak
+ * aynı hücrede sırayla yapılan ek işlemler (ör. Şekil ver → Fırında pişir).
+ */
 export function StepForm({
   catalog,
   initial,
@@ -177,13 +212,74 @@ export function StepForm({
   disabledHint?: string
   secondary?: React.ReactNode
 }) {
-  const [techniqueId, setTechniqueId] = useState<string | null>(initial?.techniqueId ?? null)
-  const tech = techniqueId ? catalog.techniques.get(techniqueId) : undefined
+  const [actions, setActions] = useState<ActionState[]>(() => [toState(initial), ...(initial?.then ?? []).map(toState)])
+  const update = (i: number, patch: Partial<ActionState>) => setActions((list) => list.map((a, j) => (j === i ? { ...a, ...patch } : a)))
+
+  const submit = () => {
+    const built = actions.map((a) => toAction(a, catalog))
+    const [first, ...rest] = built
+    if (!first) return
+    const then = rest.filter((a): a is StepAction => !!a)
+    onSubmit({ ...first, then: then.length ? then : undefined })
+    if (!initial) setActions([toState()])
+  }
+
+  return (
+    <div className="space-y-4">
+      <ActionFields catalog={catalog} value={actions[0]} onChange={(p) => update(0, p)} full />
+
+      {actions.slice(1).map((a, idx) => (
+        <div key={a.key} className="rounded-xl bg-stone-50 p-3 ring-1 ring-stone-200 dark:bg-stone-800/40 dark:ring-stone-700">
+          <div className="mb-2 flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-stone-500">
+              <ArrowDown size={13} /> Ardından ({idx + 2}. işlem)
+            </span>
+            <button
+              type="button"
+              className="rounded-lg p-1 text-stone-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10"
+              onClick={() => setActions((list) => list.filter((x) => x.key !== a.key))}
+              aria-label="Ek işlemi kaldır"
+            >
+              <Trash2 size={15} />
+            </button>
+          </div>
+          <ActionFields catalog={catalog} value={a} onChange={(p) => update(idx + 1, p)} />
+        </div>
+      ))}
+
+      {actions.length < 6 && (
+        <button
+          type="button"
+          onClick={() => setActions((list) => [...list, toState()])}
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 hover:underline dark:text-brand-300"
+        >
+          <Plus size={15} /> Aynı adımda ardından başka işlem ekle
+        </button>
+      )}
+
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        {disabled && disabledHint && <span className="mr-auto text-xs text-stone-500">{disabledHint}</span>}
+        {secondary}
+        <Button onClick={submit} disabled={!actions[0].techniqueId || disabled}>{submitLabel}</Button>
+      </div>
+    </div>
+  )
+}
+
+/** Tek bir işlemin teknik seçimi ve ayarları. full: tür sekmeleri ve teknik düğmeleri de gösterilir. */
+function ActionFields({
+  catalog,
+  value,
+  onChange,
+  full,
+}: {
+  catalog: Catalog
+  value: ActionState
+  onChange: (patch: Partial<ActionState>) => void
+  full?: boolean
+}) {
+  const tech = value.techniqueId ? catalog.techniques.get(value.techniqueId) : undefined
   const [kind, setKind] = useState<TechniqueKind>(tech?.kind ?? 'hazirlik')
-  const [tempC, setTempC] = useState(initial?.tempC?.toString() ?? '')
-  const [durationMin, setDurationMin] = useState(initial?.durationMin?.toString() ?? '')
-  const [heat, setHeat] = useState<HeatLevel | null>(initial?.heat ?? null)
-  const [note, setNote] = useState(initial?.note ?? '')
   const [creating, setCreating] = useState<string | null>(null)
 
   useEffect(() => {
@@ -201,68 +297,52 @@ export function StepForm({
   const ofKind = all.filter((t) => t.kind === kind)
   const params = tech?.params ?? []
 
-  const submit = () => {
-    if (!techniqueId) return
-    const n = (s: string) => (s.trim() === '' ? undefined : Number(s.replace(',', '.')))
-    onSubmit({
-      techniqueId,
-      ...(params.includes('temp') && n(tempC) !== undefined ? { tempC: n(tempC) } : {}),
-      ...(params.includes('duration') && n(durationMin) !== undefined ? { durationMin: n(durationMin) } : {}),
-      ...(params.includes('heat') && heat ? { heat } : {}),
-      ...(note.trim() ? { note: note.trim() } : {}),
-    })
-    if (!initial) {
-      setTechniqueId(null)
-      setTempC('')
-      setDurationMin('')
-      setHeat(null)
-      setNote('')
-    }
-  }
-
   return (
     <div className="space-y-4">
       <div>
-        <div className="mb-2 flex flex-wrap gap-1.5">
-          {(Object.entries(TECHNIQUE_KINDS) as [TechniqueKind, { label: string }][]).map(([k, v]) => (
-            <button
-              key={k}
-              type="button"
-              onClick={() => setKind(k)}
-              className={cx(
-                'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition',
-                kind === k ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900' : 'bg-stone-100 text-stone-600 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300',
-              )}
-            >
-              <span className={cx('size-2 rounded-full', kindStyles[k].dot)} />
-              {v.label}
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {ofKind.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTechniqueId(t.id)}
-              className={cx(
-                'rounded-lg px-2.5 py-1 text-sm ring-1 ring-inset transition',
-                techniqueId === t.id
-                  ? 'bg-brand-600 text-white ring-brand-600'
-                  : 'bg-white text-stone-700 ring-stone-200 hover:ring-brand-300 dark:bg-stone-900 dark:text-stone-300 dark:ring-stone-700',
-              )}
-            >
-              {t.name}
-              {t.status === 'pending' && <span className="ml-1 inline-block size-1.5 rounded-full bg-amber-500 align-middle" />}
-            </button>
-          ))}
-        </div>
+        {full && (
+          <>
+            <div className="mb-2 flex flex-wrap gap-1.5">
+              {(Object.entries(TECHNIQUE_KINDS) as [TechniqueKind, { label: string }][]).map(([k, v]) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setKind(k)}
+                  className={cx(
+                    'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition',
+                    kind === k ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900' : 'bg-stone-100 text-stone-600 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300',
+                  )}
+                >
+                  <span className={cx('size-2 rounded-full', kindStyles[k].dot)} />
+                  {v.label}
+                </button>
+              ))}
+            </div>
+            <div className="mb-2 flex flex-wrap gap-1.5">
+              {ofKind.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => onChange({ techniqueId: t.id })}
+                  className={cx(
+                    'rounded-lg px-2.5 py-1 text-sm ring-1 ring-inset transition',
+                    value.techniqueId === t.id
+                      ? 'bg-brand-600 text-white ring-brand-600'
+                      : 'bg-white text-stone-700 ring-stone-200 hover:ring-brand-300 dark:bg-stone-900 dark:text-stone-300 dark:ring-stone-700',
+                  )}
+                >
+                  {t.name}
+                  {t.status === 'pending' && <span className="ml-1 inline-block size-1.5 rounded-full bg-amber-500 align-middle" />}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
         <Combobox
-          className="mt-2"
           items={items}
-          value={techniqueId}
-          onChange={setTechniqueId}
-          placeholder="veya tüm tekniklerde ara…"
+          value={value.techniqueId}
+          onChange={(id) => onChange({ techniqueId: id })}
+          placeholder={full ? 'veya tüm tekniklerde ara…' : 'Teknik seç…'}
           onCreate={(q) => setCreating(q)}
           createLabel={(q) => `"${q}" yeni teknik olarak ekle`}
         />
@@ -274,7 +354,7 @@ export function StepForm({
             <Field label="Sıcaklık (°C)">
               <div className="relative">
                 <Thermometer size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
-                <Input className="pl-9" inputMode="numeric" value={tempC} onChange={(e) => setTempC(e.target.value)} placeholder="180" />
+                <Input className="pl-9" inputMode="numeric" value={value.tempC} onChange={(e) => onChange({ tempC: e.target.value })} placeholder="180" />
               </div>
             </Field>
           )}
@@ -282,7 +362,7 @@ export function StepForm({
             <Field label="Süre (dakika)">
               <div className="relative">
                 <Timer size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
-                <Input className="pl-9" inputMode="numeric" value={durationMin} onChange={(e) => setDurationMin(e.target.value)} placeholder="10" />
+                <Input className="pl-9" inputMode="numeric" value={value.durationMin} onChange={(e) => onChange({ durationMin: e.target.value })} placeholder="10" />
               </div>
             </Field>
           )}
@@ -293,10 +373,10 @@ export function StepForm({
                   <button
                     key={k}
                     type="button"
-                    onClick={() => setHeat(heat === k ? null : k)}
+                    onClick={() => onChange({ heat: value.heat === k ? null : k })}
                     className={cx(
                       'inline-flex flex-1 items-center justify-center gap-1 rounded-lg px-2 py-2 text-xs font-medium ring-1 ring-inset',
-                      heat === k ? 'bg-brand-600 text-white ring-brand-600' : 'ring-stone-300 dark:ring-stone-700',
+                      value.heat === k ? 'bg-brand-600 text-white ring-brand-600' : 'ring-stone-300 dark:ring-stone-700',
                     )}
                   >
                     <Flame size={12} />
@@ -310,20 +390,14 @@ export function StepForm({
       )}
 
       <Field label="Not (isteğe bağlı)">
-        <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder="ör. Kenarları kızarana kadar" maxLength={200} />
+        <Input value={value.note} onChange={(e) => onChange({ note: e.target.value })} placeholder="ör. Kenarları kızarana kadar" maxLength={200} />
       </Field>
-
-      <div className="flex flex-wrap items-center justify-end gap-2">
-        {disabled && disabledHint && <span className="mr-auto text-xs text-stone-500">{disabledHint}</span>}
-        {secondary}
-        <Button onClick={submit} disabled={!techniqueId || disabled}>{submitLabel}</Button>
-      </div>
 
       <NewTechniqueDialog
         open={creating !== null}
         initialName={creating ?? ''}
         onClose={() => setCreating(null)}
-        onCreated={(t) => setTechniqueId(t.id)}
+        onCreated={(t) => onChange({ techniqueId: t.id })}
       />
     </div>
   )

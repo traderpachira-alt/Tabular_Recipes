@@ -215,7 +215,7 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
         document.body,
       )}
 
-      <div className="grid gap-6 md:grid-cols-2 print:hidden">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 print:hidden">
         <Card className="p-5">
           <h2 className="mb-4 flex items-center gap-2 font-semibold"><Flame size={17} className="text-brand-600" /> Besin değerleri <span className="text-sm font-normal text-stone-500">(1 porsiyon, yaklaşık)</span></h2>
           <div className="mb-4 flex items-baseline gap-2">

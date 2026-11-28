@@ -8,6 +8,7 @@ import {
   ClipboardList,
   GitMerge,
   ListChecks,
+  ListPlus,
   Pencil,
   Save,
   Table2,
@@ -18,7 +19,7 @@ import {
 } from 'lucide-react'
 import { RECIPE_CATEGORIES, slugify, validateRecipe } from '../../shared/schema.js'
 import { toast, useCatalog, useUser } from '../lib/store'
-import { addStep, getRoots, isComplete, newId, removeIngredient, removeStep, updateStep } from '../lib/tree'
+import { addStep, getRoots, insertStepAfter, insertStepBefore, isComplete, newId, removeIngredient, removeStep, updateStep } from '../lib/tree'
 import { lineQuantity, nodeSummary, stepDetails, techniqueName, ingredientName } from '../lib/describe'
 import type { Catalog, Recipe } from '../lib/types'
 import { IngredientLineForm, StepForm } from '../components/EditorForms'
@@ -254,6 +255,7 @@ const STAGES = [
 
 function Wizard({ draft, setDraft, catalog, errors, onSave }: EditorProps & { errors: string[]; onSave: () => void }) {
   const [stage, setStage] = useState(0)
+  const [insertAfter, setInsertAfter] = useState<string | null>(null)
   const roots = getRoots(draft)
   const [picked, setPicked] = useState<Set<string>>(new Set())
   const complete = isComplete(draft)
@@ -303,7 +305,7 @@ function Wizard({ draft, setDraft, catalog, errors, onSave }: EditorProps & { er
       )}
 
       {stage === 2 && (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
           <Card className="h-fit p-5 sm:p-6">
             {complete ? (
               <div className="flex flex-col items-center py-6 text-center">
@@ -368,7 +370,8 @@ function Wizard({ draft, setDraft, catalog, errors, onSave }: EditorProps & { er
                 <h3 className="mb-2 text-sm font-semibold">Eklenen adımlar</h3>
                 <ol className="space-y-1">
                   {draft.steps.map((s, i) => (
-                    <li key={s.id} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-stone-50 dark:hover:bg-stone-800/50">
+                    <li key={s.id}>
+                    <div className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-stone-50 dark:hover:bg-stone-800/50">
                       <span className="grid size-6 shrink-0 place-items-center rounded-full bg-stone-100 text-xs font-semibold dark:bg-stone-800">{i + 1}</span>
                       <span className="flex-1">
                         {nodeSummary(draft, s.id, catalog)}
@@ -382,6 +385,31 @@ function Wizard({ draft, setDraft, catalog, errors, onSave }: EditorProps & { er
                       >
                         <Undo2 size={15} />
                       </button>
+                      <button
+                        className={cx('rounded-lg p-1 hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-brand-500/10', insertAfter === s.id ? 'text-brand-600' : 'text-stone-400')}
+                        onClick={() => setInsertAfter(insertAfter === s.id ? null : s.id)}
+                        aria-label="Sonrasına adım ekle"
+                        title="Bu adımın sonrasına yeni adım ekle"
+                      >
+                        <ListPlus size={15} />
+                      </button>
+                    </div>
+                    {insertAfter === s.id && (
+                      <div className="mb-2 ml-8 mt-1 rounded-xl bg-stone-50 p-3 ring-1 ring-stone-200 dark:bg-stone-800/40 dark:ring-stone-700">
+                        <p className="mb-3 text-xs text-stone-500">
+                          <strong>{nodeSummary(draft, s.id, catalog)}</strong> sonrasına eklenecek işlem:
+                        </p>
+                        <StepForm
+                          catalog={catalog}
+                          submitLabel="Araya ekle"
+                          secondary={<Button variant="ghost" onClick={() => setInsertAfter(null)}>Vazgeç</Button>}
+                          onSubmit={(f) => {
+                            setDraft((d) => insertStepAfter(d, s.id, f))
+                            setInsertAfter(null)
+                          }}
+                        />
+                      </div>
+                    )}
                     </li>
                   ))}
                 </ol>
@@ -490,7 +518,7 @@ function TableEditor({ draft, setDraft, catalog }: EditorProps) {
         />
       </Card>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <Card className="p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm text-stone-500">
@@ -547,40 +575,16 @@ function TableEditor({ draft, setDraft, catalog }: EditorProps) {
             </Card>
           )}
 
-          {editLine && (
-            <Card className="p-4">
-              <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold"><Pencil size={15} /> Malzemeyi düzenle</h3>
-              <IngredientLineForm
-                key={editLine.id}
-                layout="stack"
-                catalog={catalog}
-                initial={editLine}
-                submitLabel="Güncelle"
-                onSubmit={(l) => setDraft((d) => ({ ...d, ingredients: d.ingredients.map((x) => (x.id === editLine.id ? { ...l, id: x.id } : x)) }))}
-              />
-              <Button variant="ghost" className="mt-2 text-red-600" icon={<Trash2 size={15} />} onClick={() => setDraft((d) => removeIngredient(d, editLine.id))}>
-                Malzemeyi sil
-              </Button>
-            </Card>
-          )}
-
-          {editStep && (
-            <Card className="p-4">
-              <h3 className="mb-1 flex items-center gap-2 text-sm font-semibold"><Pencil size={15} /> Adımı düzenle</h3>
-              <p className="mb-3 text-xs text-stone-500">{techniqueName(catalog, editStep.techniqueId)} · {nodeSummary(draft, editStep.id, catalog)}</p>
-              <StepForm
-                key={editStep.id}
-                catalog={catalog}
-                initial={editStep}
-                submitLabel="Güncelle"
-                secondary={
-                  <Button variant="ghost" className="text-red-600" icon={<Undo2 size={15} />} onClick={() => setDraft((d) => removeStep(d, editStep.id))}>
-                    Adımı kaldır
-                  </Button>
-                }
-                onSubmit={(f) => setDraft((d) => updateStep(d, editStep.id, { tempC: undefined, durationMin: undefined, heat: undefined, note: undefined, ...f }))}
-              />
-            </Card>
+          {(editLine || editStep) && (
+            <NodeEditor
+              key={editTarget!}
+              draft={draft}
+              setDraft={setDraft}
+              catalog={catalog}
+              nodeId={editTarget!}
+              isRoot={roots.includes(editTarget!)}
+              onDone={closeSheet}
+            />
           )}
 
           {selected.size === 0 && !editLine && !editStep && (
@@ -598,5 +602,141 @@ function TableEditor({ draft, setDraft, catalog }: EditorProps) {
         </div>
       </div>
     </div>
+  )
+}
+
+type NodeMode = 'duzenle' | 'sonra' | 'once'
+
+/**
+ * Tablodaki bir hücrenin (malzeme veya adım) paneli: düzenleme, sonrasına adım ekleme
+ * ve (adımlar için) öncesine adım ekleme. Böylece kaydedilmiş bir tarifte işlemlerin arasına yeni işlem girilebilir.
+ */
+function NodeEditor({
+  draft,
+  setDraft,
+  catalog,
+  nodeId,
+  isRoot,
+  onDone,
+}: EditorProps & { nodeId: string; isRoot: boolean; onDone: () => void }) {
+  const line = draft.ingredients.find((i) => i.id === nodeId)
+  const step = draft.steps.find((s) => s.id === nodeId)
+  const [mode, setMode] = useState<NodeMode>('duzenle')
+  const [chosen, setChosen] = useState<Set<string>>(() => new Set(step?.inputs ?? []))
+  if (!line && !step) return null
+
+  // Kök düğümün "sonrası", seçim panelindeki "işlem uygula" ile aynıdır; burada tekrar gösterme
+  const modes: { value: NodeMode; label: string }[] = [
+    { value: 'duzenle', label: 'Düzenle' },
+    ...(!isRoot ? [{ value: 'sonra' as const, label: 'Sonrasına ekle' }] : []),
+    ...(step ? [{ value: 'once' as const, label: 'Öncesine ekle' }] : []),
+  ]
+  const summary = nodeSummary(draft, nodeId, catalog)
+  const parent = draft.steps.find((s) => s.inputs.includes(nodeId))
+
+  return (
+    <Card className="p-4">
+      <h3 className="mb-1 flex items-center gap-2 text-sm font-semibold">
+        <Pencil size={15} /> {line ? 'Malzeme' : 'Adım'}: <span className="truncate font-normal">{summary}</span>
+      </h3>
+      {modes.length > 1 && (
+        <div className="mb-4 mt-3">
+          <Segmented value={mode} onChange={setMode} options={modes} size="sm" />
+        </div>
+      )}
+
+      {mode === 'duzenle' && line && (
+        <>
+          <IngredientLineForm
+            layout="stack"
+            catalog={catalog}
+            initial={line}
+            submitLabel="Güncelle"
+            onSubmit={(l) => {
+              setDraft((d) => ({ ...d, ingredients: d.ingredients.map((x) => (x.id === line.id ? { ...l, id: x.id } : x)) }))
+              onDone()
+            }}
+          />
+          <Button variant="ghost" className="mt-2 text-red-600" icon={<Trash2 size={15} />} onClick={() => { setDraft((d) => removeIngredient(d, line.id)); onDone() }}>
+            Malzemeyi sil
+          </Button>
+        </>
+      )}
+
+      {mode === 'duzenle' && step && (
+        <StepForm
+          catalog={catalog}
+          initial={step}
+          submitLabel="Güncelle"
+          secondary={
+            <Button variant="ghost" className="text-red-600" icon={<Undo2 size={15} />} onClick={() => { setDraft((d) => removeStep(d, step.id)); onDone() }}>
+              Adımı kaldır
+            </Button>
+          }
+          onSubmit={(f) => {
+            setDraft((d) => updateStep(d, step.id, { tempC: undefined, durationMin: undefined, heat: undefined, note: undefined, then: undefined, ...f }))
+            onDone()
+          }}
+        />
+      )}
+
+      {mode === 'sonra' && (
+        <>
+          <p className="mb-3 rounded-lg bg-sky-50 px-3 py-2 text-xs text-sky-800 dark:bg-sky-500/10 dark:text-sky-200">
+            Yeni işlem <strong>{summary}</strong> ile{' '}
+            {parent ? <><strong>{techniqueName(catalog, parent.techniqueId)}</strong> arasına</> : 'sonuna'} eklenir.
+          </p>
+          <StepForm
+            catalog={catalog}
+            submitLabel="Araya ekle"
+            onSubmit={(f) => {
+              setDraft((d) => insertStepAfter(d, nodeId, f))
+              toast('success', 'Adım araya eklendi.')
+              onDone()
+            }}
+          />
+        </>
+      )}
+
+      {mode === 'once' && step && (
+        <>
+          <p className="mb-2 text-xs text-stone-500">
+            Hangi girdiler önce ayrıca işlensin? Hepsini seçersen yeni işlem bu adımın hemen öncesine girer.
+          </p>
+          <div className="mb-4 space-y-1.5">
+            {step.inputs.map((inp) => (
+              <label
+                key={inp}
+                className="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-sm ring-1 ring-inset ring-stone-200 has-checked:bg-brand-50 has-checked:ring-brand-400 dark:ring-stone-800 dark:has-checked:bg-brand-500/10"
+              >
+                <input
+                  type="checkbox"
+                  className="size-4 accent-brand-600"
+                  checked={chosen.has(inp)}
+                  onChange={(e) => {
+                    const n = new Set(chosen)
+                    if (e.target.checked) n.add(inp)
+                    else n.delete(inp)
+                    setChosen(n)
+                  }}
+                />
+                <span className="flex-1">{nodeSummary(draft, inp, catalog)}</span>
+              </label>
+            ))}
+          </div>
+          <StepForm
+            catalog={catalog}
+            submitLabel="Araya ekle"
+            disabled={chosen.size === 0}
+            disabledHint="En az bir girdi seç"
+            onSubmit={(f) => {
+              setDraft((d) => insertStepBefore(d, step.id, [...chosen], f))
+              toast('success', 'Adım araya eklendi.')
+              onDone()
+            }}
+          />
+        </>
+      )}
+    </Card>
   )
 }

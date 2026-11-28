@@ -74,7 +74,7 @@ function Filters({ f, catalog, categories }: { f: ReturnType<typeof useFiltered>
   const items = useMemo(() => ingredientItems(catalog).filter((i) => !f.pantry.includes(i.id)), [catalog, f.pantry])
   return (
     <div className="mb-6 space-y-3">
-      <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="relative">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
           <Input value={f.q} onChange={(e) => f.setQ(e.target.value)} placeholder="Tarif, malzeme veya etiket ara…" className="pl-9" />

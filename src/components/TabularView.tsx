@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Check, ChevronsRight, Clock } from 'lucide-react'
+import { ArrowDown, Check, ChevronsRight, Clock } from 'lucide-react'
 import { computeLayout, layoutRows } from '../lib/tree'
-import { kindStyles, lineQuantity, stepDetails, techniqueName } from '../lib/describe'
+import { kindStyles, lineQuantity, stepActions, stepDetails, techniqueName } from '../lib/describe'
 import type { Catalog, Recipe, UnitMode } from '../lib/types'
 import { cx } from './ui'
 
@@ -78,9 +78,10 @@ export function TabularView({ recipe, catalog, unitMode = 'orijinal', selected, 
                 }
 
                 const st = steps.get(c.nodeId)!
-                const tech = catalog.techniques.get(st.techniqueId)
-                const style = kindStyles[tech?.kind ?? 'birlestirme']
-                const details = stepDetails(st)
+                const actions = stepActions(st)
+                // Hücre rengi son işlemin türüne göre (ör. Şekil ver → Fırında pişir = pişirme)
+                const lastTech = catalog.techniques.get(actions[actions.length - 1].techniqueId)
+                const style = kindStyles[lastTech?.kind ?? 'birlestirme']
                 const isFinal = c.isRoot && layout.cells.filter((x) => x.isRoot).length === 1
                 return (
                   <td
@@ -101,20 +102,29 @@ export function TabularView({ recipe, catalog, unitMode = 'orijinal', selected, 
                           {isSel && <Check size={12} strokeWidth={3} />}
                         </span>
                       )}
-                      <div>
-                        <div className="flex items-center gap-1.5 font-semibold text-stone-900 dark:text-white">
-                          {techniqueName(catalog, st.techniqueId)}
-                          {tech?.status === 'pending' && (
-                            <span title="Onay bekleyen kişisel teknik" className="size-1.5 rounded-full bg-amber-500" />
-                          )}
-                        </div>
-                        {details.length > 0 && (
-                          <div className="mt-0.5 text-xs font-medium text-stone-600 dark:text-stone-400">
-                            <Clock size={11} className="mr-1 inline -translate-y-px opacity-60" />
-                            {details.join(' · ')}
-                          </div>
-                        )}
-                        {st.note && <div className="mt-0.5 text-xs italic text-stone-500 dark:text-stone-400">{st.note}</div>}
+                      <div className="space-y-1.5">
+                        {actions.map((a, i) => {
+                          const tech = catalog.techniques.get(a.techniqueId)
+                          const details = stepDetails(a)
+                          return (
+                            <div key={i} className={cx(i > 0 && 'border-t border-stone-900/10 pt-1.5 dark:border-white/10')}>
+                              <div className="flex items-center gap-1.5 font-semibold text-stone-900 dark:text-white">
+                                {i > 0 && <ArrowDown size={12} className="shrink-0 text-stone-400" aria-label="ardından" />}
+                                {techniqueName(catalog, a.techniqueId)}
+                                {tech?.status === 'pending' && (
+                                  <span title="Onay bekleyen kişisel teknik" className="size-1.5 rounded-full bg-amber-500" />
+                                )}
+                              </div>
+                              {details.length > 0 && (
+                                <div className="mt-0.5 text-xs font-medium text-stone-600 dark:text-stone-400">
+                                  <Clock size={11} className="mr-1 inline -translate-y-px opacity-60" />
+                                  {details.join(' · ')}
+                                </div>
+                              )}
+                              {a.note && <div className="mt-0.5 text-xs italic text-stone-500 dark:text-stone-400">{a.note}</div>}
+                            </div>
+                          )
+                        })}
                       </div>
                     </div>
                   </td>

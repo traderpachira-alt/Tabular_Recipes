@@ -1,6 +1,6 @@
 import { HEAT_LEVELS, TECHNIQUE_KINDS } from '../../shared/schema.js'
 import { displayQuantity, formatQuantity } from './units'
-import type { Catalog, Recipe, RecipeIngredient, RecipeStep, UnitMode } from './types'
+import type { Catalog, Recipe, RecipeIngredient, RecipeStep, StepAction, UnitMode } from './types'
 
 export { HEAT_LEVELS, TECHNIQUE_KINDS }
 
@@ -11,7 +11,12 @@ export function formatDuration(min: number): string {
   return m ? `${h} sa ${m} dk` : `${h} sa`
 }
 
-export function stepDetails(step: RecipeStep): string[] {
+/** Adımın hücredeki tüm işlemleri: ana işlem + ardından yapılanlar */
+export function stepActions(step: RecipeStep): StepAction[] {
+  return [step, ...(step.then ?? [])]
+}
+
+export function stepDetails(step: StepAction): string[] {
   const d: string[] = []
   if (step.tempC !== undefined && step.tempC !== null) d.push(`${step.tempC} °C`)
   if (step.heat) d.push(HEAT_LEVELS[step.heat])
@@ -51,7 +56,8 @@ export function nodeSummary(recipe: Recipe, id: string, catalog: Catalog, mode: 
   }
   const names = leaves(id)
   const shown = names.slice(0, 3).join(', ') + (names.length > 3 ? ` +${names.length - 3}` : '')
-  return `${techniqueName(catalog, st.techniqueId)} (${shown})`
+  const names2 = stepActions(st).map((a) => techniqueName(catalog, a.techniqueId)).join(' → ')
+  return `${names2} (${shown})`
 }
 
 export const kindStyles: Record<string, { cell: string; dot: string; badge: 'green' | 'blue' | 'brand' | 'violet' }> = {
