@@ -292,6 +292,25 @@ export const useUser = create<UserState>()(
     {
       name: 'tabular-recipes',
       version: 1,
+      // Tarayıcıdaki veri bozulmuşsa uygulama çökmesin: geçersiz kayıtları ayıkla
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<UserState>
+        const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
+        const recipes: Record<string, Recipe> = {}
+        if (isObj(p.recipes))
+          for (const [id, r] of Object.entries(p.recipes))
+            if (isObj(r) && typeof r.id === 'string' && Array.isArray(r.ingredients) && Array.isArray(r.steps)) recipes[id] = r as unknown as Recipe
+        return {
+          ...current,
+          ...p,
+          recipes,
+          tombstones: isObj(p.tombstones) ? (p.tombstones as Record<string, string>) : {},
+          customIngredients: Array.isArray(p.customIngredients) ? p.customIngredients : [],
+          customTechniques: Array.isArray(p.customTechniques) ? p.customTechniques : [],
+          prices: isObj(p.prices) ? (p.prices as Record<string, Price>) : {},
+          auth: isObj(p.auth) && typeof p.auth.token === 'string' ? p.auth : null,
+        }
+      },
       partialize: (s) => ({
         recipes: s.recipes,
         tombstones: s.tombstones,

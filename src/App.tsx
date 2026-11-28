@@ -7,11 +7,13 @@ import CatalogPage from './pages/CatalogPage'
 import SettingsPage from './pages/SettingsPage'
 import AdminPage from './pages/AdminPage'
 import { EmptyState } from './components/ui'
+import { RouteError } from './components/ErrorBoundary'
 
 // GitHub Pages'te sunucu tarafı yönlendirme olmadığından hash tabanlı yönlendirme kullanılır.
 const router = createHashRouter([
   {
     element: <Layout />,
+    errorElement: <RouteError />,
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/tariflerim', element: <MyRecipesPage /> },

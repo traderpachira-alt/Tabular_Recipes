@@ -14,9 +14,81 @@
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <title>Tabular Tarifler</title>
+    <script>
+      // Açılış koruması: uygulama yüklenemezse beyaz ekran yerine nedenini gösterir.
+      // Yeni yayından sonra önbellekteki eski sayfa artık olmayan dosyaları isterse bir kez taze yükler.
+      ;(function () {
+        var KEY = 'tr-boot-reload'
+        function ss(op, v) {
+          try {
+            if (op === 'get') return sessionStorage.getItem(KEY)
+            if (op === 'set') sessionStorage.setItem(KEY, v)
+            if (op === 'del') sessionStorage.removeItem(KEY)
+          } catch (e) {}
+          return null
+        }
+        window.__bootClear = function () { ss('del') }
+        function show(msg) {
+          if (window.__appMounted) return
+          var box = document.getElementById('boot-error')
+          var txt = document.getElementById('boot-error-msg')
+          if (!box || !txt) return setTimeout(function () { show(msg) }, 50)
+          txt.textContent = msg
+          box.style.display = 'block'
+        }
+        function freshReload() {
+          var url = location.pathname + '?v=' + Date.now() + location.hash
+          location.replace(url)
+        }
+        window.__bootFreshReload = freshReload
+        window.addEventListener(
+          'error',
+          function (e) {
+            var t = e.target
+            if (t && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) {
+              if (!ss('get')) {
+                ss('set', '1')
+                return freshReload()
+              }
+              return show('Uygulama dosyası yüklenemedi: ' + (t.src || t.href))
+            }
+            show((e.message || 'Bilinmeyen hata') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''))
+          },
+          true,
+        )
+        window.addEventListener('unhandledrejection', function (e) {
+          var r = e.reason
+          show('Hata: ' + ((r && r.message) || r))
+        })
+        setTimeout(function () {
+          show('Uygulama başlatılamadı. Tarayıcınız bu uygulamayı desteklemiyor olabilir (iOS 14 / Safari 14 veya daha yenisi gerekir).')
+        }, 10000)
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <div
+      id="boot-error"
+      style="display: none; max-width: 28rem; margin: 15vh auto 0; padding: 24px; font-family: system-ui, -apple-system, sans-serif; color: #1c1917"
+    >
+      <div style="font-size: 40px">🍲</div>
+      <h1 style="font-size: 20px; margin: 8px 0">Uygulama açılamadı</h1>
+      <p style="color: #57534e; font-size: 15px; line-height: 1.5">
+        Lütfen aşağıdaki düğmeyle tekrar deneyin. Sorun devam ederse kırmızı yazıdaki mesajı iletin.
+      </p>
+      <p id="boot-error-msg" style="color: #b91c1c; font-size: 13px; background: #fef2f2; padding: 10px 12px; border-radius: 10px; word-break: break-word"></p>
+      <button
+        onclick="window.__bootClear(); window.__bootFreshReload()"
+        style="margin-top: 8px; background: #ea580c; color: white; border: 0; border-radius: 12px; padding: 10px 18px; font-size: 15px; font-weight: 600"
+      >
+        Yeniden yükle
+      </button>
+      <p style="color: #a8a29e; font-size: 12px; margin-top: 16px" id="boot-ua"></p>
+      <script>
+        document.getElementById('boot-ua').textContent = navigator.userAgent
+      </script>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
