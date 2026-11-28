@@ -145,8 +145,26 @@ export async function listSuggestionIssues(token?: string | null): Promise<Issue
   return list.filter((i) => !i.pull_request && i.title.startsWith('[Öneri]'))
 }
 
-export const addLabel = (n: number, label: string, token: string) =>
-  gh(`/repos/${REPO}/issues/${n}/labels`, token, { method: 'POST', body: JSON.stringify({ labels: [label] }) })
+export async function addLabel(n: number, label: string, token: string) {
+  // Etiket depoda yoksa önce oluştur (varsa 422 döner, yok sayılır)
+  await gh(`/repos/${REPO}/labels`, token, {
+    method: 'POST',
+    body: JSON.stringify({ name: label, color: '16a34a', description: 'Yönetici onayı: Action öneriyi arşive işler' }),
+  }).catch(() => {})
+  return gh(`/repos/${REPO}/issues/${n}/labels`, token, { method: 'POST', body: JSON.stringify({ labels: [label] }) })
+}
+
+/** Öneriyi doğrudan GitHub API ile issue olarak açar (token'ın bu depoda issue açma izni olmalı). */
+export async function createSuggestionIssue(payload: SuggestionPayload, token: string): Promise<{ number: number; html_url: string }> {
+  const { title, body } = buildIssue(payload)
+  return gh(`/repos/${REPO}/issues`, token, { method: 'POST', body: JSON.stringify({ title, body }) })
+}
+
+/** Kullanıcının depodaki yetkileri (yönetici mi?) */
+export async function repoPermissions(token: string): Promise<{ admin: boolean; push: boolean; triage: boolean }> {
+  const r = await gh<{ permissions?: { admin?: boolean; push?: boolean; triage?: boolean } }>(`/repos/${REPO}`, token)
+  return { admin: !!r.permissions?.admin, push: !!r.permissions?.push, triage: !!(r.permissions?.triage || r.permissions?.push) }
+}
 
 export async function rejectIssue(n: number, reason: string, token: string) {
   await gh(`/repos/${REPO}/issues/${n}/comments`, token, {

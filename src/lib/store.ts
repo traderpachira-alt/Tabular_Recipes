@@ -88,6 +88,7 @@ interface Profile {
   customTechniques: Technique[]
   prices: Record<string, Price>
   tombstones: Record<string, string>
+  submitted?: Record<string, { number: number; url: string }>
 }
 
 interface UserState {
@@ -99,6 +100,9 @@ interface UserState {
   profileUpdatedAt: string
   unitMode: UnitMode
   auth: Auth | null
+  /** Onaya gönderilmiş kişisel kayıtlar: "ingredient:kinoa" → issue */
+  submitted: Record<string, { number: number; url: string }>
+  markSubmitted: (key: string, issue: { number: number; url: string }) => void
   syncStatus: 'idle' | 'syncing' | 'error'
   syncMessage?: string
   lastSync?: string
@@ -140,6 +144,7 @@ export const useUser = create<UserState>()(
           customTechniques: s.customTechniques,
           prices: s.prices,
           tombstones: s.tombstones,
+          submitted: s.submitted,
         }
         return JSON.stringify(p, null, 2)
       }
@@ -170,6 +175,11 @@ export const useUser = create<UserState>()(
         profileUpdatedAt: new Date(0).toISOString(),
         unitMode: 'orijinal',
         auth: null,
+        submitted: {},
+        markSubmitted: (key, issue) => {
+          set((s) => ({ submitted: { ...s.submitted, [key]: issue } }))
+          touchProfile()
+        },
         syncStatus: 'idle',
 
         saveRecipe: (input) => {
@@ -279,6 +289,7 @@ export const useUser = create<UserState>()(
                 remoteNewer ? (remoteProfile?.customTechniques ?? []) : s.customTechniques,
               ),
               prices: remoteNewer ? { ...s.prices, ...remoteProfile!.prices } : { ...(remoteProfile?.prices ?? {}), ...s.prices },
+              submitted: { ...(remoteProfile?.submitted ?? {}), ...s.submitted },
               profileUpdatedAt: nowIso(),
             })
             toWrite[PROFILE_FILE] = profileJson()
@@ -311,6 +322,7 @@ export const useUser = create<UserState>()(
           customTechniques: Array.isArray(p.customTechniques) ? p.customTechniques : [],
           prices: isObj(p.prices) ? (p.prices as Record<string, Price>) : {},
           auth: isObj(p.auth) && typeof p.auth.token === 'string' ? p.auth : null,
+          submitted: isObj(p.submitted) ? (p.submitted as UserState['submitted']) : {},
         }
       },
       partialize: (s) => ({
@@ -323,6 +335,7 @@ export const useUser = create<UserState>()(
         unitMode: s.unitMode,
         auth: s.auth,
         lastSync: s.lastSync,
+        submitted: s.submitted,
       }),
     },
   ),

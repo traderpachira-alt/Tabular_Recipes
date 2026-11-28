@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Clock, Plus, Search, Send, Trash2 } from 'lucide-react'
 import { INGREDIENT_CATEGORIES, TECHNIQUE_KINDS, UNITS, normalizeTr } from '../../shared/schema.js'
 import { useCatalog, useUser } from '../lib/store'
-import { suggestionUrl } from '../lib/github'
+import { itemKey, submitItem } from '../lib/suggest'
 import { kindStyles } from '../lib/describe'
 import type { Ingredient, Technique } from '../lib/types'
 import { NewIngredientDialog, NewTechniqueDialog } from '../components/CatalogDialogs'
@@ -39,9 +39,13 @@ export default function CatalogPage() {
 
   const pendingCount = [...catalog.ingredients.values(), ...catalog.techniques.values()].filter((x) => x.status === 'pending').length
 
-  const propose = (item: Ingredient | Technique, type: 'ingredient' | 'technique') => {
-    const { status: _s, ...clean } = item
-    window.open(suggestionUrl({ type, item: clean } as Parameters<typeof suggestionUrl>[0]), '_blank', 'noopener')
+  const submitted = useUser((s) => s.submitted)
+  const propose = (item: Ingredient | Technique, type: 'ingredient' | 'technique') => void submitItem(type, item)
+  const sentBadge = (type: 'ingredient' | 'technique', id: string) => {
+    const s = submitted[itemKey(type, id)]
+    return s ? (
+      <a href={s.url} target="_blank" rel="noreferrer" className="shrink-0"><Badge tone="blue">gönderildi #{s.number}</Badge></a>
+    ) : null
   }
 
   return (
@@ -108,7 +112,7 @@ export default function CatalogPage() {
               </div>
               {i.status === 'pending' && (
                 <div className="flex shrink-0 gap-1">
-                  <Button size="sm" variant="soft" aria-label="Onaya gönder" onClick={() => propose(i, 'ingredient')} icon={<Send size={15} />} />
+                  {sentBadge('ingredient', i.id) ?? <Button size="sm" variant="soft" aria-label="Onaya gönder" onClick={() => propose(i, 'ingredient')} icon={<Send size={15} />} />}
                   <Button size="sm" variant="ghost" aria-label="Sil" onClick={() => removeIng(i.id)} icon={<Trash2 size={15} />} />
                 </div>
               )}
@@ -145,7 +149,7 @@ export default function CatalogPage() {
                       {i.status === 'pending' && (
                         <div className="flex items-center justify-end gap-1">
                           <Badge tone="amber"><Clock size={11} /> onay bekliyor</Badge>
-                          <Button size="sm" variant="ghost" title="Onaya gönder" onClick={() => propose(i, 'ingredient')} icon={<Send size={14} />} />
+                          {sentBadge('ingredient', i.id) ?? <Button size="sm" variant="ghost" title="Onaya gönder" onClick={() => propose(i, 'ingredient')} icon={<Send size={14} />} />}
                           <Button size="sm" variant="ghost" title="Kişisel arşivden sil" onClick={() => removeIng(i.id)} icon={<Trash2 size={14} />} />
                         </div>
                       )}
@@ -176,7 +180,7 @@ export default function CatalogPage() {
                 {t.status === 'pending' && (
                   <div className="flex shrink-0 items-center gap-1">
                     <Badge tone="amber">onay bekliyor</Badge>
-                    <Button size="sm" variant="ghost" title="Onaya gönder" onClick={() => propose(t, 'technique')} icon={<Send size={14} />} />
+                    {sentBadge('technique', t.id) ?? <Button size="sm" variant="ghost" title="Onaya gönder" onClick={() => propose(t, 'technique')} icon={<Send size={14} />} />}
                     <Button size="sm" variant="ghost" title="Sil" onClick={() => removeTech(t.id)} icon={<Trash2 size={14} />} />
                   </div>
                 )}

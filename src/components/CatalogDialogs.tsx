@@ -54,7 +54,7 @@ export function NewIngredientDialog({
     if (catalog.ingredients.has(id)) errs.push(`"${catalog.ingredients.get(id)!.name}" zaten arşivde var`)
     if (errs.length) return setErrors(errs)
     add(item)
-    toast('success', `"${item.name}" kişisel arşivine eklendi. Herkesin görmesi için Arşiv sayfasından onaya gönderebilirsin.`)
+    toast('success', `"${item.name}" eklendi. Tarifi kaydettikten sonra tarif sayfasından veya Yönetim'den onaya gönder.`)
     onCreated?.(item)
     onClose()
   }

@@ -1,0 +1,147 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Check, ExternalLink, Send } from 'lucide-react'
+import { usePublicData, useUser } from '../lib/store'
+import { itemKey, submitItem, useSuggestFallback } from '../lib/suggest'
+import { repoPermissions } from '../lib/github'
+import type { Ingredient, Technique } from '../lib/types'
+import { Badge, Button, Card, Modal, Spinner } from './ui'
+
+const permCache = new Map<string, Promise<boolean>>()
+/** Bağlı kullanıcı depoda öneri onaylayabilir mi (etiket ekleme yetkisi)? Sonuç oturum boyunca önbelleklenir. */
+export function useCanApprove(): boolean {
+  const token = useUser((s) => s.auth?.token)
+  const [ok, setOk] = useState(false)
+  useEffect(() => {
+    if (!token) return setOk(false)
+    if (!permCache.has(token)) permCache.set(token, repoPermissions(token).then((p) => p.triage).catch(() => false))
+    let alive = true
+    permCache.get(token)!.then((v) => alive && setOk(v))
+    return () => { alive = false }
+  }, [token])
+  return ok
+}
+
+type Entry = { type: 'ingredient' | 'technique'; item: Ingredient | Technique }
+
+/** Kullanıcının henüz yöneticiye gönderilmemiş kişisel kayıtları (isteğe bağlı olarak bir tarifle sınırlı). */
+export function useUnsent(filter?: { ingredients: Set<string>; techniques: Set<string> }): Entry[] {
+  const customI = useUser((s) => s.customIngredients)
+  const customT = useUser((s) => s.customTechniques)
+  const submitted = useUser((s) => s.submitted)
+  const approvedI = usePublicData((s) => s.ingredients)
+  const approvedT = usePublicData((s) => s.techniques)
+  return useMemo(() => {
+    const ai = new Set(approvedI.map((i) => i.id))
+    const at = new Set(approvedT.map((t) => t.id))
+    return [
+      ...customI
+        .filter((i) => !ai.has(i.id) && !submitted[itemKey('ingredient', i.id)] && (!filter || filter.ingredients.has(i.id)))
+        .map((item) => ({ type: 'ingredient' as const, item })),
+      ...customT
+        .filter((t) => !at.has(t.id) && !submitted[itemKey('technique', t.id)] && (!filter || filter.techniques.has(t.id)))
+        .map((item) => ({ type: 'technique' as const, item })),
+    ]
+  }, [customI, customT, submitted, approvedI, approvedT, filter])
+}
+
+export function UnsentPanel({
+  entries,
+  canApprove,
+  title,
+  description,
+}: {
+  entries: Entry[]
+  canApprove: boolean
+  title: string
+  description: string
+}) {
+  const auth = useUser((s) => s.auth)
+  const [busy, setBusy] = useState<string | null>(null)
+  if (!entries.length) return null
+
+  const run = async (list: Entry[], approve: boolean, key: string) => {
+    setBusy(key)
+    for (const e of list) {
+      const ok = await submitItem(e.type, e.item, { approve })
+      if (!ok) break
+    }
+    setBusy(null)
+  }
+
+  return (
+    <Card className="border-l-4 border-amber-400 p-4 sm:p-5">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h2 className="font-semibold">{title}</h2>
+          <p className="mt-0.5 text-sm text-stone-500">{description}</p>
+        </div>
+        {entries.length > 1 && auth && (
+          <div className="flex shrink-0 gap-2">
+            <Button size="sm" variant="secondary" disabled={!!busy} icon={busy === 'all' ? <Spinner /> : <Send size={14} />} onClick={() => run(entries, false, 'all')}>
+              Hepsini gönder
+            </Button>
+            {canApprove && (
+              <Button size="sm" disabled={!!busy} icon={busy === 'all-ok' ? <Spinner /> : <Check size={14} />} onClick={() => run(entries, true, 'all-ok')}>
+                Hepsini onayla
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
+      <ul className="mt-3 divide-y divide-stone-100 dark:divide-stone-800">
+        {entries.map((e) => {
+          const k = itemKey(e.type, e.item.id)
+          return (
+            <li key={k} className="flex flex-wrap items-center gap-2 py-2.5">
+              <Badge tone={e.type === 'ingredient' ? 'green' : 'blue'}>{e.type === 'ingredient' ? 'Malzeme' : 'Teknik'}</Badge>
+              <span className="min-w-0 flex-1 font-medium">{e.item.name}</span>
+              <div className="flex gap-1.5">
+                <Button size="sm" variant="secondary" disabled={!!busy} icon={busy === k ? <Spinner /> : <Send size={14} />} onClick={() => run([e], false, k)}>
+                  Gönder
+                </Button>
+                {canApprove && (
+                  <Button size="sm" disabled={!!busy} icon={busy === k + 'ok' ? <Spinner /> : <Check size={14} />} onClick={() => run([e], true, k + 'ok')}>
+                    Onayla
+                  </Button>
+                )}
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      {!auth && (
+        <p className="mt-2 text-xs text-stone-500">
+          Hesabın bağlı değil: "Gönder" GitHub'da hazır doldurulmuş bir sayfa açar, orada "Create" düğmesine basman yeterli.
+        </p>
+      )}
+    </Card>
+  )
+}
+
+/** API ile gönderilemeyen öneri için GitHub sayfası bağlantısı (Layout'ta bir kez yer alır). */
+export function SuggestFallbackModal() {
+  const { url, title, set } = useSuggestFallback()
+  return (
+    <Modal
+      open={!!url}
+      onClose={() => set(null)}
+      title="Öneriyi GitHub'da gönder"
+      footer={
+        <>
+          <Button variant="ghost" onClick={() => set(null)}>Kapat</Button>
+          <a href={url ?? '#'} target="_blank" rel="noreferrer" onClick={() => set(null)}>
+            <Button icon={<ExternalLink size={16} />}>GitHub'da aç</Button>
+          </a>
+        </>
+      }
+    >
+      <p className="text-sm text-stone-600 dark:text-stone-400">
+        Token'ın bu depoda doğrudan öneri açma izni yok. <strong>{title}</strong> önerisi için hazır doldurulmuş GitHub sayfasını aç
+        ve en alttaki yeşil <strong>Create</strong> düğmesine bas.
+      </p>
+      <p className="mt-3 text-xs text-stone-500">
+        Bir dahakine tek tıkla göndermek için Ayarlar'da bağlantıyı kesip "Öneri onaylayan yöneticiyim" kutusuyla yeni token oluşturabilirsin.
+      </p>
+    </Modal>
+  )
+}

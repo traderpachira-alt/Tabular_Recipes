@@ -26,6 +26,7 @@ import { cuisineLabel, formatDuration } from '../lib/describe'
 import { isComplete } from '../lib/tree'
 import type { Recipe, UnitMode } from '../lib/types'
 import { KindLegend, TabularView } from '../components/TabularView'
+import { UnsentPanel, useCanApprove, useUnsent } from '../components/UnsentPanel'
 import { Badge, Button, Card, EmptyState, NumberStepper, Segmented, Spinner } from '../components/ui'
 
 type Source = 'mine' | 'gallery' | 'shared'
@@ -191,6 +192,12 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
         </div>
       </header>
 
+      {source === 'mine' && (
+        <div className="print:hidden">
+          <RecipeUnsent recipe={recipe} />
+        </div>
+      )}
+
       {source === 'mine' && !auth && (
         <p className="rounded-xl bg-sky-50 px-4 py-2.5 text-sm text-sky-800 print:hidden dark:bg-sky-500/10 dark:text-sky-200">
           Tarif şimdilik sadece bu tarayıcıda. Paylaşmak ve her cihazdan erişmek için <Link to="/ayarlar" className="font-semibold underline">GitHub hesabını bağla</Link>.
@@ -290,5 +297,26 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
         </Card>
       </div>
     </article>
+  )
+}
+
+/** Tarifte kullanılan ve henüz yöneticiye gönderilmemiş yeni malzeme/teknikler */
+function RecipeUnsent({ recipe }: { recipe: Recipe }) {
+  const filter = useMemo(
+    () => ({
+      ingredients: new Set(recipe.ingredients.map((l) => l.ingredientId)),
+      techniques: new Set(recipe.steps.flatMap((s) => [s.techniqueId, ...(s.then ?? []).map((a) => a.techniqueId)])),
+    }),
+    [recipe],
+  )
+  const entries = useUnsent(filter)
+  const canApprove = useCanApprove()
+  return (
+    <UnsentPanel
+      entries={entries}
+      canApprove={canApprove}
+      title={`Bu tarifte onaylanmamış ${entries.length} yeni kayıt var`}
+      description="Bunları tarifinde kullanabilirsin, ama başkalarının da seçebilmesi için yönetici onayı gerekir."
+    />
   )
 }

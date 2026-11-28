@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Archive, BookOpen, CheckCircle2, Cloud, CloudOff, Home, Info, Plus, Settings, ShieldCheck, X, XCircle } from 'lucide-react'
 import { usePublicData, useToasts, useUser } from '../lib/store'
 import { Button, Spinner, cx } from './ui'
+import { SuggestFallbackModal } from './UnsentPanel'
 
 const NAV = [
   { to: '/', label: 'Galeri', icon: Home, end: true },
@@ -137,6 +138,7 @@ export function Layout() {
         Tabular Tarifler · Besin değerleri yaklaşıktır.
       </footer>
       {!inEditor && <BottomNav />}
+      <SuggestFallbackModal />
       <Toasts />
     </div>
   )

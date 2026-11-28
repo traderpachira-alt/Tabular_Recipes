@@ -1,0 +1,52 @@
+import { create } from 'zustand'
+import { APPROVE_LABEL } from '../../shared/suggestion.js'
+import type { SuggestionPayload } from '../../shared/suggestion.js'
+import { addLabel, createSuggestionIssue, suggestionUrl } from './github'
+import { toast, useUser } from './store'
+import type { Ingredient, Technique } from './types'
+
+/**
+ * Öneri gönderme. Token'ın issue açma izni varsa doğrudan API ile gönderir;
+ * yoksa (veya izin reddedilirse) kullanıcıya GitHub'ın hazır doldurulmuş "yeni issue" sayfasını açtırır.
+ */
+
+export const itemKey = (type: 'ingredient' | 'technique', id: string) => `${type}:${id}`
+
+/** API ile gönderilemeyen öneriler için gösterilecek bağlantı (iOS, beklemeden sonra açılan pencereleri engeller). */
+export const useSuggestFallback = create<{ url: string | null; title: string; set: (url: string | null, title?: string) => void }>((set) => ({
+  url: null,
+  title: '',
+  set: (url, title = '') => set({ url, title }),
+}))
+
+function payloadFor(type: 'ingredient' | 'technique', item: Ingredient | Technique): SuggestionPayload {
+  const { status: _s, ...clean } = item
+  return { type, item: clean } as SuggestionPayload
+}
+
+/** Tek bir kişisel kaydı onaya gönderir. approve: yöneticiysen hemen onay etiketini de ekler. */
+export async function submitItem(type: 'ingredient' | 'technique', item: Ingredient | Technique, opts: { approve?: boolean } = {}) {
+  const { auth, markSubmitted } = useUser.getState()
+  const payload = payloadFor(type, item)
+  if (!auth) {
+    // Hesap bağlı değil: GitHub sayfasını hemen (kullanıcı dokunuşuyla) aç
+    window.open(suggestionUrl(payload), '_blank', 'noopener')
+    return false
+  }
+  try {
+    const issue = await createSuggestionIssue(payload, auth.token)
+    markSubmitted(itemKey(type, item.id), { number: issue.number, url: issue.html_url })
+    if (opts.approve) {
+      await addLabel(issue.number, APPROVE_LABEL, auth.token)
+      toast('success', `"${item.name}" onaylandı. Birkaç dakika içinde ortak arşive eklenir.`)
+    } else toast('success', `"${item.name}" yöneticiye gönderildi (#${issue.number}).`)
+    return true
+  } catch {
+    if (opts.approve) {
+      toast('error', 'Onaylamak için token\'ın depoda issue izni olmalı. Ayarlar\'dan "yöneticiyim" kutusunu işaretleyip yeni token oluştur.')
+      return false
+    }
+    useSuggestFallback.getState().set(suggestionUrl(payload), item.name)
+    return false
+  }
+}

@@ -5,6 +5,7 @@ import { APPROVE_LABEL, parseIssueBody, type SuggestionPayload } from '../../sha
 import { TECHNIQUE_KINDS, UNITS } from '../../shared/schema.js'
 import { toast, useCatalog, useUser } from '../lib/store'
 import { addLabel, listSuggestionIssues, readGist, recipeFile, rejectIssue, REPO, type Issue } from '../lib/github'
+import { UnsentPanel, useCanApprove, useUnsent } from '../components/UnsentPanel'
 import type { Recipe } from '../lib/types'
 import { TabularView } from '../components/TabularView'
 import { Badge, Button, Card, EmptyState, PageHeader, Spinner } from '../components/ui'
@@ -23,6 +24,10 @@ export default function AdminPage() {
   }, [auth?.token])
   useEffect(load, [load])
 
+  // Yöneticiysen kendi önerilerini doğrudan onaylayabilirsin
+  const canApprove = useCanApprove()
+  const unsent = useUnsent()
+
   return (
     <div>
       <PageHeader
@@ -38,6 +43,19 @@ export default function AdminPage() {
           {!auth && <> İşlem yapmak için <Link className="font-medium underline" to="/ayarlar">GitHub hesabını bağla</Link>.</>}
         </p>
       </Card>
+      <div className="mb-6">
+        <UnsentPanel
+          entries={unsent}
+          canApprove={canApprove}
+          title={`Senin henüz gönderilmemiş ${unsent.length} kaydın var`}
+          description={
+            canApprove
+              ? 'Tariflerinde eklediğin yeni malzeme/teknikler. "Onayla" öneriyi açar ve hemen onaylar; birkaç dakika içinde ortak arşive girer.'
+              : 'Tariflerinde eklediğin yeni malzeme/teknikler. "Gönder" ile yöneticiye ilet; aşağıdaki bekleyen öneriler listesine düşer.'
+          }
+        />
+      </div>
+      <h2 className="mb-3 text-lg font-semibold">Bekleyen öneriler</h2>
       {error && <EmptyState icon={<X />} title="Öneriler yüklenemedi">{error}</EmptyState>}
       {!issues && !error && <div className="grid place-items-center py-16"><Spinner /></div>}
       {issues?.length === 0 && <EmptyState icon={<Inbox />} title="Bekleyen öneri yok">Yeni öneriler burada listelenir.</EmptyState>}
