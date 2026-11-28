@@ -12,7 +12,7 @@ import {
   UserRound,
   Link2,
   Pencil,
-  Printer,
+  Download,
   Send,
   Trash2,
   Users,
@@ -26,6 +26,7 @@ import { cuisineLabel, formatDuration } from '../lib/describe'
 import { isComplete } from '../lib/tree'
 import type { Recipe, UnitMode } from '../lib/types'
 import { KindLegend, TabularView } from '../components/TabularView'
+import { ExportDialog } from '../components/ExportDialog'
 import { UnsentPanel, useCanApprove, useUnsent } from '../components/UnsentPanel'
 import { Badge, Button, Card, EmptyState, NumberStepper, Segmented, Spinner } from '../components/ui'
 
@@ -86,6 +87,31 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
   const cookPath = source === 'shared' ? `${loc.pathname}/pisir` : `/pisir/${recipe.id}`
   const [busy, setBusy] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
+  const [exporting, setExporting] = useState(false)
+
+  // Yazdırırken geniş tabloyu sığdır: dikey A4'e (≈700 px) sığmıyorsa yatay sayfa (≈1040 px) ve gerekirse küçült
+  useEffect(() => {
+    const fit = () =>
+      document.querySelectorAll<HTMLElement>('[data-print-fit]').forEach((el) => {
+        const w = el.querySelector('table')?.scrollWidth ?? 0
+        if (w <= 700) return
+        const style = document.createElement('style')
+        style.id = 'print-landscape'
+        style.textContent = '@page { size: A4 landscape; }'
+        document.head.appendChild(style)
+        if (w > 1040) el.style.setProperty('zoom', String(1040 / w))
+      })
+    const reset = () => {
+      document.getElementById('print-landscape')?.remove()
+      document.querySelectorAll<HTMLElement>('[data-print-fit]').forEach((el) => el.style.removeProperty('zoom'))
+    }
+    window.addEventListener('beforeprint', fit)
+    window.addEventListener('afterprint', reset)
+    return () => {
+      window.removeEventListener('beforeprint', fit)
+      window.removeEventListener('afterprint', reset)
+    }
+  }, [])
   useEffect(() => {
     if (!fullscreen) return
     const prev = document.body.style.overflow
@@ -187,7 +213,7 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
           ) : (
             <Button variant="secondary" icon={<Copy size={16} />} onClick={copyToMine}>Tariflerime kopyala</Button>
           )}
-          <Button variant="secondary" icon={<Printer size={16} />} onClick={() => window.print()}>Yazdır / PDF</Button>
+          <Button variant="secondary" icon={<Download size={16} />} onClick={() => setExporting(true)}>İndir</Button>
           {source === 'mine' && <Button variant="ghost" icon={<Trash2 size={16} />} onClick={remove} aria-label="Sil" />}
         </div>
       </header>
@@ -218,7 +244,10 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
           </Button>
           <div className="w-full sm:ml-auto sm:w-auto"><KindLegend /></div>
         </div>
-        <TabularView recipe={scaled} catalog={catalog} unitMode={unitMode} />
+        <div data-print-fit>
+          <TabularView recipe={scaled} catalog={catalog} unitMode={unitMode} />
+        </div>
+        <ExportDialog open={exporting} onClose={() => setExporting(false)} recipe={scaled} catalog={catalog} unitMode={unitMode} />
       </Card>
 
       {fullscreen && createPortal(

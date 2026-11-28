@@ -1,5 +1,14 @@
 @import 'tailwindcss';
 
+/* Koyu tema: sistem ayarına göre; ama .force-light içindeki öğeler (dışa aktarılan tarif kartı) hep açık */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:not(.force-light, .force-light *)) {
+      @slot;
+    }
+  }
+}
+
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --color-brand-50: #fff7ed;
@@ -43,7 +52,11 @@
 
 @media print {
   @page {
-    margin: 14mm;
+    margin: 12mm;
+  }
+  /* Yatay kaydırma alanları baskıda kesilmesin */
+  .overflow-x-auto {
+    overflow: visible !important;
   }
   body {
     background: white !important;
