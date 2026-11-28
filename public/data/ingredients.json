@@ -1367,5 +1367,11 @@
     "aliases": [
       "tavuk suyu"
     ]
+  },
+  {
+    "id": "tavuk-pirzola-kemiksiz",
+    "name": "Tavuk Pirzola - Kemiksiz",
+    "category": "Et & Tavuk",
+    "defaultUnit": "g"
   }
 ]
