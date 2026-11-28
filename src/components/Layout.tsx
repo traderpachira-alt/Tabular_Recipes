@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Archive, BookOpen, CheckCircle2, Cloud, CloudOff, Home, Info, Plus, Settings, ShieldCheck, X, XCircle } from 'lucide-react'
+import { RefreshCw, Archive, BookOpen, CheckCircle2, Cloud, CloudOff, Home, Info, Plus, Settings, ShieldCheck, X, XCircle } from 'lucide-react'
 import { usePublicData, useToasts, useUser } from '../lib/store'
 import { Button, Spinner, cx } from './ui'
 import { SuggestFallbackModal } from './UnsentPanel'
+import { reloadFresh, useUpdateAvailable } from '../lib/version'
 
 const NAV = [
   { to: '/', label: 'Galeri', icon: Home, end: true },
@@ -95,6 +96,7 @@ export function Layout() {
   const auth = useUser((s) => s.auth)
   const sync = useUser((s) => s.sync)
   const loc = useLocation()
+  const updateAvailable = useUpdateAvailable()
   const inEditor = loc.pathname.startsWith('/yeni') || loc.pathname.startsWith('/duzenle')
 
   useEffect(() => { void load() }, [load])
@@ -130,6 +132,15 @@ export function Layout() {
           </div>
         </div>
       </header>
+      {updateAvailable && (
+        <div className="sticky top-16 z-30 bg-sky-600 text-white print:hidden">
+          <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2 text-sm">
+            <RefreshCw size={16} className="shrink-0" />
+            <span className="flex-1">Uygulamanın yeni sürümü hazır.</span>
+            <button onClick={reloadFresh} className="rounded-lg bg-white px-3 py-1 font-semibold text-sky-700">Yenile</button>
+          </div>
+        </div>
+      )}
       <main className={cx('mx-auto max-w-6xl px-4 py-6 sm:py-8 print:p-0', !inEditor && 'pb-28 md:pb-8')}>
         {error && <div className="mb-6 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-300">Genel veriler yüklenemedi: {error}</div>}
         <Outlet />
