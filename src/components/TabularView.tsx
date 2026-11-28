@@ -14,13 +14,15 @@ interface Props {
   focused?: string | null
   onCellClick?: (nodeId: string, isRoot: boolean) => void
   compact?: boolean
+  /** Soluk gösterilecek düğümler (pişirme modunda tamamlananlar) */
+  dimmed?: Set<string>
 }
 
 /**
  * Tarif ağacını tabular formatta çizer: malzemeler solda, işlemler sağa doğru;
  * birlikte işlenen malzemelerin hücreleri dikeyde birleşir.
  */
-export function TabularView({ recipe, catalog, unitMode = 'orijinal', selected, focused, onCellClick, compact }: Props) {
+export function TabularView({ recipe, catalog, unitMode = 'orijinal', selected, focused, onCellClick, compact, dimmed }: Props) {
   const layout = useMemo(() => computeLayout(recipe), [recipe])
   const rows = useMemo(() => layoutRows(layout), [layout])
   const lines = useMemo(() => new Map(recipe.ingredients.map((i) => [i.id, i])), [recipe.ingredients])
@@ -45,6 +47,7 @@ export function TabularView({ recipe, catalog, unitMode = 'orijinal', selected, 
                   interactive && c.isRoot && !isSel && 'outline-2 -outline-offset-4 outline-dashed outline-brand-300/70 dark:outline-brand-500/40',
                   isSel && 'outline-2 -outline-offset-2 outline-brand-500 !bg-brand-100 dark:!bg-brand-500/25',
                   isFocus && 'outline-2 -outline-offset-2 outline-sky-500',
+                  dimmed?.has(c.nodeId) && 'opacity-35 saturate-50',
                   r === 0 && c.col === 0 && 'rounded-tl-xl',
                 )
                 const onClick = interactive ? () => onCellClick!(c.nodeId, c.isRoot) : undefined

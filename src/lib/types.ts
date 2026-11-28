@@ -66,6 +66,10 @@ export interface Recipe {
   description?: string
   servings: number
   category?: string
+  /** Mutfak: turk, italyan, kore… (CUISINES) */
+  cuisine?: string
+  /** Türk mutfağı için yöre: ege, karadeniz… (TURKISH_REGIONS) */
+  region?: string
   tags?: string[]
   prepMin?: number
   cookMin?: number

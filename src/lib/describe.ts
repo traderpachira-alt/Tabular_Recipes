@@ -1,4 +1,12 @@
-import { HEAT_LEVELS, TECHNIQUE_KINDS } from '../../shared/schema.js'
+import { CUISINES, HEAT_LEVELS, TECHNIQUE_KINDS, TURKISH_REGIONS } from '../../shared/schema.js'
+
+/** "🇹🇷 Türk · Ege" gibi mutfak etiketi; mutfak yoksa null */
+export function cuisineLabel(r: { cuisine?: string; region?: string }, withRegion = true): string | null {
+  const c = CUISINES.find((x) => x.id === r.cuisine)
+  if (!c) return null
+  const region = withRegion ? TURKISH_REGIONS.find((x) => x.id === r.region)?.label : undefined
+  return `${c.flag} ${c.label}${region ? ` · ${region}` : ''}`
+}
 import { displayQuantity, formatQuantity } from './units'
 import type { Catalog, Recipe, RecipeIngredient, RecipeStep, StepAction, UnitMode } from './types'
 

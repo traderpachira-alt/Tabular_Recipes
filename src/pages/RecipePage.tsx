@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
   ChefHat,
+  CookingPot,
   Maximize2,
   X,
   Clock,
@@ -21,7 +22,7 @@ import { slugify } from '../../shared/schema.js'
 import { toast, useCatalog, usePublicData, useUser } from '../lib/store'
 import { readGist, recipeFile, suggestionUrl, writeGistFiles } from '../lib/github'
 import { computeCost, computeNutrition, formatMoney, scaleRecipe } from '../lib/calc'
-import { formatDuration } from '../lib/describe'
+import { cuisineLabel, formatDuration } from '../lib/describe'
 import { isComplete } from '../lib/tree'
 import type { Recipe, UnitMode } from '../lib/types'
 import { KindLegend, TabularView } from '../components/TabularView'
@@ -40,8 +41,8 @@ export function RecipeRoute() {
   return <EmptyState icon={<ChefHat />} title="Tarif bulunamadı">Bağlantı hatalı olabilir veya tarif silinmiş.</EmptyState>
 }
 
-export function SharedRecipeRoute() {
-  const { gistId = '', recipeId = '' } = useParams()
+/** Gist'te paylaşılmış bir tarifi okur. */
+export function useSharedRecipe(gistId: string, recipeId: string) {
   const [state, setState] = useState<{ recipe?: Recipe; error?: string }>({})
   useEffect(() => {
     readGist(gistId)
@@ -53,6 +54,12 @@ export function SharedRecipeRoute() {
       })
       .catch((e) => setState({ error: (e as Error).message }))
   }, [gistId, recipeId])
+  return state
+}
+
+export function SharedRecipeRoute() {
+  const { gistId = '', recipeId = '' } = useParams()
+  const state = useSharedRecipe(gistId, recipeId)
   if (state.error) return <EmptyState icon={<ChefHat />} title="Paylaşılan tarif açılamadı">{state.error}</EmptyState>
   if (!state.recipe) return <div className="grid place-items-center py-20"><Spinner /></div>
   return <RecipeDetail recipe={state.recipe} source="shared" />
@@ -74,6 +81,8 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
   const nutrition = useMemo(() => computeNutrition(scaled, catalog), [scaled, catalog])
   const cost = useMemo(() => computeCost(scaled, catalog, prices), [scaled, catalog, prices])
   const complete = isComplete(recipe)
+  const loc = useLocation()
+  const cookPath = source === 'shared' ? `${loc.pathname}/pisir` : `/pisir/${recipe.id}`
   const [busy, setBusy] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
   useEffect(() => {
@@ -141,6 +150,7 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
         <div className="max-w-2xl">
           <div className="mb-2 flex flex-wrap items-center gap-2 print:hidden">
             {recipe.category && <Badge tone="brand">{recipe.category}</Badge>}
+            {cuisineLabel(recipe) && <Badge>{cuisineLabel(recipe)}</Badge>}
             {source === 'gallery' && <Badge tone="green">Galeri</Badge>}
             {source === 'shared' && <Badge tone="blue">Paylaşılan</Badge>}
             {source === 'mine' && !complete && <Badge tone="amber">Taslak</Badge>}
@@ -156,9 +166,16 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
           </div>
         </div>
         <div className="flex flex-wrap gap-2 print:hidden">
+          {recipe.steps.length > 0 && (
+            <Link to={`${cookPath}?kisi=${servings}`} className="w-full sm:w-auto">
+              <Button size="lg" className="w-full bg-gradient-to-r from-brand-500 to-rose-600 shadow-md shadow-brand-600/25" icon={<CookingPot size={18} />}>
+                Tarife başla
+              </Button>
+            </Link>
+          )}
           {source === 'mine' ? (
             <>
-              <Link to={`/duzenle/${recipe.id}`}><Button icon={<Pencil size={16} />}>Düzenle</Button></Link>
+              <Link to={`/duzenle/${recipe.id}`}><Button variant="secondary" icon={<Pencil size={16} />}>Düzenle</Button></Link>
               {auth && <Button variant="secondary" icon={<Link2 size={16} />} onClick={share}>Paylaş</Button>}
               {auth && complete && (
                 <Button variant="secondary" icon={busy ? <Spinner /> : <Send size={16} />} onClick={proposeToGallery} disabled={busy}>
@@ -167,7 +184,7 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
               )}
             </>
           ) : (
-            <Button icon={<Copy size={16} />} onClick={copyToMine}>Tariflerime kopyala</Button>
+            <Button variant="secondary" icon={<Copy size={16} />} onClick={copyToMine}>Tariflerime kopyala</Button>
           )}
           <Button variant="secondary" icon={<Printer size={16} />} onClick={() => window.print()}>Yazdır / PDF</Button>
           {source === 'mine' && <Button variant="ghost" icon={<Trash2 size={16} />} onClick={remove} aria-label="Sil" />}

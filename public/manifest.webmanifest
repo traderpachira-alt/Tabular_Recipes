@@ -1,6 +1,6 @@
 {
   "name": "Tabular Tarifler",
-  "short_name": "Tarifler",
+  "short_name": "Tabular",
   "description": "Tarifleri tablo (tabular) formatında oluşturun, saklayın ve paylaşın.",
   "lang": "tr",
   "start_url": "./",

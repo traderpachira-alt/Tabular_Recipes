@@ -44,3 +44,15 @@ describe('öneri issue biçimi', () => {
     expect(parseIssueBody('<!-- tabular-recipes:suggestion v1 -->\n```json\n{"type":"recipe","gistId":"../x","recipeId":"a"}\n```')).toBeNull()
   })
 })
+
+describe('mutfak ve yöre', () => {
+  const r = (extra) => ({ id: 'x', title: 'X', servings: 1, ingredients: [{ id: 'i1', ingredientId: 'un', amount: 1, unit: 'g' }], steps: [], ...extra })
+  it('geçerli mutfak ve Türk yöresi kabul edilir', () => {
+    expect(validateRecipe(r({ cuisine: 'kore' }))).toEqual([])
+    expect(validateRecipe(r({ cuisine: 'turk', region: 'ege' }))).toEqual([])
+  })
+  it('bilinmeyen mutfak ve Türk dışı yöre reddedilir', () => {
+    expect(validateRecipe(r({ cuisine: 'mars' }))).toContain('Geçersiz mutfak: mars')
+    expect(validateRecipe(r({ cuisine: 'italyan', region: 'ege' }))).toContain('Geçersiz yöre: ege')
+  })
+})

@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, ChefHat, Clock, Plus, Search, ShoppingBasket, Users, X } from 'lucide-react'
-import { RECIPE_CATEGORIES, normalizeTr } from '../../shared/schema.js'
+import { CUISINES, RECIPE_CATEGORIES, normalizeTr } from '../../shared/schema.js'
 import { useCatalog, usePublicData, useUser } from '../lib/store'
 import { isComplete } from '../lib/tree'
-import { ingredientName } from '../lib/describe'
+import { cuisineLabel, ingredientName } from '../lib/describe'
 import type { Catalog, Recipe } from '../lib/types'
 import { Combobox } from '../components/Combobox'
 import { ingredientItems } from '../components/EditorForms'
@@ -26,6 +26,7 @@ function RecipeCard({ recipe, catalog, match }: { recipe: Recipe; catalog: Catal
         <div className="flex flex-1 flex-col p-4">
           <div className="mb-1 flex items-center gap-2">
             {recipe.category && <Badge tone="brand">{recipe.category}</Badge>}
+            {cuisineLabel(recipe, false) && <Badge>{cuisineLabel(recipe, false)}</Badge>}
             {!isComplete(recipe) && <Badge tone="amber">Taslak</Badge>}
             {match && (
               <Badge tone={match.have === match.total ? 'green' : 'stone'}>
@@ -49,6 +50,7 @@ function RecipeCard({ recipe, catalog, match }: { recipe: Recipe; catalog: Catal
 function useFiltered(recipes: Recipe[], catalog: Catalog) {
   const [q, setQ] = useState('')
   const [category, setCategory] = useState<string | null>(null)
+  const [cuisine, setCuisine] = useState<string | null>(null)
   const [pantry, setPantry] = useState<string[]>([])
   const result = useMemo(() => {
     const nq = normalizeTr(q)
@@ -60,17 +62,18 @@ function useFiltered(recipes: Recipe[], catalog: Catalog) {
       })
       .filter(({ r, have }) => {
         if (category && r.category !== category) return false
+        if (cuisine && r.cuisine !== cuisine) return false
         if (pantry.length && have === 0) return false
         if (!nq) return true
-        const hay = [r.title, r.description ?? '', ...(r.tags ?? []), ...r.ingredients.map((l) => ingredientName(catalog, l.ingredientId))]
+        const hay = [r.title, r.description ?? '', cuisineLabel(r) ?? '', ...(r.tags ?? []), ...r.ingredients.map((l) => ingredientName(catalog, l.ingredientId))]
         return hay.some((h) => normalizeTr(h).includes(nq))
       })
       .sort((a, b) => (pantry.length ? b.match!.have / b.match!.total - a.match!.have / a.match!.total : a.r.title.localeCompare(b.r.title, 'tr')))
-  }, [recipes, q, category, pantry, catalog])
-  return { q, setQ, category, setCategory, pantry, setPantry, result }
+  }, [recipes, q, category, cuisine, pantry, catalog])
+  return { q, setQ, category, setCategory, cuisine, setCuisine, pantry, setPantry, result }
 }
 
-function Filters({ f, catalog, categories }: { f: ReturnType<typeof useFiltered>; catalog: Catalog; categories: string[] }) {
+function Filters({ f, catalog, categories, cuisines }: { f: ReturnType<typeof useFiltered>; catalog: Catalog; categories: string[]; cuisines: typeof CUISINES }) {
   const items = useMemo(() => ingredientItems(catalog).filter((i) => !f.pantry.includes(i.id)), [catalog, f.pantry])
   return (
     <div className="mb-6 space-y-3">
@@ -115,6 +118,24 @@ function Filters({ f, catalog, categories }: { f: ReturnType<typeof useFiltered>
           </button>
         ))}
       </div>
+      {cuisines.length > 1 && (
+        <div className="flex flex-wrap gap-1.5">
+          {[null, ...cuisines].map((c) => (
+            <button
+              key={c?.id ?? 'all'}
+              onClick={() => f.setCuisine(c?.id ?? null)}
+              className={cx(
+                'rounded-full px-3 py-1 text-sm font-medium transition',
+                f.cuisine === (c?.id ?? null)
+                  ? 'bg-brand-600 text-white'
+                  : 'bg-white text-stone-600 ring-1 ring-stone-200 hover:ring-stone-300 dark:bg-stone-900 dark:text-stone-300 dark:ring-stone-800',
+              )}
+            >
+              {c ? `${c.flag} ${c.label}` : 'Tüm mutfaklar'}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
@@ -126,7 +147,7 @@ function RecipeGrid({ recipes, emptyTitle, emptyBody }: { recipes: Recipe[]; emp
   if (recipes.length === 0) return <EmptyState icon={<BookOpen />} title={emptyTitle}>{emptyBody}</EmptyState>
   return (
     <>
-      <Filters f={f} catalog={catalog} categories={categories} />
+      <Filters f={f} catalog={catalog} categories={categories} cuisines={CUISINES.filter((c) => recipes.some((r) => r.cuisine === c.id))} />
       {f.result.length === 0 ? (
         <EmptyState icon={<Search />} title="Eşleşen tarif yok">Filtreleri değiştirmeyi dene.</EmptyState>
       ) : (

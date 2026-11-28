@@ -6,11 +6,15 @@ import EditorPage from './pages/EditorPage'
 import CatalogPage from './pages/CatalogPage'
 import SettingsPage from './pages/SettingsPage'
 import AdminPage from './pages/AdminPage'
+import { CookRoute, SharedCookRoute } from './pages/CookPage'
 import { EmptyState } from './components/ui'
 import { RouteError } from './components/ErrorBoundary'
 
 // GitHub Pages'te sunucu tarafı yönlendirme olmadığından hash tabanlı yönlendirme kullanılır.
 const router = createHashRouter([
+  // Pişirme modu tam ekran: üst menü ve alt gezinme olmadan
+  { path: '/pisir/:id', element: <CookRoute />, errorElement: <RouteError /> },
+  { path: '/paylasim/:gistId/:recipeId/pisir', element: <SharedCookRoute />, errorElement: <RouteError /> },
   {
     element: <Layout />,
     errorElement: <RouteError />,

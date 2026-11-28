@@ -13,6 +13,8 @@ export declare const TECHNIQUE_KINDS: Record<string, { label: string }>
 export declare const TECHNIQUE_PARAMS: string[]
 export declare const HEAT_LEVELS: Record<string, string>
 export declare const RECIPE_CATEGORIES: string[]
+export declare const CUISINES: { id: string; label: string; flag: string }[]
+export declare const TURKISH_REGIONS: { id: string; label: string }[]
 export declare function normalizeTr(text: string): string
 export declare function slugify(text: string): string
 export declare function validateIngredient(item: unknown): string[]

@@ -7,6 +7,7 @@
     "title": "Mercimek Çorbası",
     "servings": 4,
     "category": "Çorba",
+    "cuisine": "turk",
     "tags": [
       "klasik",
       "vejetaryen",
@@ -180,6 +181,7 @@
     "title": "Menemen",
     "servings": 2,
     "category": "Kahvaltılık",
+    "cuisine": "turk",
     "tags": [
       "kahvaltı",
       "pratik",
@@ -311,6 +313,7 @@
     "title": "Sade Kek",
     "servings": 8,
     "category": "Tatlı",
+    "cuisine": "turk",
     "tags": [
       "fırın",
       "çay saati"
@@ -435,6 +438,7 @@
     "title": "Cacık",
     "servings": 4,
     "category": "Salata & Meze",
+    "cuisine": "turk",
     "tags": [
       "yaz",
       "vejetaryen",

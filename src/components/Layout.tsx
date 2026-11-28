@@ -30,7 +30,7 @@ function SyncBadge() {
   )
 }
 
-function Toasts() {
+export function Toasts() {
   const toasts = useToasts((s) => s.toasts)
   const dismiss = useToasts((s) => s.dismiss)
   return (
@@ -106,9 +106,7 @@ export function Layout() {
       <header className="sticky top-0 z-40 border-b border-stone-200/70 bg-stone-50/80 backdrop-blur-lg print:hidden dark:border-stone-800/70 dark:bg-stone-950/80">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
           <Link to="/" className="flex items-center gap-2.5 font-bold tracking-tight">
-            <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-rose-600 text-white shadow-md shadow-brand-600/25">
-              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="M10.5 5.5v13M3.5 9.8h7M3.5 14.2h7M10.5 12h4.5M15 5.5v13" /></svg>
-            </span>
+            <img src={`${import.meta.env.BASE_URL}icons/icon.svg?v=2`} alt="" className="size-9 rounded-xl shadow-md shadow-brand-600/25" />
             <span className="text-[15px] sm:text-base">Tabular Tarifler</span>
           </Link>
           <nav className="ml-4 hidden items-center gap-1 md:flex">

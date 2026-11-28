@@ -64,6 +64,36 @@ export const RECIPE_CATEGORIES = [
   'Diğer',
 ]
 
+/** Mutfaklar (ülke/bölge). id kalıcıdır, etiket değişebilir. */
+export const CUISINES = [
+  { id: 'turk', label: 'Türk', flag: '🇹🇷' },
+  { id: 'italyan', label: 'İtalyan', flag: '🇮🇹' },
+  { id: 'fransiz', label: 'Fransız', flag: '🇫🇷' },
+  { id: 'ispanyol', label: 'İspanyol', flag: '🇪🇸' },
+  { id: 'yunan', label: 'Yunan', flag: '🇬🇷' },
+  { id: 'ortadogu', label: 'Orta Doğu', flag: '🫓' },
+  { id: 'hint', label: 'Hint', flag: '🇮🇳' },
+  { id: 'cin', label: 'Çin', flag: '🇨🇳' },
+  { id: 'japon', label: 'Japon', flag: '🇯🇵' },
+  { id: 'kore', label: 'Kore', flag: '🇰🇷' },
+  { id: 'tay', label: 'Tay', flag: '🇹🇭' },
+  { id: 'vietnam', label: 'Vietnam', flag: '🇻🇳' },
+  { id: 'meksika', label: 'Meksika', flag: '🇲🇽' },
+  { id: 'amerikan', label: 'Amerikan', flag: '🇺🇸' },
+  { id: 'dunya', label: 'Dünya / Füzyon', flag: '🌍' },
+]
+
+/** Türk mutfağı için yöreler */
+export const TURKISH_REGIONS = [
+  { id: 'marmara', label: 'Marmara' },
+  { id: 'ege', label: 'Ege' },
+  { id: 'akdeniz', label: 'Akdeniz' },
+  { id: 'karadeniz', label: 'Karadeniz' },
+  { id: 'ic-anadolu', label: 'İç Anadolu' },
+  { id: 'dogu-anadolu', label: 'Doğu Anadolu' },
+  { id: 'guneydogu-anadolu', label: 'Güneydoğu Anadolu' },
+]
+
 const TR_MAP = { ç: 'c', ğ: 'g', ı: 'i', i: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' }
 
 /** Türkçe harfleri sadeleştirip küçük harfe çevirir (arama için). */
@@ -149,6 +179,9 @@ export function validateRecipe(r, catalog) {
   if (!optStr(r.description, 2000)) e.push('Açıklama en fazla 2000 karakter')
   if (!isNum(r.servings) || r.servings < 1 || r.servings > 200) e.push('Porsiyon 1–200 arasında olmalı')
   if (r.category !== undefined && !RECIPE_CATEGORIES.includes(r.category)) e.push(`Geçersiz kategori: ${r.category}`)
+  if (r.cuisine !== undefined && !CUISINES.some((c) => c.id === r.cuisine)) e.push(`Geçersiz mutfak: ${r.cuisine}`)
+  if (r.region !== undefined && (r.cuisine !== 'turk' || !TURKISH_REGIONS.some((x) => x.id === r.region)))
+    e.push(`Geçersiz yöre: ${r.region}`)
   if (r.tags !== undefined && (!Array.isArray(r.tags) || r.tags.length > 20 || !r.tags.every((t) => isStr(t, 40))))
     e.push('Etiketler en fazla 20 adet ve 40 karakter olmalı')
   if (!optNum(r.prepMin, 0, 10000) || !optNum(r.cookMin, 0, 10000)) e.push('Süreler 0–10000 dk olmalı')

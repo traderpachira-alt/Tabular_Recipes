@@ -17,7 +17,7 @@ import {
   Wand2,
   X,
 } from 'lucide-react'
-import { RECIPE_CATEGORIES, slugify, validateRecipe } from '../../shared/schema.js'
+import { CUISINES, RECIPE_CATEGORIES, TURKISH_REGIONS, slugify, validateRecipe } from '../../shared/schema.js'
 import { toast, useCatalog, useUser } from '../lib/store'
 import { addStep, getRoots, insertStepAfter, insertStepBefore, isComplete, newId, removeIngredient, removeStep, updateStep } from '../lib/tree'
 import { lineQuantity, nodeSummary, stepDetails, techniqueName, ingredientName } from '../lib/describe'
@@ -150,7 +150,12 @@ interface EditorProps {
 
 function InfoForm({ draft, setDraft }: Omit<EditorProps, 'catalog'>) {
   const [tags, setTags] = useState((draft.tags ?? []).join(', '))
-  const set = (patch: Partial<Recipe>) => setDraft((d) => ({ ...d, ...patch }))
+  const set = (patch: Partial<Recipe>) =>
+    setDraft((d) => {
+      const next = { ...d, ...patch }
+      for (const k of Object.keys(patch) as (keyof Recipe)[]) if (patch[k] === undefined) delete next[k]
+      return next
+    })
   const num = (v: string) => (v === '' ? undefined : Math.max(0, Number(v)))
   return (
     <div className="grid gap-4 sm:grid-cols-6">
@@ -163,6 +168,23 @@ function InfoForm({ draft, setDraft }: Omit<EditorProps, 'catalog'>) {
           {RECIPE_CATEGORIES.map((c) => <option key={c}>{c}</option>)}
         </Select>
       </Field>
+      <Field label="Mutfak" className={draft.cuisine === 'turk' ? 'sm:col-span-3' : 'sm:col-span-6'}>
+        <Select
+          value={draft.cuisine ?? ''}
+          onChange={(e) => set({ cuisine: e.target.value || undefined, ...(e.target.value !== 'turk' ? { region: undefined } : {}) })}
+        >
+          <option value="">Seçiniz</option>
+          {CUISINES.map((c) => <option key={c.id} value={c.id}>{c.flag} {c.label}</option>)}
+        </Select>
+      </Field>
+      {draft.cuisine === 'turk' && (
+        <Field label="Yöre (isteğe bağlı)" className="sm:col-span-3">
+          <Select value={draft.region ?? ''} onChange={(e) => set({ region: e.target.value || undefined })}>
+            <option value="">Belirtilmemiş</option>
+            {TURKISH_REGIONS.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
+          </Select>
+        </Field>
+      )}
       <Field label="Kısa açıklama" className="sm:col-span-6">
         <Textarea value={draft.description ?? ''} onChange={(e) => set({ description: e.target.value })} rows={2} maxLength={2000} />
       </Field>
