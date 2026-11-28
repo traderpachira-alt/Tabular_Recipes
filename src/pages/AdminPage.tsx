@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Check, ExternalLink, Inbox, RefreshCw, ShieldCheck, X } from 'lucide-react'
+import { Check, ExternalLink, Inbox, Pencil, RefreshCw, ShieldCheck, X } from 'lucide-react'
 import { APPROVE_LABEL, parseIssueBody, type SuggestionPayload } from '../../shared/suggestion.js'
 import { TECHNIQUE_KINDS, UNITS } from '../../shared/schema.js'
 import { toast, useCatalog, useUser } from '../lib/store'
-import { addLabel, listSuggestionIssues, readGist, recipeFile, rejectIssue, REPO, type Issue } from '../lib/github'
+import { addLabel, listSuggestionIssues, readGist, recipeFile, rejectIssue, REPO, updateSuggestionIssue, type Issue } from '../lib/github'
+import { IngredientFormDialog, TechniqueFormDialog } from '../components/CatalogDialogs'
+import type { Ingredient, Recipe, Technique } from '../lib/types'
 import { UnsentPanel, useCanApprove, useUnsent } from '../components/UnsentPanel'
-import type { Recipe } from '../lib/types'
 import { TabularView } from '../components/TabularView'
 import { Badge, Button, Card, EmptyState, PageHeader, Spinner } from '../components/ui'
 
@@ -38,8 +39,9 @@ export default function AdminPage() {
       <Card className="mb-6 flex gap-3 p-4 text-sm text-stone-600 dark:text-stone-400">
         <ShieldCheck className="shrink-0 text-brand-600" />
         <p>
-          Onayla, öneriye <code className="rounded bg-stone-100 px-1 dark:bg-stone-800">{APPROVE_LABEL}</code> etiketini ekler. GitHub Action öneriyi
-          doğrular, arşive veya galeriye işler, issue'yu kapatır ve siteyi yeniden yayınlar. Etiket eklemek depoda yazma yetkisi gerektirir.
+          Her öneride üç seçeneğin var: <strong>Düzenle</strong> ile yazım hatalarını ve ürün bilgilerini (kategori, birim, besin değerleri…)
+          düzeltip kaydedebilir ya da hemen onaylayabilirsin; <strong>Onayla</strong> olduğu gibi kabul eder; <strong>Reddet</strong> ortak
+          arşive eklemez. Onaylanan kayıtlar birkaç dakika içinde herkesin arşivinde görünür.
           {!auth && <> İşlem yapmak için <Link className="font-medium underline" to="/ayarlar">GitHub hesabını bağla</Link>.</>}
         </p>
       </Card>
@@ -68,30 +70,60 @@ export default function AdminPage() {
 
 function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void }) {
   const auth = useUser((s) => s.auth)
-  const payload = parseIssueBody(issue.body)
+  const [payload, setPayload] = useState<SuggestionPayload | null>(() => parseIssueBody(issue.body))
   const [busy, setBusy] = useState(false)
+  const [editing, setEditing] = useState(false)
   const approved = issue.labels.some((l) => l.name === APPROVE_LABEL)
+  const editable = payload?.type === 'ingredient' || payload?.type === 'technique'
+
+  const approve = async () => {
+    if (!auth) return
+    await addLabel(issue.number, APPROVE_LABEL, auth.token)
+    toast('success', 'Onaylandı; birkaç dakika içinde ortak arşive eklenir.')
+    onDone()
+  }
 
   const act = async (kind: 'approve' | 'reject') => {
     if (!auth) return
     let reason = ''
     if (kind === 'reject') {
-      const r = prompt('Ret gerekçesi (isteğe bağlı):')
+      const r = prompt('Ret gerekçesi (isteğe bağlı, öneren kişi görür):')
       if (r === null) return
       reason = r
     }
     setBusy(true)
     try {
-      if (kind === 'approve') await addLabel(issue.number, APPROVE_LABEL, auth.token)
-      else await rejectIssue(issue.number, reason, auth.token)
-      toast('success', kind === 'approve' ? 'Onaylandı; Action birkaç saniye içinde işleyecek.' : 'Öneri reddedildi.')
-      onDone()
+      if (kind === 'approve') await approve()
+      else {
+        await rejectIssue(issue.number, reason, auth.token)
+        toast('success', 'Öneri reddedildi.')
+        onDone()
+      }
     } catch (e) {
       toast('error', (e as Error).message)
     } finally {
       setBusy(false)
     }
   }
+
+  /** Düzeltilmiş öneriyi issue'ya yazar; istenirse ardından onaylar. */
+  const saveEdit = async (item: Ingredient | Technique, thenApprove: boolean) => {
+    if (!auth || !payload || payload.type === 'recipe') return
+    const next = { type: payload.type, item } as SuggestionPayload
+    try {
+      await updateSuggestionIssue(issue.number, next, auth.token)
+      setPayload(next)
+      if (thenApprove) await approve()
+      else toast('success', 'Öneri güncellendi.')
+    } catch (e) {
+      toast('error', (e as Error).message)
+      throw e
+    }
+  }
+  const editActions = [
+    { label: 'Kaydet', variant: 'secondary' as const, onSubmit: (item: Ingredient | Technique) => saveEdit(item, false) },
+    { label: 'Kaydet ve onayla', onSubmit: (item: Ingredient | Technique) => saveEdit(item, true) },
+  ]
 
   return (
     <Card className="p-5">
@@ -104,15 +136,34 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
             {approved && <Badge tone="amber">işleniyor…</Badge>}
             <span className="text-xs text-stone-500">#{issue.number} · @{issue.user.login} · {new Date(issue.created_at).toLocaleDateString('tr-TR')}</span>
           </div>
-          <h3 className="mt-1 font-semibold">{issue.title.replace(/^\[Öneri\]\s*/, '')}</h3>
+          <h3 className="mt-1 font-semibold">
+            {payload && payload.type !== 'recipe' ? payload.item.name : issue.title.replace(/^\[Öneri\]\s*/, '')}
+          </h3>
         </div>
-        <div className="flex gap-2">
-          <a href={issue.html_url} target="_blank" rel="noreferrer"><Button size="sm" variant="ghost" icon={<ExternalLink size={14} />}>GitHub</Button></a>
-          <Button size="sm" variant="secondary" disabled={!auth || busy} icon={<X size={14} />} onClick={() => act('reject')}>Reddet</Button>
-          <Button size="sm" disabled={!auth || busy || !payload || approved} icon={busy ? <Spinner /> : <Check size={14} />} onClick={() => act('approve')}>Onayla</Button>
+        <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+          <a href={issue.html_url} target="_blank" rel="noreferrer" title="GitHub'da aç">
+            <Button size="sm" variant="ghost" icon={<ExternalLink size={14} />} aria-label="GitHub'da aç" />
+          </a>
+          {editable && (
+            <Button size="sm" variant="secondary" className="flex-1 sm:flex-none" disabled={!auth || busy || approved} icon={<Pencil size={14} />} onClick={() => setEditing(true)}>
+              Düzenle
+            </Button>
+          )}
+          <Button size="sm" variant="secondary" className="flex-1 text-red-600 sm:flex-none" disabled={!auth || busy} icon={<X size={14} />} onClick={() => act('reject')}>
+            Reddet
+          </Button>
+          <Button size="sm" className="flex-1 sm:flex-none" disabled={!auth || busy || !payload || approved} icon={busy ? <Spinner /> : <Check size={14} />} onClick={() => act('approve')}>
+            Onayla
+          </Button>
         </div>
       </div>
       {payload ? <PayloadPreview payload={payload} /> : <p className="text-sm text-red-600">Issue gövdesi geçerli bir öneri içermiyor.</p>}
+      {payload?.type === 'ingredient' && (
+        <IngredientFormDialog open={editing} onClose={() => setEditing(false)} title="Öneriyi düzenle" mode="edit" initial={payload.item} actions={editActions} />
+      )}
+      {payload?.type === 'technique' && (
+        <TechniqueFormDialog open={editing} onClose={() => setEditing(false)} title="Öneriyi düzenle" mode="edit" initial={payload.item} actions={editActions} />
+      )}
     </Card>
   )
 }

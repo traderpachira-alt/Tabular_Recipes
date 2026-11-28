@@ -50,3 +50,16 @@ export async function submitItem(type: 'ingredient' | 'technique', item: Ingredi
     return false
   }
 }
+
+/** Yöneticinin kendi kaydını reddetmesi: ortak arşive gönderilmez, sadece kişisel arşivde kalır. */
+export function keepPersonal(type: 'ingredient' | 'technique', item: Ingredient | Technique) {
+  useUser.getState().markSubmitted(itemKey(type, item.id), { number: 0, url: '' })
+  toast('info', `"${item.name}" ortak arşive eklenmeyecek; sadece senin tariflerinde kalır.`)
+}
+
+/** Kişisel kaydı günceller (aynı id ile değiştirir). */
+export function saveCustom(type: 'ingredient' | 'technique', item: Ingredient | Technique) {
+  const s = useUser.getState()
+  if (type === 'ingredient') s.addCustomIngredient(item as Ingredient)
+  else s.addCustomTechnique(item as Technique)
+}

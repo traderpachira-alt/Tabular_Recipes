@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Check, ExternalLink, Send } from 'lucide-react'
+import { Check, ExternalLink, Pencil, Send, X } from 'lucide-react'
 import { usePublicData, useUser } from '../lib/store'
-import { itemKey, submitItem, useSuggestFallback } from '../lib/suggest'
+import { itemKey, keepPersonal, saveCustom, submitItem, useSuggestFallback } from '../lib/suggest'
+import { IngredientFormDialog, TechniqueFormDialog } from './CatalogDialogs'
 import { repoPermissions } from '../lib/github'
 import type { Ingredient, Technique } from '../lib/types'
 import { Badge, Button, Card, Modal, Spinner } from './ui'
@@ -57,6 +58,7 @@ export function UnsentPanel({
 }) {
   const auth = useUser((s) => s.auth)
   const [busy, setBusy] = useState<string | null>(null)
+  const [editing, setEditing] = useState<Entry | null>(null)
   if (!entries.length) return null
 
   const run = async (list: Entry[], approve: boolean, key: string) => {
@@ -68,6 +70,23 @@ export function UnsentPanel({
     setBusy(null)
   }
 
+  const reject = (e: Entry) => {
+    if (!confirm(`"${e.item.name}" ortak arşive eklenmesin mi? Sadece senin tariflerinde kalır.`)) return
+    keepPersonal(e.type, e.item)
+  }
+
+  // Düzenle formundaki düğmeler: kaydet / kaydet ve onayla (yönetici) veya kaydet ve gönder
+  const editActions = (e: Entry) => [
+    { label: 'Kaydet', variant: 'secondary' as const, onSubmit: (item: Ingredient | Technique) => saveCustom(e.type, item) },
+    {
+      label: canApprove ? 'Kaydet ve onayla' : 'Kaydet ve gönder',
+      onSubmit: async (item: Ingredient | Technique) => {
+        saveCustom(e.type, item)
+        await submitItem(e.type, item, { approve: canApprove })
+      },
+    },
+  ]
+
   return (
     <Card className="border-l-4 border-amber-400 p-4 sm:p-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -76,16 +95,16 @@ export function UnsentPanel({
           <p className="mt-0.5 text-sm text-stone-500">{description}</p>
         </div>
         {entries.length > 1 && auth && (
-          <div className="flex shrink-0 gap-2">
-            <Button size="sm" variant="secondary" disabled={!!busy} icon={busy === 'all' ? <Spinner /> : <Send size={14} />} onClick={() => run(entries, false, 'all')}>
-              Hepsini gönder
-            </Button>
-            {canApprove && (
-              <Button size="sm" disabled={!!busy} icon={busy === 'all-ok' ? <Spinner /> : <Check size={14} />} onClick={() => run(entries, true, 'all-ok')}>
-                Hepsini onayla
-              </Button>
-            )}
-          </div>
+          <Button
+            size="sm"
+            className="shrink-0 self-start"
+            variant={canApprove ? 'primary' : 'secondary'}
+            disabled={!!busy}
+            icon={busy === 'all' ? <Spinner /> : canApprove ? <Check size={14} /> : <Send size={14} />}
+            onClick={() => run(entries, canApprove, 'all')}
+          >
+            {canApprove ? 'Hepsini onayla' : 'Hepsini gönder'}
+          </Button>
         )}
       </div>
       <ul className="mt-3 divide-y divide-stone-100 dark:divide-stone-800">
@@ -95,13 +114,22 @@ export function UnsentPanel({
             <li key={k} className="flex flex-wrap items-center gap-2 py-2.5">
               <Badge tone={e.type === 'ingredient' ? 'green' : 'blue'}>{e.type === 'ingredient' ? 'Malzeme' : 'Teknik'}</Badge>
               <span className="min-w-0 flex-1 font-medium">{e.item.name}</span>
-              <div className="flex gap-1.5">
-                <Button size="sm" variant="secondary" disabled={!!busy} icon={busy === k ? <Spinner /> : <Send size={14} />} onClick={() => run([e], false, k)}>
-                  Gönder
+              <div className="flex w-full gap-1.5 sm:w-auto">
+                <Button size="sm" variant="secondary" className="flex-1 sm:flex-none" disabled={!!busy} icon={<Pencil size={14} />} onClick={() => setEditing(e)}>
+                  Düzenle
                 </Button>
-                {canApprove && (
-                  <Button size="sm" disabled={!!busy} icon={busy === k + 'ok' ? <Spinner /> : <Check size={14} />} onClick={() => run([e], true, k + 'ok')}>
-                    Onayla
+                {canApprove ? (
+                  <>
+                    <Button size="sm" variant="secondary" className="flex-1 text-red-600 sm:flex-none" disabled={!!busy} icon={<X size={14} />} onClick={() => reject(e)}>
+                      Reddet
+                    </Button>
+                    <Button size="sm" className="flex-1 sm:flex-none" disabled={!!busy} icon={busy === k ? <Spinner /> : <Check size={14} />} onClick={() => run([e], true, k)}>
+                      Onayla
+                    </Button>
+                  </>
+                ) : (
+                  <Button size="sm" className="flex-1 sm:flex-none" disabled={!!busy} icon={busy === k ? <Spinner /> : <Send size={14} />} onClick={() => run([e], false, k)}>
+                    Gönder
                   </Button>
                 )}
               </div>
@@ -114,6 +142,22 @@ export function UnsentPanel({
           Hesabın bağlı değil: "Gönder" GitHub'da hazır doldurulmuş bir sayfa açar, orada "Create" düğmesine basman yeterli.
         </p>
       )}
+      <IngredientFormDialog
+        open={editing?.type === 'ingredient'}
+        onClose={() => setEditing(null)}
+        title="Malzemeyi düzenle"
+        mode="edit"
+        initial={editing?.type === 'ingredient' ? (editing.item as Ingredient) : undefined}
+        actions={editing ? editActions(editing) : []}
+      />
+      <TechniqueFormDialog
+        open={editing?.type === 'technique'}
+        onClose={() => setEditing(null)}
+        title="Tekniği düzenle"
+        mode="edit"
+        initial={editing?.type === 'technique' ? (editing.item as Technique) : undefined}
+        actions={editing ? editActions(editing) : []}
+      />
     </Card>
   )
 }

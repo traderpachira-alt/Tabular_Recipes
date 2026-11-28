@@ -160,6 +160,12 @@ export async function createSuggestionIssue(payload: SuggestionPayload, token: s
   return gh(`/repos/${REPO}/issues`, token, { method: 'POST', body: JSON.stringify({ title, body }) })
 }
 
+/** Açık bir önerinin içeriğini günceller (yönetici düzeltmesi). Onay Action'ı issue gövdesini onay anında okur. */
+export async function updateSuggestionIssue(n: number, payload: SuggestionPayload, token: string) {
+  const { title, body } = buildIssue(payload)
+  await gh(`/repos/${REPO}/issues/${n}`, token, { method: 'PATCH', body: JSON.stringify({ title, body }) })
+}
+
 /** Kullanıcının depodaki yetkileri (yönetici mi?) */
 export async function repoPermissions(token: string): Promise<{ admin: boolean; push: boolean; triage: boolean }> {
   const r = await gh<{ permissions?: { admin?: boolean; push?: boolean; triage?: boolean } }>(`/repos/${REPO}`, token)

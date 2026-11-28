@@ -43,9 +43,12 @@ export default function CatalogPage() {
   const propose = (item: Ingredient | Technique, type: 'ingredient' | 'technique') => void submitItem(type, item)
   const sentBadge = (type: 'ingredient' | 'technique', id: string) => {
     const s = submitted[itemKey(type, id)]
-    return s ? (
+    if (!s) return null
+    // number 0: yönetici ortak arşive eklememeyi seçti
+    if (!s.number) return <Badge className="shrink-0">yalnızca kişisel</Badge>
+    return (
       <a href={s.url} target="_blank" rel="noreferrer" className="shrink-0"><Badge tone="blue">gönderildi #{s.number}</Badge></a>
-    ) : null
+    )
   }
 
   return (

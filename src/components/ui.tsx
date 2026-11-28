@@ -217,7 +217,11 @@ export function Modal({
           </button>
         </div>
         <div className="px-5 py-5">{children}</div>
-        {footer && <div className="flex justify-end gap-2 border-t border-stone-100 px-5 py-4 dark:border-stone-800">{footer}</div>}
+        {footer && (
+          <div className="sticky bottom-0 flex flex-wrap justify-end gap-2 border-t border-stone-100 bg-white/95 px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] backdrop-blur sm:pb-4 dark:border-stone-800 dark:bg-stone-900/95">
+            {footer}
+          </div>
+        )}
       </div>
     </div>
   )
