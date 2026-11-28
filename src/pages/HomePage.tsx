@@ -15,10 +15,10 @@ function RecipeCard({ recipe, catalog, match }: { recipe: Recipe; catalog: Catal
   const names = [...new Set(recipe.ingredients.map((l) => ingredientName(catalog, l.ingredientId)))]
   const time = (recipe.prepMin ?? 0) + (recipe.cookMin ?? 0)
   return (
-    <Link to={`/tarif/${recipe.id}`} className="group block">
+    <Link to={`/tarif/${recipe.id}`} className="group block min-w-0">
       <Card className="flex h-full flex-col overflow-hidden transition group-hover:-translate-y-0.5 group-hover:shadow-lg group-hover:ring-brand-200 dark:group-hover:ring-brand-500/30">
         <div className="pointer-events-none relative h-36 overflow-hidden border-b border-stone-100 bg-stone-50 p-3 dark:border-stone-800 dark:bg-stone-950/40">
-          <div className="origin-top-left scale-[0.62]">
+          <div className="w-max origin-top-left scale-[0.62]">
             <TabularView recipe={recipe} catalog={catalog} compact />
           </div>
           <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white to-transparent dark:from-stone-900" />
@@ -130,7 +130,7 @@ function RecipeGrid({ recipes, emptyTitle, emptyBody }: { recipes: Recipe[]; emp
       {f.result.length === 0 ? (
         <EmptyState icon={<Search />} title="Eşleşen tarif yok">Filtreleri değiştirmeyi dene.</EmptyState>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {f.result.map(({ r, match }) => <RecipeCard key={r.id} recipe={r} catalog={catalog} match={match} />)}
         </div>
       )}

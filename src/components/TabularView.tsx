@@ -1,5 +1,5 @@
-import { useMemo } from 'react'
-import { Check, Clock } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Check, ChevronsRight, Clock } from 'lucide-react'
 import { computeLayout, layoutRows } from '../lib/tree'
 import { kindStyles, lineQuantity, stepDetails, techniqueName } from '../lib/describe'
 import type { Catalog, Recipe, UnitMode } from '../lib/types'
@@ -30,8 +30,8 @@ export function TabularView({ recipe, catalog, unitMode = 'orijinal', selected, 
   if (layout.rows === 0) return null
 
   return (
-    <div className="overflow-x-auto rounded-xl">
-      <table className="tabular w-full text-sm">
+    <ScrollArea>
+      <table className={cx('tabular w-full', compact ? 'text-xs sm:text-sm' : 'text-[13px] sm:text-sm')}>
         <tbody>
           {rows.map((cells, r) => (
             <tr key={r}>
@@ -40,7 +40,7 @@ export function TabularView({ recipe, catalog, unitMode = 'orijinal', selected, 
                 const isFocus = focused === c.nodeId
                 const common = cx(
                   'align-middle transition-colors',
-                  compact ? 'px-2.5 py-1.5' : 'px-3 py-2.5',
+                  compact ? 'px-2 py-1.5 sm:px-2.5' : 'px-2 py-2 sm:px-3 sm:py-2.5',
                   interactive && 'cursor-pointer',
                   interactive && c.isRoot && !isSel && 'outline-2 -outline-offset-4 outline-dashed outline-brand-300/70 dark:outline-brand-500/40',
                   isSel && 'outline-2 -outline-offset-2 outline-brand-500 !bg-brand-100 dark:!bg-brand-500/25',
@@ -55,7 +55,7 @@ export function TabularView({ recipe, catalog, unitMode = 'orijinal', selected, 
                   const qty = lineQuantity(line, catalog, unitMode)
                   return (
                     <td key={c.nodeId} rowSpan={c.rowSpan} colSpan={c.colSpan} onClick={onClick} className={cx(common, 'bg-white dark:bg-stone-900')}>
-                      <div className="flex items-baseline gap-2">
+                      <div className="flex items-baseline gap-1.5 sm:gap-2">
                         {interactive && c.isRoot && (
                           <span
                             className={cx(
@@ -90,7 +90,7 @@ export function TabularView({ recipe, catalog, unitMode = 'orijinal', selected, 
                     onClick={onClick}
                     className={cx(common, style.cell, isFinal && 'border-l-2 !border-l-brand-400')}
                   >
-                    <div className="flex min-w-24 max-w-52 items-start gap-2">
+                    <div className="flex min-w-20 max-w-36 items-start gap-2 sm:min-w-24 sm:max-w-52">
                       {interactive && c.isRoot && (
                         <span
                           className={cx(
@@ -124,6 +124,51 @@ export function TabularView({ recipe, catalog, unitMode = 'orijinal', selected, 
           ))}
         </tbody>
       </table>
+    </ScrollArea>
+  )
+}
+
+/** Yatay kaydırılabilir alan; taşma varsa kenarlarda gölge ve "kaydır" ipucu gösterir (mobil). */
+function ScrollArea({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [edges, setEdges] = useState({ left: false, right: false, h: 0 })
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const update = () =>
+      setEdges({ left: el.scrollLeft > 2, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 2, h: el.offsetHeight })
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    if (el.firstElementChild) ro.observe(el.firstElementChild)
+    return () => {
+      el.removeEventListener('scroll', update)
+      ro.disconnect()
+    }
+  }, [])
+  return (
+    <div className="relative" style={{ ['--sa-h' as string]: `${edges.h}px` }}>
+      <div ref={ref} className="overflow-x-auto overscroll-x-contain rounded-xl [scrollbar-width:thin]">
+        {children}
+      </div>
+      <div
+        className={cx(
+          'pointer-events-none absolute left-0 top-0 h-[var(--sa-h)] w-6 rounded-l-xl bg-gradient-to-r from-stone-900/10 to-transparent transition-opacity print:hidden',
+          edges.left ? 'opacity-100' : 'opacity-0',
+        )}
+      />
+      <div
+        className={cx(
+          'pointer-events-none absolute right-0 top-0 h-[var(--sa-h)] w-10 rounded-r-xl bg-gradient-to-l from-stone-900/15 to-transparent transition-opacity print:hidden',
+          edges.right ? 'opacity-100' : 'opacity-0',
+        )}
+      />
+      {(edges.right || edges.left) && (
+        <p className="mt-1.5 flex items-center justify-end gap-1 text-[11px] font-medium text-stone-400 print:hidden">
+          Tablonun devamı için yana kaydır <ChevronsRight size={13} />
+        </p>
+      )}
     </div>
   )
 }

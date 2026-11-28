@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import {
   ChefHat,
+  Maximize2,
+  X,
   Clock,
   Copy,
   Flame,
@@ -72,6 +75,13 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
   const cost = useMemo(() => computeCost(scaled, catalog, prices), [scaled, catalog, prices])
   const complete = isComplete(recipe)
   const [busy, setBusy] = useState(false)
+  const [fullscreen, setFullscreen] = useState(false)
+  useEffect(() => {
+    if (!fullscreen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = prev }
+  }, [fullscreen])
 
   const copyToMine = () => {
     const now = new Date().toISOString()
@@ -179,10 +189,31 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
               Orijinale dön
             </button>
           )}
-          <div className="ml-auto"><KindLegend /></div>
+          <Button variant="secondary" size="sm" className="ml-auto sm:hidden" icon={<Maximize2 size={14} />} onClick={() => setFullscreen(true)}>
+            Tam ekran
+          </Button>
+          <div className="w-full sm:ml-auto sm:w-auto"><KindLegend /></div>
         </div>
         <TabularView recipe={scaled} catalog={catalog} unitMode={unitMode} />
       </Card>
+
+      {fullscreen && createPortal(
+        <div className="fixed inset-0 z-[70] flex flex-col bg-white pb-[env(safe-area-inset-bottom)] dark:bg-stone-950" role="dialog" aria-label="Tablo tam ekran">
+          <div className="flex items-center gap-3 border-b border-stone-200 px-4 py-3 dark:border-stone-800">
+            <div className="min-w-0 flex-1">
+              <div className="truncate font-semibold">{recipe.title}</div>
+              <div className="text-xs text-stone-500">{servings} kişilik · Daha geniş görünüm için telefonu yan çevir</div>
+            </div>
+            <button className="rounded-full p-2 hover:bg-stone-100 dark:hover:bg-stone-800" onClick={() => setFullscreen(false)} aria-label="Kapat">
+              <X size={20} />
+            </button>
+          </div>
+          <div className="flex-1 overflow-auto p-3">
+            <TabularView recipe={scaled} catalog={catalog} unitMode={unitMode} />
+          </div>
+        </div>,
+        document.body,
+      )}
 
       <div className="grid gap-6 md:grid-cols-2 print:hidden">
         <Card className="p-5">

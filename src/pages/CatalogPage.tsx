@@ -66,7 +66,7 @@ export default function CatalogPage() {
         </Card>
       )}
 
-      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center">
         <Segmented
           value={tab}
           onChange={(t) => { setTab(t); setCat('') }}
@@ -79,7 +79,7 @@ export default function CatalogPage() {
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
           <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ara…" className="pl-9" />
         </div>
-        <Select value={cat} onChange={(e) => setCat(e.target.value)} className="sm:w-56">
+        <Select value={cat} onChange={(e) => setCat(e.target.value)} className="lg:w-56">
           <option value="">{tab === 'malzeme' ? 'Tüm kategoriler' : 'Tüm türler'}</option>
           {tab === 'malzeme'
             ? INGREDIENT_CATEGORIES.map((c) => <option key={c}>{c}</option>)
@@ -92,7 +92,30 @@ export default function CatalogPage() {
       </div>
 
       {tab === 'malzeme' ? (
-        <Card className="overflow-hidden">
+        <>
+        <Card className="divide-y divide-stone-100 overflow-hidden sm:hidden dark:divide-stone-800">
+          {ingredients.map((i) => (
+            <div key={i.id} className="flex items-center gap-3 px-4 py-3">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 font-medium">
+                  <span className="truncate">{i.name}</span>
+                  {i.status === 'pending' && <Badge tone="amber">onay bekliyor</Badge>}
+                </div>
+                <div className="mt-0.5 truncate text-xs text-stone-500">
+                  {i.category} · {UNITS[i.defaultUnit]?.label}
+                  {i.nutrition?.kcal !== undefined && ` · ${i.nutrition.kcal} kcal/100 g`}
+                </div>
+              </div>
+              {i.status === 'pending' && (
+                <div className="flex shrink-0 gap-1">
+                  <Button size="sm" variant="soft" aria-label="Onaya gönder" onClick={() => propose(i, 'ingredient')} icon={<Send size={15} />} />
+                  <Button size="sm" variant="ghost" aria-label="Sil" onClick={() => removeIng(i.id)} icon={<Trash2 size={15} />} />
+                </div>
+              )}
+            </div>
+          ))}
+        </Card>
+        <Card className="hidden overflow-hidden sm:block">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-stone-50 text-left text-xs font-semibold uppercase tracking-wide text-stone-500 dark:bg-stone-800/50">
@@ -133,6 +156,7 @@ export default function CatalogPage() {
             </table>
           </div>
         </Card>
+        </>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {techniques.map((t) => (

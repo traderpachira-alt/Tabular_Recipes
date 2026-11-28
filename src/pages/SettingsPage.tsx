@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
-import { Download, ExternalLink, Cloud, KeyRound, LogOut, RefreshCw, Trash2, Upload, Wallet } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ChevronRight, ShieldCheck, Download, ExternalLink, Cloud, KeyRound, LogOut, RefreshCw, Trash2, Upload, Wallet } from 'lucide-react'
 import { UNITS } from '../../shared/schema.js'
 import { toast, useCatalog, useUser } from '../lib/store'
 import { ingredientName } from '../lib/describe'
@@ -12,6 +13,13 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <PageHeader title="Ayarlar" subtitle="Hesap bağlantısı, kişisel fiyatlar ve yedekleme" />
+      <Link to="/yonetim" className="block md:hidden">
+        <Card className="flex items-center gap-3 p-4">
+          <ShieldCheck size={20} className="text-brand-600" />
+          <span className="flex-1 font-medium">Yönetim paneli</span>
+          <ChevronRight size={18} className="text-stone-400" />
+        </Card>
+      </Link>
       <GitHubCard />
       <PricesCard />
       <BackupCard />
@@ -141,11 +149,11 @@ function PricesCard() {
           {Object.entries(prices)
             .sort(([a], [b]) => ingredientName(catalog, a).localeCompare(ingredientName(catalog, b), 'tr'))
             .map(([id, p]) => (
-              <li key={id} className="flex flex-wrap items-center gap-3 px-4 py-2">
+              <li key={id} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5">
                 <span className="min-w-36 flex-1 text-sm font-medium">{ingredientName(catalog, id)}</span>
-                <div className="flex items-center gap-2">
+                <div className="flex w-full items-center gap-2 sm:w-auto">
                   <Input
-                    className="w-28 text-right"
+                    className="w-24 text-right sm:w-28"
                     inputMode="decimal"
                     defaultValue={p.price || ''}
                     placeholder="0"
@@ -153,7 +161,7 @@ function PricesCard() {
                     aria-label="Fiyat"
                   />
                   <span className="text-sm text-stone-500">₺ /</span>
-                  <UnitSelect className="w-36" value={p.per} onChange={(per) => setPrice(id, { ...p, per })} />
+                  <UnitSelect className="min-w-0 flex-1 sm:w-36 sm:flex-none" value={p.per} onChange={(per) => setPrice(id, { ...p, per })} />
                   <Button size="sm" variant="ghost" onClick={() => setPrice(id, null)} icon={<Trash2 size={14} />} aria-label="Kaldır" />
                 </div>
               </li>

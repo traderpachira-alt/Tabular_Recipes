@@ -111,10 +111,10 @@ export function IngredientLineForm({
           submit()
         }
       }}
-      className={cx('grid gap-2', layout === 'row' ? 'sm:grid-cols-[minmax(0,2fr)_6rem_minmax(0,1.2fr)_minmax(0,1.3fr)_auto]' : 'grid-cols-2')}
+      className={cx('grid grid-cols-2 gap-2', layout === 'row' && 'sm:grid-cols-[minmax(0,2fr)_6rem_minmax(0,1.2fr)_minmax(0,1.3fr)_auto]')}
     >
       <Combobox
-        className={layout === 'stack' ? 'col-span-2' : ''}
+        className={layout === 'stack' ? 'col-span-2' : 'col-span-2 sm:col-span-1'}
         items={items}
         value={ingredientId}
         onChange={pick}
@@ -132,15 +132,15 @@ export function IngredientLineForm({
       />
       <UnitSelect value={unit} onChange={setUnit} />
       <Input
-        className={layout === 'stack' ? 'col-span-2' : ''}
+        className={layout === 'stack' ? 'col-span-2' : 'col-span-2 sm:col-span-1'}
         value={note}
         onChange={(e) => setNote(e.target.value)}
         placeholder="Not (ör. oda sıcaklığında)"
         maxLength={120}
       />
-      <div className={cx('flex gap-2', layout === 'stack' && 'col-span-2 justify-end')}>
+      <div className={cx('col-span-2 flex justify-end gap-2', layout === 'row' && 'sm:col-span-1')}>
         {onCancel && <Button variant="ghost" onClick={onCancel}>Vazgeç</Button>}
-        <Button onClick={submit} disabled={!ingredientId || invalid} icon={!initial ? <Plus size={16} /> : undefined}>
+        <Button className={!initial ? 'max-sm:flex-1' : ''} onClick={submit} disabled={!ingredientId || invalid} icon={!initial ? <Plus size={16} /> : undefined}>
           {submitLabel}
         </Button>
       </div>

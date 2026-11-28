@@ -114,7 +114,7 @@ export function Combobox({ items, value, onChange, placeholder = 'Ara…', onCre
               }
             } else if (e.key === 'Escape') setOpen(false)
           }}
-          className="w-full min-w-0 border-0 bg-transparent py-2 text-sm outline-none placeholder:text-stone-400"
+          className="w-full min-w-0 border-0 bg-transparent py-2 text-base outline-none sm:text-sm placeholder:text-stone-400"
           role="combobox"
           aria-expanded={open}
         />
@@ -140,7 +140,7 @@ export function Combobox({ items, value, onChange, placeholder = 'Ara…', onCre
                   onMouseEnter={() => setActive(idx)}
                   onClick={() => choose(idx)}
                   className={cx(
-                    'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm',
+                    'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-sm sm:py-1.5',
                     idx === active && 'bg-brand-50 text-brand-800 dark:bg-brand-500/15 dark:text-brand-200',
                     it.id === value && 'font-semibold',
                   )}

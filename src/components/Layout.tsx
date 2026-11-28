@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Archive, BookOpen, CheckCircle2, Cloud, CloudOff, Home, Info, Menu, Plus, Settings, ShieldCheck, X, XCircle } from 'lucide-react'
+import { Archive, BookOpen, CheckCircle2, Cloud, CloudOff, Home, Info, Plus, Settings, ShieldCheck, X, XCircle } from 'lucide-react'
 import { usePublicData, useToasts, useUser } from '../lib/store'
 import { Button, Spinner, cx } from './ui'
 
@@ -17,7 +17,7 @@ function SyncBadge() {
   const status = useUser((s) => s.syncStatus)
   if (!auth)
     return (
-      <Link to="/ayarlar" className="hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-stone-500 ring-1 ring-stone-200 hover:text-stone-800 sm:inline-flex dark:ring-stone-800">
+      <Link to="/ayarlar" className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-stone-500 ring-1 ring-stone-200 hover:text-stone-800 dark:ring-stone-800">
         <CloudOff size={13} /> Yerel
       </Link>
     )
@@ -34,7 +34,7 @@ function Toasts() {
   const toasts = useToasts((s) => s.toasts)
   const dismiss = useToasts((s) => s.dismiss)
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-20 z-[60] flex flex-col items-center gap-2 px-4 sm:bottom-6 sm:items-end">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-[60] flex flex-col items-center gap-2 px-4 md:bottom-6 md:items-end">
       {toasts.map((t) => (
         <div
           key={t.id}
@@ -49,18 +49,57 @@ function Toasts() {
   )
 }
 
+const MOBILE_NAV = [
+  { to: '/', label: 'Galeri', icon: Home, end: true },
+  { to: '/tariflerim', label: 'Tariflerim', icon: BookOpen },
+  { to: '/yeni', label: 'Yeni', icon: Plus, primary: true },
+  { to: '/arsiv', label: 'Arşiv', icon: Archive },
+  { to: '/ayarlar', label: 'Ayarlar', icon: Settings },
+]
+
+/** Telefonda uygulama tarzı alt gezinme çubuğu. */
+function BottomNav() {
+  return (
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-stone-200/80 bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg md:hidden print:hidden dark:border-stone-800 dark:bg-stone-950/90">
+      <div className="mx-auto grid max-w-md grid-cols-5">
+        {MOBILE_NAV.map((n) =>
+          n.primary ? (
+            <NavLink key={n.to} to={n.to} className="flex flex-col items-center justify-center py-1.5" aria-label="Yeni tarif">
+              <span className="grid size-11 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-rose-600 text-white shadow-lg shadow-brand-600/30">
+                <n.icon size={22} strokeWidth={2.5} />
+              </span>
+            </NavLink>
+          ) : (
+            <NavLink
+              key={n.to}
+              to={n.to}
+              end={n.end}
+              className={({ isActive }) =>
+                cx('flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium', isActive ? 'text-brand-600 dark:text-brand-400' : 'text-stone-500')
+              }
+            >
+              <n.icon size={21} />
+              {n.label}
+            </NavLink>
+          ),
+        )}
+      </div>
+    </nav>
+  )
+}
+
 export function Layout() {
   const load = usePublicData((s) => s.load)
   const error = usePublicData((s) => s.error)
   const auth = useUser((s) => s.auth)
   const sync = useUser((s) => s.sync)
-  const [menu, setMenu] = useState(false)
   const loc = useLocation()
+  const inEditor = loc.pathname.startsWith('/yeni') || loc.pathname.startsWith('/duzenle')
 
   useEffect(() => { void load() }, [load])
   // Açılışta bir kez Gist ile senkronize et
   useEffect(() => { if (auth) void sync() }, [auth?.gistId]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { setMenu(false); window.scrollTo(0, 0) }, [loc.pathname])
+  useEffect(() => { window.scrollTo(0, 0) }, [loc.pathname])
 
   return (
     <div className="min-h-screen">
@@ -68,9 +107,9 @@ export function Layout() {
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
           <Link to="/" className="flex items-center gap-2.5 font-bold tracking-tight">
             <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-rose-600 text-white shadow-md shadow-brand-600/25">
-              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 6h5M4 12h5M4 18h5M9 6v6M9 12h6M15 12v6M9 18h6M15 18h5" /></svg>
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="M10.5 5.5v13M3.5 9.8h7M3.5 14.2h7M10.5 12h4.5M15 5.5v13" /></svg>
             </span>
-            <span className="hidden sm:inline">Tabular Tarifler</span>
+            <span className="text-[15px] sm:text-base">Tabular Tarifler</span>
           </Link>
           <nav className="ml-4 hidden items-center gap-1 md:flex">
             {NAV.map((n) => (
@@ -88,27 +127,18 @@ export function Layout() {
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <SyncBadge />
-            <Link to="/yeni" className="hidden sm:block"><Button icon={<Plus size={16} />}>Yeni tarif</Button></Link>
-            <button className="rounded-lg p-2 md:hidden" onClick={() => setMenu(!menu)} aria-label="Menü">{menu ? <X /> : <Menu />}</button>
+            <Link to="/yeni" className="hidden md:block"><Button icon={<Plus size={16} />}>Yeni tarif</Button></Link>
           </div>
         </div>
-        {menu && (
-          <nav className="border-t border-stone-200 px-4 py-2 md:hidden dark:border-stone-800">
-            {[{ to: '/yeni', label: 'Yeni tarif', icon: Plus, end: false }, ...NAV].map((n) => (
-              <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cx('flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium', isActive && 'bg-white dark:bg-stone-900')}>
-                <n.icon size={17} /> {n.label}
-              </NavLink>
-            ))}
-          </nav>
-        )}
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-8 print:p-0">
+      <main className={cx('mx-auto max-w-6xl px-4 py-6 sm:py-8 print:p-0', !inEditor && 'pb-28 md:pb-8')}>
         {error && <div className="mb-6 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-300">Genel veriler yüklenemedi: {error}</div>}
         <Outlet />
       </main>
-      <footer className="mx-auto max-w-6xl px-4 pb-10 pt-4 text-xs text-stone-400 print:hidden">
+      <footer className="mx-auto hidden max-w-6xl px-4 pb-10 pt-4 text-xs text-stone-400 md:block print:hidden">
         Tabular Tarifler · Besin değerleri yaklaşıktır.
       </footer>
+      {!inEditor && <BottomNav />}
       <Toasts />
     </div>
   )

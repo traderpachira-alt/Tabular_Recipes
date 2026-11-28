@@ -75,7 +75,7 @@ export function Badge({ tone = 'stone', children, className }: { tone?: 'stone' 
 }
 
 const fieldBase =
-  'block w-full rounded-xl border-0 bg-white px-3 py-2 text-sm text-stone-900 shadow-sm ring-1 ring-inset ring-stone-300 placeholder:text-stone-400 focus:ring-2 focus:ring-inset focus:ring-brand-500 dark:bg-stone-900 dark:text-stone-100 dark:ring-stone-700'
+  'block w-full rounded-xl border-0 bg-white px-3 py-2 text-base text-stone-900 sm:text-sm shadow-sm ring-1 ring-inset ring-stone-300 placeholder:text-stone-400 focus:ring-2 focus:ring-inset focus:ring-brand-500 dark:bg-stone-900 dark:text-stone-100 dark:ring-stone-700'
 
 export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cx(fieldBase, className)} {...props} />

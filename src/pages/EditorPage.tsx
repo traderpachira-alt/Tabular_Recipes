@@ -14,6 +14,7 @@ import {
   Trash2,
   Undo2,
   Wand2,
+  X,
 } from 'lucide-react'
 import { RECIPE_CATEGORIES, slugify, validateRecipe } from '../../shared/schema.js'
 import { toast, useCatalog, useUser } from '../lib/store'
@@ -81,7 +82,7 @@ export default function EditorPage() {
 
   return (
     <div className="pb-28">
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-5 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{id ? 'Tarifi düzenle' : 'Yeni tarif'}</h1>
           <p className="mt-1 text-stone-500">
@@ -106,7 +107,7 @@ export default function EditorPage() {
         <TableEditor draft={draft} setDraft={setDraft} catalog={catalog} />
       )}
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-white/85 backdrop-blur dark:border-stone-800 dark:bg-stone-950/85">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-stone-800 dark:bg-stone-950/90">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
           <div className="min-w-0 flex-1 text-sm">
             {errors.length ? (
@@ -120,14 +121,16 @@ export default function EditorPage() {
               </span>
             ) : (
               <span className="text-stone-500">
-                {draft.ingredients.length} malzeme · {draft.steps.length} adım · {getRoots(draft).length} açık uç
+                {draft.ingredients.length} malzeme · {draft.steps.length} adım<span className="hidden sm:inline"> · {getRoots(draft).length} açık uç</span>
               </span>
             )}
           </div>
           {!id && (
-            <Button variant="ghost" onClick={reset} icon={<Trash2 size={16} />} className="hidden sm:inline-flex">
-              Taslağı sil
-            </Button>
+            <span className="hidden sm:block">
+              <Button variant="ghost" onClick={reset} icon={<Trash2 size={16} />}>
+                Taslağı sil
+              </Button>
+            </span>
           )}
           <Button onClick={save} disabled={errors.length > 0} icon={<Save size={16} />}>
             Kaydet
@@ -456,6 +459,13 @@ function TableEditor({ draft, setDraft, catalog }: EditorProps) {
   const editTarget = focused ?? (selected.size === 1 ? [...selected][0] : null)
   const editLine = draft.ingredients.find((i) => i.id === editTarget)
   const editStep = draft.steps.find((s) => s.id === editTarget)
+  const sheetOpen = selected.size > 0 || !!editLine || !!editStep
+  // Telefonda panel önce küçük açılır, böylece tabloda seçim yapmaya devam edilebilir
+  const [expanded, setExpanded] = useState(false)
+  useEffect(() => { if (!sheetOpen) setExpanded(false) }, [sheetOpen])
+  useEffect(() => { if (focused) setExpanded(true) }, [focused])
+  const closeSheet = () => { setSelected(new Set()); setFocused(null) }
+  const sheetLabel = selected.size > 0 ? `${selected.size} öğe seçili` : editLine ? 'Malzemeyi düzenle' : 'Adımı düzenle'
 
   return (
     <div className="space-y-5">
@@ -495,7 +505,25 @@ function TableEditor({ draft, setDraft, catalog }: EditorProps) {
           )}
         </Card>
 
-        <div className="space-y-4 lg:sticky lg:top-20 lg:h-fit">
+        <div
+          className={cx(
+            'lg:sticky lg:top-20 lg:h-fit',
+            sheetOpen &&
+              'max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:max-h-[70vh] max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:rounded-t-3xl max-lg:border-t max-lg:border-stone-200 max-lg:bg-stone-50 max-lg:px-3 max-lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))] max-lg:shadow-[0_-16px_40px_rgba(0,0,0,0.18)] dark:max-lg:border-stone-800 dark:max-lg:bg-stone-900',
+          )}
+        >
+          {sheetOpen && (
+            <div className="sticky top-0 z-10 -mx-3 flex items-center gap-2 bg-stone-50 px-4 pb-2 pt-3 lg:hidden dark:bg-stone-900">
+              <span className="flex-1 text-sm font-semibold">{sheetLabel}</span>
+              <Button size="sm" variant={expanded ? 'ghost' : 'primary'} onClick={() => setExpanded(!expanded)}>
+                {expanded ? 'Küçült' : selected.size > 0 ? 'İşlem seç' : 'Düzenle'}
+              </Button>
+              <button type="button" className="rounded-full p-1.5 text-stone-500 hover:bg-stone-200 dark:hover:bg-stone-800" onClick={closeSheet} aria-label="Kapat">
+                <X size={18} />
+              </button>
+            </div>
+          )}
+          <div className={cx('space-y-4', sheetOpen && !expanded && 'max-lg:hidden')}>
           {selected.size > 0 && (
             <Card className="p-4">
               <div className="mb-3 flex items-center gap-2">
@@ -561,11 +589,12 @@ function TableEditor({ draft, setDraft, catalog }: EditorProps) {
               <p className="font-medium text-stone-700 dark:text-stone-300">Nasıl çalışır?</p>
               <ol className="mt-2 list-inside list-decimal space-y-1">
                 <li>Birlikte işlenecek malzemeleri (veya ara ürünleri) tabloda seç.</li>
-                <li>Sağda tekniği seç, gerekirse süre/sıcaklık gir.</li>
+                <li>Açılan panelde tekniği seç, gerekirse süre/sıcaklık gir.</li>
                 <li>"Birleştir" ile yeni sütun oluşur. Tek bir sonuç kalana kadar devam et.</li>
               </ol>
             </Card>
           )}
+          </div>
         </div>
       </div>
     </div>
