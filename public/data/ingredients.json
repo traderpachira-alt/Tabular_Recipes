@@ -1,0 +1,1371 @@
+[
+  {
+    "id": "bugday-unu",
+    "name": "Buğday unu",
+    "category": "Tahıl & Un",
+    "defaultUnit": "su-bardagi",
+    "density": 0.57,
+    "nutrition": {
+      "kcal": 364,
+      "protein": 10.3,
+      "carb": 76.3,
+      "fat": 1
+    },
+    "aliases": [
+      "un"
+    ]
+  },
+  {
+    "id": "tam-bugday-unu",
+    "name": "Tam buğday unu",
+    "category": "Tahıl & Un",
+    "defaultUnit": "su-bardagi",
+    "density": 0.55,
+    "nutrition": {
+      "kcal": 340,
+      "protein": 13.2,
+      "carb": 72,
+      "fat": 2.5
+    }
+  },
+  {
+    "id": "misir-nisastasi",
+    "name": "Mısır nişastası",
+    "category": "Tahıl & Un",
+    "defaultUnit": "yemek-kasigi",
+    "density": 0.6,
+    "nutrition": {
+      "kcal": 381,
+      "protein": 0.3,
+      "carb": 91,
+      "fat": 0.1
+    },
+    "aliases": [
+      "nişasta"
+    ]
+  },
+  {
+    "id": "irmik",
+    "name": "İrmik",
+    "category": "Tahıl & Un",
+    "defaultUnit": "su-bardagi",
+    "density": 0.65,
+    "nutrition": {
+      "kcal": 360,
+      "protein": 12.7,
+      "carb": 73,
+      "fat": 1
+    }
+  },
+  {
+    "id": "pirinc",
+    "name": "Pirinç",
+    "category": "Tahıl & Un",
+    "defaultUnit": "su-bardagi",
+    "density": 0.85,
+    "nutrition": {
+      "kcal": 360,
+      "protein": 6.6,
+      "carb": 79,
+      "fat": 0.6
+    }
+  },
+  {
+    "id": "bulgur",
+    "name": "Bulgur",
+    "category": "Tahıl & Un",
+    "defaultUnit": "su-bardagi",
+    "density": 0.7,
+    "nutrition": {
+      "kcal": 342,
+      "protein": 12.3,
+      "carb": 76,
+      "fat": 1.3
+    }
+  },
+  {
+    "id": "makarna",
+    "name": "Makarna",
+    "category": "Tahıl & Un",
+    "defaultUnit": "g",
+    "unitWeights": {
+      "paket": 500
+    },
+    "nutrition": {
+      "kcal": 371,
+      "protein": 13,
+      "carb": 75,
+      "fat": 1.5
+    }
+  },
+  {
+    "id": "yulaf-ezmesi",
+    "name": "Yulaf ezmesi",
+    "category": "Tahıl & Un",
+    "defaultUnit": "su-bardagi",
+    "density": 0.4,
+    "nutrition": {
+      "kcal": 389,
+      "protein": 16.9,
+      "carb": 66,
+      "fat": 6.9
+    }
+  },
+  {
+    "id": "galeta-unu",
+    "name": "Galeta unu",
+    "category": "Tahıl & Un",
+    "defaultUnit": "yemek-kasigi",
+    "density": 0.45,
+    "nutrition": {
+      "kcal": 395,
+      "protein": 13,
+      "carb": 72,
+      "fat": 5.3
+    }
+  },
+  {
+    "id": "ekmek",
+    "name": "Ekmek",
+    "category": "Tahıl & Un",
+    "defaultUnit": "dilim",
+    "unitWeights": {
+      "dilim": 30,
+      "adet": 350
+    },
+    "nutrition": {
+      "kcal": 265,
+      "protein": 9,
+      "carb": 49,
+      "fat": 3.2
+    }
+  },
+  {
+    "id": "yufka",
+    "name": "Yufka",
+    "category": "Hamur İşi Malzemesi",
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 120
+    },
+    "nutrition": {
+      "kcal": 290,
+      "protein": 9,
+      "carb": 60,
+      "fat": 1.5
+    }
+  },
+  {
+    "id": "kuru-maya",
+    "name": "Kuru maya",
+    "category": "Hamur İşi Malzemesi",
+    "defaultUnit": "paket",
+    "density": 0.6,
+    "unitWeights": {
+      "paket": 10
+    },
+    "nutrition": {
+      "kcal": 325,
+      "protein": 40,
+      "carb": 41,
+      "fat": 7.6
+    }
+  },
+  {
+    "id": "yas-maya",
+    "name": "Yaş maya",
+    "category": "Hamur İşi Malzemesi",
+    "defaultUnit": "g",
+    "unitWeights": {
+      "paket": 42
+    },
+    "nutrition": {
+      "kcal": 105,
+      "protein": 8.4,
+      "carb": 18,
+      "fat": 1.9
+    }
+  },
+  {
+    "id": "kabartma-tozu",
+    "name": "Kabartma tozu",
+    "category": "Hamur İşi Malzemesi",
+    "defaultUnit": "paket",
+    "density": 0.9,
+    "unitWeights": {
+      "paket": 10
+    },
+    "nutrition": {
+      "kcal": 53,
+      "protein": 0,
+      "carb": 28,
+      "fat": 0
+    }
+  },
+  {
+    "id": "karbonat",
+    "name": "Karbonat",
+    "category": "Hamur İşi Malzemesi",
+    "defaultUnit": "cay-kasigi",
+    "density": 1.1,
+    "nutrition": {
+      "kcal": 0,
+      "protein": 0,
+      "carb": 0,
+      "fat": 0
+    }
+  },
+  {
+    "id": "vanilin",
+    "name": "Vanilin",
+    "category": "Hamur İşi Malzemesi",
+    "defaultUnit": "paket",
+    "unitWeights": {
+      "paket": 5
+    },
+    "nutrition": {
+      "kcal": 288,
+      "protein": 0,
+      "carb": 13,
+      "fat": 0
+    }
+  },
+  {
+    "id": "kakao",
+    "name": "Kakao",
+    "category": "Hamur İşi Malzemesi",
+    "defaultUnit": "yemek-kasigi",
+    "density": 0.45,
+    "nutrition": {
+      "kcal": 228,
+      "protein": 19.6,
+      "carb": 58,
+      "fat": 13.7
+    }
+  },
+  {
+    "id": "bitter-cikolata",
+    "name": "Bitter çikolata",
+    "category": "Şeker & Tatlandırıcı",
+    "defaultUnit": "g",
+    "unitWeights": {
+      "paket": 80
+    },
+    "nutrition": {
+      "kcal": 546,
+      "protein": 4.9,
+      "carb": 61,
+      "fat": 31
+    }
+  },
+  {
+    "id": "toz-seker",
+    "name": "Toz şeker",
+    "category": "Şeker & Tatlandırıcı",
+    "defaultUnit": "su-bardagi",
+    "density": 0.85,
+    "nutrition": {
+      "kcal": 387,
+      "protein": 0,
+      "carb": 100,
+      "fat": 0
+    },
+    "aliases": [
+      "şeker"
+    ]
+  },
+  {
+    "id": "pudra-sekeri",
+    "name": "Pudra şekeri",
+    "category": "Şeker & Tatlandırıcı",
+    "defaultUnit": "su-bardagi",
+    "density": 0.56,
+    "nutrition": {
+      "kcal": 389,
+      "protein": 0,
+      "carb": 99.8,
+      "fat": 0
+    }
+  },
+  {
+    "id": "esmer-seker",
+    "name": "Esmer şeker",
+    "category": "Şeker & Tatlandırıcı",
+    "defaultUnit": "su-bardagi",
+    "density": 0.8,
+    "nutrition": {
+      "kcal": 380,
+      "protein": 0.1,
+      "carb": 98,
+      "fat": 0
+    }
+  },
+  {
+    "id": "bal",
+    "name": "Bal",
+    "category": "Şeker & Tatlandırıcı",
+    "defaultUnit": "yemek-kasigi",
+    "density": 1.42,
+    "nutrition": {
+      "kcal": 304,
+      "protein": 0.3,
+      "carb": 82.4,
+      "fat": 0
+    }
+  },
+  {
+    "id": "pekmez",
+    "name": "Pekmez",
+    "category": "Şeker & Tatlandırıcı",
+    "defaultUnit": "yemek-kasigi",
+    "density": 1.4,
+    "nutrition": {
+      "kcal": 293,
+      "protein": 0,
+      "carb": 75,
+      "fat": 0
+    }
+  },
+  {
+    "id": "yumurta",
+    "name": "Yumurta",
+    "category": "Yumurta",
+    "defaultUnit": "adet",
+    "density": 1.03,
+    "unitWeights": {
+      "adet": 50
+    },
+    "nutrition": {
+      "kcal": 143,
+      "protein": 12.6,
+      "carb": 0.7,
+      "fat": 9.5
+    }
+  },
+  {
+    "id": "sut",
+    "name": "Süt",
+    "category": "Süt Ürünleri",
+    "defaultUnit": "su-bardagi",
+    "density": 1.03,
+    "nutrition": {
+      "kcal": 61,
+      "protein": 3.2,
+      "carb": 4.8,
+      "fat": 3.3
+    }
+  },
+  {
+    "id": "yogurt",
+    "name": "Yoğurt",
+    "category": "Süt Ürünleri",
+    "defaultUnit": "su-bardagi",
+    "density": 1.03,
+    "nutrition": {
+      "kcal": 61,
+      "protein": 3.5,
+      "carb": 4.7,
+      "fat": 3.3
+    }
+  },
+  {
+    "id": "suzme-yogurt",
+    "name": "Süzme yoğurt",
+    "category": "Süt Ürünleri",
+    "defaultUnit": "yemek-kasigi",
+    "density": 1.05,
+    "nutrition": {
+      "kcal": 97,
+      "protein": 9,
+      "carb": 4,
+      "fat": 5
+    }
+  },
+  {
+    "id": "sivi-krema",
+    "name": "Sıvı krema",
+    "category": "Süt Ürünleri",
+    "defaultUnit": "ml",
+    "density": 1,
+    "unitWeights": {
+      "paket": 200
+    },
+    "nutrition": {
+      "kcal": 340,
+      "protein": 2.8,
+      "carb": 2.7,
+      "fat": 36
+    },
+    "aliases": [
+      "krema"
+    ]
+  },
+  {
+    "id": "tereyagi",
+    "name": "Tereyağı",
+    "category": "Süt Ürünleri",
+    "defaultUnit": "yemek-kasigi",
+    "density": 0.91,
+    "nutrition": {
+      "kcal": 717,
+      "protein": 0.9,
+      "carb": 0.1,
+      "fat": 81
+    }
+  },
+  {
+    "id": "beyaz-peynir",
+    "name": "Beyaz peynir",
+    "category": "Süt Ürünleri",
+    "defaultUnit": "g",
+    "unitWeights": {
+      "dilim": 30
+    },
+    "nutrition": {
+      "kcal": 264,
+      "protein": 14,
+      "carb": 4,
+      "fat": 21
+    }
+  },
+  {
+    "id": "kasar-peyniri",
+    "name": "Kaşar peyniri",
+    "category": "Süt Ürünleri",
+    "defaultUnit": "g",
+    "unitWeights": {
+      "dilim": 20
+    },
+    "nutrition": {
+      "kcal": 380,
+      "protein": 25,
+      "carb": 2,
+      "fat": 30
+    }
+  },
+  {
+    "id": "lor-peyniri",
+    "name": "Lor peyniri",
+    "category": "Süt Ürünleri",
+    "defaultUnit": "g",
+    "nutrition": {
+      "kcal": 98,
+      "protein": 11,
+      "carb": 3,
+      "fat": 4
+    }
+  },
+  {
+    "id": "labne",
+    "name": "Labne",
+    "category": "Süt Ürünleri",
+    "defaultUnit": "yemek-kasigi",
+    "density": 1,
+    "nutrition": {
+      "kcal": 230,
+      "protein": 6,
+      "carb": 4,
+      "fat": 21
+    }
+  },
+  {
+    "id": "zeytinyagi",
+    "name": "Zeytinyağı",
+    "category": "Yağ",
+    "defaultUnit": "yemek-kasigi",
+    "density": 0.91,
+    "nutrition": {
+      "kcal": 884,
+      "protein": 0,
+      "carb": 0,
+      "fat": 100
+    }
+  },
+  {
+    "id": "aycicek-yagi",
+    "name": "Ayçiçek yağı",
+    "category": "Yağ",
+    "defaultUnit": "su-bardagi",
+    "density": 0.92,
+    "nutrition": {
+      "kcal": 884,
+      "protein": 0,
+      "carb": 0,
+      "fat": 100
+    },
+    "aliases": [
+      "sıvı yağ"
+    ]
+  },
+  {
+    "id": "domates",
+    "name": "Domates",
+    "category": "Sebze",
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 150
+    },
+    "nutrition": {
+      "kcal": 18,
+      "protein": 0.9,
+      "carb": 3.9,
+      "fat": 0.2
+    }
+  },
+  {
+    "id": "sogan",
+    "name": "Soğan",
+    "category": "Sebze",
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 110
+    },
+    "nutrition": {
+      "kcal": 40,
+      "protein": 1.1,
+      "carb": 9.3,
+      "fat": 0.1
+    },
+    "aliases": [
+      "kuru soğan"
+    ]
+  },
+  {
+    "id": "taze-sogan",
+    "name": "Taze soğan",
+    "category": "Sebze",
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 15,
+      "demet": 100
+    },
+    "nutrition": {
+      "kcal": 32,
+      "protein": 1.8,
+      "carb": 7.3,
+      "fat": 0.2
+    }
+  },
+  {
+    "id": "sarimsak",
+    "name": "Sarımsak",
+    "category": "Sebze",
+    "defaultUnit": "dis",
+    "unitWeights": {
+      "dis": 5,
+      "adet": 40
+    },
+    "nutrition": {
+      "kcal": 149,
+      "protein": 6.4,
+      "carb": 33,
+      "fat": 0.5
+    }
+  },
+  {
+    "id": "patates",
+    "name": "Patates",
+    "category": "Sebze",
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 170
+    },
+    "nutrition": {
+      "kcal": 77,
+      "protein": 2,
+      "carb": 17,
+      "fat": 0.1
+    }
+  },
+  {
+    "id": "havuc",
+    "name": "Havuç",
+    "category": "Sebze",
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 70
+    },
+    "nutrition": {
+      "kcal": 41,
+      "protein": 0.9,
+      "carb": 9.6,
+      "fat": 0.2
+    }
+  },
+  {
+    "id": "salatalik",
+    "name": "Salatalık",
+    "category": "Sebze",
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 200
+    },
+    "nutrition": {
+      "kcal": 15,
+      "protein": 0.7,
+      "carb": 3.6,
+      "fat": 0.1
+    }
+  },
+  {
+    "id": "kabak",
+    "name": "Kabak",
+    "category": "Sebze",
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 200
+    },
+    "nutrition": {
+      "kcal": 17,
+      "protein": 1.2,
+      "carb": 3.1,
+      "fat": 0.3
+    }
+  },
+  {
+    "id": "patlican",
+    "name": "Patlıcan",
+    "category": "Sebze",
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 250
+    },
+    "nutrition": {
+      "kcal": 25,
+      "protein": 1,
+      "carb": 6,
+      "fat": 0.2
+    }
+  },
+  {
+    "id": "sivri-biber",
+    "name": "Sivri biber",
+    "category": "Sebze",
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 15
+    },
+    "nutrition": {
+      "kcal": 20,
+      "protein": 0.9,
+      "carb": 4.6,
+      "fat": 0.2
+    },
+    "aliases": [
+      "yeşil biber"
+    ]
+  },
+  {
+    "id": "kapya-biber",
+    "name": "Kapya biber",
+    "category": "Sebze",
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 120
+    },
+    "nutrition": {
+      "kcal": 31,
+      "protein": 1,
+      "carb": 6,
+      "fat": 0.3
+    },
+    "aliases": [
+      "kırmızı biber"
+    ]
+  },
+  {
+    "id": "ispanak",
+    "name": "Ispanak",
+    "category": "Sebze",
+    "defaultUnit": "g",
+    "unitWeights": {
+      "demet": 500
+    },
+    "nutrition": {
+      "kcal": 23,
+      "protein": 2.9,
+      "carb": 3.6,
+      "fat": 0.4
+    }
+  },
+  {
+    "id": "mantar",
+    "name": "Mantar",
+    "category": "Sebze",
+    "defaultUnit": "g",
+    "unitWeights": {
+      "adet": 20
+    },
+    "nutrition": {
+      "kcal": 22,
+      "protein": 3.1,
+      "carb": 3.3,
+      "fat": 0.3
+    }
+  },
+  {
+    "id": "maydanoz",
+    "name": "Maydanoz",
+    "category": "Baharat & Ot",
+    "defaultUnit": "demet",
+    "unitWeights": {
+      "demet": 50
+    },
+    "nutrition": {
+      "kcal": 36,
+      "protein": 3,
+      "carb": 6.3,
+      "fat": 0.8
+    }
+  },
+  {
+    "id": "dereotu",
+    "name": "Dereotu",
+    "category": "Baharat & Ot",
+    "defaultUnit": "demet",
+    "unitWeights": {
+      "demet": 50
+    },
+    "nutrition": {
+      "kcal": 43,
+      "protein": 3.5,
+      "carb": 7,
+      "fat": 1.1
+    }
+  },
+  {
+    "id": "taze-nane",
+    "name": "Taze nane",
+    "category": "Baharat & Ot",
+    "defaultUnit": "demet",
+    "unitWeights": {
+      "demet": 30
+    },
+    "nutrition": {
+      "kcal": 70,
+      "protein": 3.8,
+      "carb": 15,
+      "fat": 0.9
+    }
+  },
+  {
+    "id": "limon",
+    "name": "Limon",
+    "category": "Meyve",
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 100
+    },
+    "nutrition": {
+      "kcal": 29,
+      "protein": 1.1,
+      "carb": 9.3,
+      "fat": 0.3
+    }
+  },
+  {
+    "id": "limon-suyu",
+    "name": "Limon suyu",
+    "category": "Sıvı",
+    "defaultUnit": "yemek-kasigi",
+    "density": 1.03,
+    "nutrition": {
+      "kcal": 22,
+      "protein": 0.4,
+      "carb": 6.9,
+      "fat": 0.2
+    }
+  },
+  {
+    "id": "elma",
+    "name": "Elma",
+    "category": "Meyve",
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 180
+    },
+    "nutrition": {
+      "kcal": 52,
+      "protein": 0.3,
+      "carb": 14,
+      "fat": 0.2
+    }
+  },
+  {
+    "id": "muz",
+    "name": "Muz",
+    "category": "Meyve",
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 120
+    },
+    "nutrition": {
+      "kcal": 89,
+      "protein": 1.1,
+      "carb": 23,
+      "fat": 0.3
+    }
+  },
+  {
+    "id": "cilek",
+    "name": "Çilek",
+    "category": "Meyve",
+    "defaultUnit": "g",
+    "unitWeights": {
+      "adet": 12
+    },
+    "nutrition": {
+      "kcal": 32,
+      "protein": 0.7,
+      "carb": 7.7,
+      "fat": 0.3
+    }
+  },
+  {
+    "id": "kuru-uzum",
+    "name": "Kuru üzüm",
+    "category": "Meyve",
+    "defaultUnit": "yemek-kasigi",
+    "density": 0.6,
+    "nutrition": {
+      "kcal": 299,
+      "protein": 3,
+      "carb": 79,
+      "fat": 0.5
+    }
+  },
+  {
+    "id": "kirmizi-mercimek",
+    "name": "Kırmızı mercimek",
+    "category": "Bakliyat",
+    "defaultUnit": "su-bardagi",
+    "density": 0.85,
+    "nutrition": {
+      "kcal": 358,
+      "protein": 24,
+      "carb": 60,
+      "fat": 1.5
+    }
+  },
+  {
+    "id": "yesil-mercimek",
+    "name": "Yeşil mercimek",
+    "category": "Bakliyat",
+    "defaultUnit": "su-bardagi",
+    "density": 0.85,
+    "nutrition": {
+      "kcal": 352,
+      "protein": 25,
+      "carb": 60,
+      "fat": 1
+    }
+  },
+  {
+    "id": "nohut",
+    "name": "Nohut",
+    "category": "Bakliyat",
+    "defaultUnit": "su-bardagi",
+    "density": 0.8,
+    "nutrition": {
+      "kcal": 364,
+      "protein": 19,
+      "carb": 61,
+      "fat": 6
+    }
+  },
+  {
+    "id": "kuru-fasulye",
+    "name": "Kuru fasulye",
+    "category": "Bakliyat",
+    "defaultUnit": "su-bardagi",
+    "density": 0.8,
+    "nutrition": {
+      "kcal": 333,
+      "protein": 23,
+      "carb": 60,
+      "fat": 0.8
+    }
+  },
+  {
+    "id": "tavuk-gogsu",
+    "name": "Tavuk göğsü",
+    "category": "Et & Tavuk",
+    "defaultUnit": "g",
+    "unitWeights": {
+      "adet": 250
+    },
+    "nutrition": {
+      "kcal": 120,
+      "protein": 22.5,
+      "carb": 0,
+      "fat": 2.6
+    }
+  },
+  {
+    "id": "tavuk-but",
+    "name": "Tavuk but",
+    "category": "Et & Tavuk",
+    "defaultUnit": "g",
+    "unitWeights": {
+      "adet": 200
+    },
+    "nutrition": {
+      "kcal": 177,
+      "protein": 17,
+      "carb": 0,
+      "fat": 12
+    }
+  },
+  {
+    "id": "dana-kiyma",
+    "name": "Dana kıyma",
+    "category": "Et & Tavuk",
+    "defaultUnit": "g",
+    "nutrition": {
+      "kcal": 250,
+      "protein": 17,
+      "carb": 0,
+      "fat": 20
+    },
+    "aliases": [
+      "kıyma"
+    ]
+  },
+  {
+    "id": "dana-kusbasi",
+    "name": "Dana kuşbaşı",
+    "category": "Et & Tavuk",
+    "defaultUnit": "g",
+    "nutrition": {
+      "kcal": 158,
+      "protein": 20,
+      "carb": 0,
+      "fat": 8
+    }
+  },
+  {
+    "id": "kuzu-eti",
+    "name": "Kuzu eti",
+    "category": "Et & Tavuk",
+    "defaultUnit": "g",
+    "nutrition": {
+      "kcal": 282,
+      "protein": 16.6,
+      "carb": 0,
+      "fat": 23
+    }
+  },
+  {
+    "id": "somon",
+    "name": "Somon",
+    "category": "Balık & Deniz Ürünleri",
+    "defaultUnit": "g",
+    "nutrition": {
+      "kcal": 208,
+      "protein": 20,
+      "carb": 0,
+      "fat": 13
+    }
+  },
+  {
+    "id": "hamsi",
+    "name": "Hamsi",
+    "category": "Balık & Deniz Ürünleri",
+    "defaultUnit": "g",
+    "nutrition": {
+      "kcal": 131,
+      "protein": 20,
+      "carb": 0,
+      "fat": 4.8
+    }
+  },
+  {
+    "id": "karides",
+    "name": "Karides",
+    "category": "Balık & Deniz Ürünleri",
+    "defaultUnit": "g",
+    "nutrition": {
+      "kcal": 85,
+      "protein": 20,
+      "carb": 0,
+      "fat": 0.5
+    }
+  },
+  {
+    "id": "ceviz-ici",
+    "name": "Ceviz içi",
+    "category": "Kuruyemiş & Tohum",
+    "defaultUnit": "su-bardagi",
+    "density": 0.45,
+    "nutrition": {
+      "kcal": 654,
+      "protein": 15,
+      "carb": 14,
+      "fat": 65
+    },
+    "aliases": [
+      "ceviz"
+    ]
+  },
+  {
+    "id": "findik",
+    "name": "Fındık",
+    "category": "Kuruyemiş & Tohum",
+    "defaultUnit": "su-bardagi",
+    "density": 0.55,
+    "nutrition": {
+      "kcal": 628,
+      "protein": 15,
+      "carb": 17,
+      "fat": 61
+    }
+  },
+  {
+    "id": "badem",
+    "name": "Badem",
+    "category": "Kuruyemiş & Tohum",
+    "defaultUnit": "su-bardagi",
+    "density": 0.6,
+    "nutrition": {
+      "kcal": 579,
+      "protein": 21,
+      "carb": 22,
+      "fat": 50
+    }
+  },
+  {
+    "id": "antep-fistigi",
+    "name": "Antep fıstığı",
+    "category": "Kuruyemiş & Tohum",
+    "defaultUnit": "yemek-kasigi",
+    "density": 0.55,
+    "nutrition": {
+      "kcal": 562,
+      "protein": 20,
+      "carb": 28,
+      "fat": 45
+    }
+  },
+  {
+    "id": "susam",
+    "name": "Susam",
+    "category": "Kuruyemiş & Tohum",
+    "defaultUnit": "yemek-kasigi",
+    "density": 0.6,
+    "nutrition": {
+      "kcal": 573,
+      "protein": 18,
+      "carb": 23,
+      "fat": 50
+    }
+  },
+  {
+    "id": "tahin",
+    "name": "Tahin",
+    "category": "Sos & Çeşni",
+    "defaultUnit": "yemek-kasigi",
+    "density": 1.1,
+    "nutrition": {
+      "kcal": 595,
+      "protein": 17,
+      "carb": 21,
+      "fat": 54
+    }
+  },
+  {
+    "id": "hindistan-cevizi-rendesi",
+    "name": "Hindistan cevizi rendesi",
+    "category": "Kuruyemiş & Tohum",
+    "defaultUnit": "yemek-kasigi",
+    "density": 0.35,
+    "nutrition": {
+      "kcal": 660,
+      "protein": 6.9,
+      "carb": 24,
+      "fat": 65
+    }
+  },
+  {
+    "id": "domates-salcasi",
+    "name": "Domates salçası",
+    "category": "Sos & Çeşni",
+    "defaultUnit": "yemek-kasigi",
+    "density": 1.1,
+    "nutrition": {
+      "kcal": 82,
+      "protein": 4.3,
+      "carb": 19,
+      "fat": 0.5
+    }
+  },
+  {
+    "id": "biber-salcasi",
+    "name": "Biber salçası",
+    "category": "Sos & Çeşni",
+    "defaultUnit": "yemek-kasigi",
+    "density": 1.1,
+    "nutrition": {
+      "kcal": 70,
+      "protein": 2,
+      "carb": 13,
+      "fat": 1
+    }
+  },
+  {
+    "id": "nar-eksisi",
+    "name": "Nar ekşisi",
+    "category": "Sos & Çeşni",
+    "defaultUnit": "yemek-kasigi",
+    "density": 1.3,
+    "nutrition": {
+      "kcal": 260,
+      "protein": 0,
+      "carb": 65,
+      "fat": 0
+    }
+  },
+  {
+    "id": "sirke",
+    "name": "Sirke",
+    "category": "Sos & Çeşni",
+    "defaultUnit": "yemek-kasigi",
+    "density": 1.01,
+    "nutrition": {
+      "kcal": 18,
+      "protein": 0,
+      "carb": 0.04,
+      "fat": 0
+    }
+  },
+  {
+    "id": "soya-sosu",
+    "name": "Soya sosu",
+    "category": "Sos & Çeşni",
+    "defaultUnit": "yemek-kasigi",
+    "density": 1.15,
+    "nutrition": {
+      "kcal": 53,
+      "protein": 8,
+      "carb": 5,
+      "fat": 0.6
+    }
+  },
+  {
+    "id": "hardal",
+    "name": "Hardal",
+    "category": "Sos & Çeşni",
+    "defaultUnit": "yemek-kasigi",
+    "density": 1.05,
+    "nutrition": {
+      "kcal": 66,
+      "protein": 4,
+      "carb": 6,
+      "fat": 3.3
+    }
+  },
+  {
+    "id": "mayonez",
+    "name": "Mayonez",
+    "category": "Sos & Çeşni",
+    "defaultUnit": "yemek-kasigi",
+    "density": 0.95,
+    "nutrition": {
+      "kcal": 680,
+      "protein": 1,
+      "carb": 0.6,
+      "fat": 75
+    }
+  },
+  {
+    "id": "ketcap",
+    "name": "Ketçap",
+    "category": "Sos & Çeşni",
+    "defaultUnit": "yemek-kasigi",
+    "density": 1.15,
+    "nutrition": {
+      "kcal": 112,
+      "protein": 1.7,
+      "carb": 26,
+      "fat": 0.1
+    }
+  },
+  {
+    "id": "tuz",
+    "name": "Tuz",
+    "category": "Baharat & Ot",
+    "defaultUnit": "cay-kasigi",
+    "density": 1.2,
+    "unitWeights": {
+      "tutam": 0.4
+    },
+    "nutrition": {
+      "kcal": 0,
+      "protein": 0,
+      "carb": 0,
+      "fat": 0
+    }
+  },
+  {
+    "id": "karabiber",
+    "name": "Karabiber",
+    "category": "Baharat & Ot",
+    "defaultUnit": "cay-kasigi",
+    "density": 0.5,
+    "unitWeights": {
+      "tutam": 0.3
+    },
+    "nutrition": {
+      "kcal": 251,
+      "protein": 10.4,
+      "carb": 64,
+      "fat": 3.3
+    }
+  },
+  {
+    "id": "pul-biber",
+    "name": "Pul biber",
+    "category": "Baharat & Ot",
+    "defaultUnit": "cay-kasigi",
+    "density": 0.45,
+    "unitWeights": {
+      "tutam": 0.3
+    },
+    "nutrition": {
+      "kcal": 282,
+      "protein": 12,
+      "carb": 50,
+      "fat": 14
+    }
+  },
+  {
+    "id": "toz-kirmizi-biber",
+    "name": "Toz kırmızı biber",
+    "category": "Baharat & Ot",
+    "defaultUnit": "cay-kasigi",
+    "density": 0.46,
+    "nutrition": {
+      "kcal": 282,
+      "protein": 14,
+      "carb": 54,
+      "fat": 13
+    }
+  },
+  {
+    "id": "kimyon",
+    "name": "Kimyon",
+    "category": "Baharat & Ot",
+    "defaultUnit": "cay-kasigi",
+    "density": 0.4,
+    "unitWeights": {
+      "tutam": 0.3
+    },
+    "nutrition": {
+      "kcal": 375,
+      "protein": 18,
+      "carb": 44,
+      "fat": 22
+    }
+  },
+  {
+    "id": "kuru-nane",
+    "name": "Kuru nane",
+    "category": "Baharat & Ot",
+    "defaultUnit": "cay-kasigi",
+    "density": 0.2,
+    "unitWeights": {
+      "tutam": 0.2
+    },
+    "nutrition": {
+      "kcal": 285,
+      "protein": 20,
+      "carb": 52,
+      "fat": 6
+    }
+  },
+  {
+    "id": "kekik",
+    "name": "Kekik",
+    "category": "Baharat & Ot",
+    "defaultUnit": "cay-kasigi",
+    "density": 0.25,
+    "unitWeights": {
+      "tutam": 0.2
+    },
+    "nutrition": {
+      "kcal": 276,
+      "protein": 9,
+      "carb": 64,
+      "fat": 7
+    }
+  },
+  {
+    "id": "tarcin",
+    "name": "Tarçın",
+    "category": "Baharat & Ot",
+    "defaultUnit": "cay-kasigi",
+    "density": 0.5,
+    "nutrition": {
+      "kcal": 247,
+      "protein": 4,
+      "carb": 81,
+      "fat": 1.2
+    }
+  },
+  {
+    "id": "defne-yapragi",
+    "name": "Defne yaprağı",
+    "category": "Baharat & Ot",
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 0.2
+    },
+    "nutrition": {
+      "kcal": 313,
+      "protein": 7.6,
+      "carb": 75,
+      "fat": 8.4
+    }
+  },
+  {
+    "id": "su",
+    "name": "Su",
+    "category": "Sıvı",
+    "defaultUnit": "su-bardagi",
+    "density": 1,
+    "nutrition": {
+      "kcal": 0,
+      "protein": 0,
+      "carb": 0,
+      "fat": 0
+    }
+  },
+  {
+    "id": "sicak-su",
+    "name": "Sıcak su",
+    "category": "Sıvı",
+    "defaultUnit": "su-bardagi",
+    "density": 1,
+    "nutrition": {
+      "kcal": 0,
+      "protein": 0,
+      "carb": 0,
+      "fat": 0
+    }
+  },
+  {
+    "id": "et-suyu",
+    "name": "Et suyu",
+    "category": "Sıvı",
+    "defaultUnit": "su-bardagi",
+    "density": 1,
+    "nutrition": {
+      "kcal": 6,
+      "protein": 0.9,
+      "carb": 0.3,
+      "fat": 0.2
+    },
+    "aliases": [
+      "tavuk suyu"
+    ]
+  }
+]

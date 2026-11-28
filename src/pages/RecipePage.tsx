@@ -1,0 +1,246 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import {
+  ChefHat,
+  Clock,
+  Copy,
+  Flame,
+  UserRound,
+  Link2,
+  Pencil,
+  Printer,
+  Send,
+  Trash2,
+  Users,
+  Wallet,
+} from 'lucide-react'
+import { slugify } from '../../shared/schema.js'
+import { toast, useCatalog, usePublicData, useUser } from '../lib/store'
+import { readGist, recipeFile, suggestionUrl, writeGistFiles } from '../lib/github'
+import { computeCost, computeNutrition, formatMoney, scaleRecipe } from '../lib/calc'
+import { formatDuration } from '../lib/describe'
+import { isComplete } from '../lib/tree'
+import type { Recipe, UnitMode } from '../lib/types'
+import { KindLegend, TabularView } from '../components/TabularView'
+import { Badge, Button, Card, EmptyState, NumberStepper, Segmented, Spinner } from '../components/ui'
+
+type Source = 'mine' | 'gallery' | 'shared'
+
+export function RecipeRoute() {
+  const { id = '' } = useParams()
+  const mine = useUser((s) => s.recipes[id])
+  const gallery = usePublicData((s) => s.gallery.find((r) => r.id === id))
+  const loaded = usePublicData((s) => s.loaded)
+  if (mine) return <RecipeDetail recipe={mine} source="mine" />
+  if (gallery) return <RecipeDetail recipe={gallery} source="gallery" />
+  if (!loaded) return <div className="grid place-items-center py-20"><Spinner /></div>
+  return <EmptyState icon={<ChefHat />} title="Tarif bulunamadı">Bağlantı hatalı olabilir veya tarif silinmiş.</EmptyState>
+}
+
+export function SharedRecipeRoute() {
+  const { gistId = '', recipeId = '' } = useParams()
+  const [state, setState] = useState<{ recipe?: Recipe; error?: string }>({})
+  useEffect(() => {
+    readGist(gistId)
+      .then((g) => {
+        const f = g.files[recipeFile(recipeId)]
+        if (!f?.content) throw new Error('Tarif bu paylaşımda bulunamadı.')
+        const recipe = JSON.parse(f.content) as Recipe
+        setState({ recipe: { ...recipe, author: recipe.author ?? g.owner?.login } })
+      })
+      .catch((e) => setState({ error: (e as Error).message }))
+  }, [gistId, recipeId])
+  if (state.error) return <EmptyState icon={<ChefHat />} title="Paylaşılan tarif açılamadı">{state.error}</EmptyState>
+  if (!state.recipe) return <div className="grid place-items-center py-20"><Spinner /></div>
+  return <RecipeDetail recipe={state.recipe} source="shared" />
+}
+
+function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
+  const navigate = useNavigate()
+  const catalog = useCatalog(recipe)
+  const unitMode = useUser((s) => s.unitMode)
+  const setUnitMode = useUser((s) => s.setUnitMode)
+  const prices = useUser((s) => s.prices)
+  const auth = useUser((s) => s.auth)
+  const saveRecipe = useUser((s) => s.saveRecipe)
+  const deleteRecipe = useUser((s) => s.deleteRecipe)
+  const [servings, setServings] = useState(recipe.servings)
+  useEffect(() => setServings(recipe.servings), [recipe.id, recipe.servings])
+
+  const scaled = useMemo(() => scaleRecipe(recipe, servings), [recipe, servings])
+  const nutrition = useMemo(() => computeNutrition(scaled, catalog), [scaled, catalog])
+  const cost = useMemo(() => computeCost(scaled, catalog, prices), [scaled, catalog, prices])
+  const complete = isComplete(recipe)
+  const [busy, setBusy] = useState(false)
+
+  const copyToMine = () => {
+    const now = new Date().toISOString()
+    const { author: _a, ...rest } = recipe as Recipe & { source?: unknown }
+    const { source: _s, ...clean } = rest as Recipe & { source?: unknown }
+    const r = saveRecipe({ ...clean, id: `${slugify(recipe.title) || 'tarif'}-${Math.random().toString(36).slice(2, 6)}`, createdAt: now, updatedAt: now })
+    toast('success', 'Tarif kendi tariflerine kopyalandı.')
+    navigate(`/duzenle/${r.id}`)
+  }
+
+  const shareLink = auth ? `${location.origin}${location.pathname}#/paylasim/${auth.gistId}/${recipe.id}` : ''
+
+  const share = async () => {
+    try {
+      await navigator.clipboard.writeText(shareLink)
+      toast('success', 'Paylaşım bağlantısı kopyalandı. Bağlantıya sahip herkes tarifi görebilir.')
+    } catch {
+      prompt('Paylaşım bağlantısı:', shareLink)
+    }
+  }
+
+  const proposeToGallery = async () => {
+    if (!auth) return
+    setBusy(true)
+    try {
+      // Önerinin Gist'teki güncel sürümü işaret ettiğinden emin ol
+      await writeGistFiles(auth.gistId, auth.token, { [recipeFile(recipe.id)]: JSON.stringify(recipe, null, 2) })
+      window.open(
+        suggestionUrl({ type: 'recipe', gistId: auth.gistId, recipeId: recipe.id, updatedAt: recipe.updatedAt, title: recipe.title }),
+        '_blank',
+        'noopener',
+      )
+      toast('info', 'GitHub sayfasında "Submit new issue" ile öneriyi gönder. Yönetici onayından sonra galeride yayınlanır.')
+    } catch (e) {
+      toast('error', (e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const remove = () => {
+    if (!confirm(`"${recipe.title}" silinsin mi?`)) return
+    deleteRecipe(recipe.id)
+    toast('success', 'Tarif silindi.')
+    navigate('/tariflerim')
+  }
+
+  const unitOptions: { value: UnitMode; label: string }[] = [
+    { value: 'orijinal', label: 'Orijinal' },
+    { value: 'metrik', label: 'Metrik' },
+    { value: 'gram', label: 'Gram' },
+  ]
+
+  return (
+    <article className="space-y-6">
+      <header className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-2xl">
+          <div className="mb-2 flex flex-wrap items-center gap-2 print:hidden">
+            {recipe.category && <Badge tone="brand">{recipe.category}</Badge>}
+            {source === 'gallery' && <Badge tone="green">Galeri</Badge>}
+            {source === 'shared' && <Badge tone="blue">Paylaşılan</Badge>}
+            {source === 'mine' && !complete && <Badge tone="amber">Taslak</Badge>}
+            {recipe.tags?.map((t) => <Badge key={t}>#{t}</Badge>)}
+          </div>
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{recipe.title}</h1>
+          {recipe.description && <p className="mt-2 text-stone-600 dark:text-stone-400">{recipe.description}</p>}
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-stone-500">
+            <span className="inline-flex items-center gap-1.5"><Users size={15} /> {recipe.servings} kişilik</span>
+            {!!recipe.prepMin && <span className="inline-flex items-center gap-1.5"><Clock size={15} /> Hazırlık {formatDuration(recipe.prepMin)}</span>}
+            {!!recipe.cookMin && <span className="inline-flex items-center gap-1.5"><Flame size={15} /> Pişirme {formatDuration(recipe.cookMin)}</span>}
+            {recipe.author && <span className="inline-flex items-center gap-1.5"><UserRound size={15} /> {recipe.author}</span>}
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2 print:hidden">
+          {source === 'mine' ? (
+            <>
+              <Link to={`/duzenle/${recipe.id}`}><Button icon={<Pencil size={16} />}>Düzenle</Button></Link>
+              {auth && <Button variant="secondary" icon={<Link2 size={16} />} onClick={share}>Paylaş</Button>}
+              {auth && complete && (
+                <Button variant="secondary" icon={busy ? <Spinner /> : <Send size={16} />} onClick={proposeToGallery} disabled={busy}>
+                  Galeriye öner
+                </Button>
+              )}
+            </>
+          ) : (
+            <Button icon={<Copy size={16} />} onClick={copyToMine}>Tariflerime kopyala</Button>
+          )}
+          <Button variant="secondary" icon={<Printer size={16} />} onClick={() => window.print()}>Yazdır / PDF</Button>
+          {source === 'mine' && <Button variant="ghost" icon={<Trash2 size={16} />} onClick={remove} aria-label="Sil" />}
+        </div>
+      </header>
+
+      {source === 'mine' && !auth && (
+        <p className="rounded-xl bg-sky-50 px-4 py-2.5 text-sm text-sky-800 print:hidden dark:bg-sky-500/10 dark:text-sky-200">
+          Tarif şimdilik sadece bu tarayıcıda. Paylaşmak ve her cihazdan erişmek için <Link to="/ayarlar" className="font-semibold underline">GitHub hesabını bağla</Link>.
+        </p>
+      )}
+
+      <Card className="p-4 sm:p-5">
+        <div className="mb-4 flex flex-wrap items-center gap-3 print:hidden">
+          <NumberStepper value={servings} onChange={setServings} label="kişi" />
+          <Segmented value={unitMode} onChange={setUnitMode} options={unitOptions} size="sm" />
+          {servings !== recipe.servings && (
+            <button className="text-sm font-medium text-brand-700 hover:underline dark:text-brand-300" onClick={() => setServings(recipe.servings)}>
+              Orijinale dön
+            </button>
+          )}
+          <div className="ml-auto"><KindLegend /></div>
+        </div>
+        <TabularView recipe={scaled} catalog={catalog} unitMode={unitMode} />
+      </Card>
+
+      <div className="grid gap-6 md:grid-cols-2 print:hidden">
+        <Card className="p-5">
+          <h2 className="mb-4 flex items-center gap-2 font-semibold"><Flame size={17} className="text-brand-600" /> Besin değerleri <span className="text-sm font-normal text-stone-500">(1 porsiyon, yaklaşık)</span></h2>
+          <div className="mb-4 flex items-baseline gap-2">
+            <span className="text-4xl font-bold tabular-nums">{Math.round(nutrition.perServing.kcal)}</span>
+            <span className="text-stone-500">kcal</span>
+          </div>
+          <div className="space-y-3">
+            {([
+              ['Protein', nutrition.perServing.protein, 'bg-emerald-500'],
+              ['Karbonhidrat', nutrition.perServing.carb, 'bg-amber-500'],
+              ['Yağ', nutrition.perServing.fat, 'bg-sky-500'],
+            ] as const).map(([label, v, color]) => {
+              const sum = nutrition.perServing.protein + nutrition.perServing.carb + nutrition.perServing.fat || 1
+              return (
+                <div key={label}>
+                  <div className="mb-1 flex justify-between text-sm"><span>{label}</span><span className="font-semibold tabular-nums">{v.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} g</span></div>
+                  <div className="h-2 overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800">
+                    <div className={`h-full rounded-full ${color}`} style={{ width: `${(v / sum) * 100}%` }} />
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+          {nutrition.missing.length > 0 && (
+            <p className="mt-4 text-xs text-stone-500">Hesaba katılamayanlar: {nutrition.missing.join(', ')}</p>
+          )}
+        </Card>
+
+        <Card className="p-5">
+          <h2 className="mb-4 flex items-center gap-2 font-semibold"><Wallet size={17} className="text-brand-600" /> Maliyet</h2>
+          {cost.lines.length === 0 ? (
+            <p className="text-sm text-stone-500">
+              Maliyet hesabı için <Link to="/ayarlar#fiyatlar" className="font-medium text-brand-700 underline dark:text-brand-300">Ayarlar</Link> sayfasından malzeme fiyatlarını gir. Fiyatlar kişiseldir.
+            </p>
+          ) : (
+            <>
+              <div className="mb-4 flex items-baseline gap-4">
+                <div>
+                  <div className="text-3xl font-bold tabular-nums">{formatMoney(cost.total)}</div>
+                  <div className="text-xs text-stone-500">toplam ({servings} kişi)</div>
+                </div>
+                <div>
+                  <div className="text-xl font-semibold tabular-nums">{formatMoney(cost.perServing)}</div>
+                  <div className="text-xs text-stone-500">porsiyon başı</div>
+                </div>
+              </div>
+              <ul className="space-y-1 text-sm">
+                {cost.lines.sort((a, b) => b.cost - a.cost).slice(0, 6).map((l) => (
+                  <li key={l.name} className="flex justify-between"><span>{l.name}</span><span className="tabular-nums text-stone-600 dark:text-stone-400">{formatMoney(l.cost)}</span></li>
+                ))}
+              </ul>
+              {cost.missing.length > 0 && <p className="mt-3 text-xs text-stone-500">Fiyatı girilmemiş: {cost.missing.join(', ')}</p>}
+            </>
+          )}
+        </Card>
+      </div>
+    </article>
+  )
+}

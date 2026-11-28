@@ -1,0 +1,375 @@
+[
+  {
+    "id": "dogra",
+    "name": "Doğra",
+    "kind": "hazirlik",
+    "params": []
+  },
+  {
+    "id": "ince-dogra",
+    "name": "İnce doğra",
+    "kind": "hazirlik",
+    "params": []
+  },
+  {
+    "id": "kup-dogra",
+    "name": "Küp doğra",
+    "kind": "hazirlik",
+    "params": []
+  },
+  {
+    "id": "julyen-dogra",
+    "name": "Jülyen doğra",
+    "kind": "hazirlik",
+    "params": [],
+    "description": "İnce uzun şeritler"
+  },
+  {
+    "id": "dilimle",
+    "name": "Dilimle",
+    "kind": "hazirlik",
+    "params": []
+  },
+  {
+    "id": "rendele",
+    "name": "Rendele",
+    "kind": "hazirlik",
+    "params": []
+  },
+  {
+    "id": "soy",
+    "name": "Soy",
+    "kind": "hazirlik",
+    "params": []
+  },
+  {
+    "id": "ez",
+    "name": "Ez",
+    "kind": "hazirlik",
+    "params": []
+  },
+  {
+    "id": "yika",
+    "name": "Yıka",
+    "kind": "hazirlik",
+    "params": []
+  },
+  {
+    "id": "ayikla",
+    "name": "Ayıkla",
+    "kind": "hazirlik",
+    "params": []
+  },
+  {
+    "id": "suz",
+    "name": "Süz",
+    "kind": "hazirlik",
+    "params": []
+  },
+  {
+    "id": "ele",
+    "name": "Ele",
+    "kind": "hazirlik",
+    "params": [],
+    "description": "Unu veya kuru malzemeleri elekten geçir"
+  },
+  {
+    "id": "cirp",
+    "name": "Çırp",
+    "kind": "hazirlik",
+    "params": [
+      "duration"
+    ]
+  },
+  {
+    "id": "kopurt",
+    "name": "Köpürt",
+    "kind": "hazirlik",
+    "params": [
+      "duration"
+    ],
+    "description": "Mikserle hacmi artana kadar çırp"
+  },
+  {
+    "id": "blenderdan-gecir",
+    "name": "Blenderdan geçir",
+    "kind": "hazirlik",
+    "params": []
+  },
+  {
+    "id": "rondodan-gecir",
+    "name": "Rondodan geçir",
+    "kind": "hazirlik",
+    "params": []
+  },
+  {
+    "id": "pure-yap",
+    "name": "Püre yap",
+    "kind": "hazirlik",
+    "params": []
+  },
+  {
+    "id": "islat",
+    "name": "Islat",
+    "kind": "bekletme",
+    "params": [
+      "duration"
+    ],
+    "description": "Suda beklet"
+  },
+  {
+    "id": "marine-et",
+    "name": "Marine et",
+    "kind": "bekletme",
+    "params": [
+      "duration"
+    ]
+  },
+  {
+    "id": "karistir",
+    "name": "Karıştır",
+    "kind": "birlestirme",
+    "params": []
+  },
+  {
+    "id": "ekle-ve-karistir",
+    "name": "Ekle ve karıştır",
+    "kind": "birlestirme",
+    "params": []
+  },
+  {
+    "id": "harmanla",
+    "name": "Harmanla",
+    "kind": "birlestirme",
+    "params": [],
+    "description": "Kuru malzemeleri birleştir"
+  },
+  {
+    "id": "yogur",
+    "name": "Yoğur",
+    "kind": "birlestirme",
+    "params": [
+      "duration"
+    ]
+  },
+  {
+    "id": "katla",
+    "name": "Katla",
+    "kind": "birlestirme",
+    "params": [],
+    "description": "Hava kaçırmadan yavaşça karıştır"
+  },
+  {
+    "id": "bula",
+    "name": "Bula",
+    "kind": "birlestirme",
+    "params": [],
+    "description": "Kaplama: una, yumurtaya veya galetaya bula"
+  },
+  {
+    "id": "doldur",
+    "name": "Doldur",
+    "kind": "birlestirme",
+    "params": []
+  },
+  {
+    "id": "sar",
+    "name": "Sar",
+    "kind": "birlestirme",
+    "params": []
+  },
+  {
+    "id": "sekil-ver",
+    "name": "Şekil ver",
+    "kind": "birlestirme",
+    "params": []
+  },
+  {
+    "id": "kaliba-dok",
+    "name": "Kalıba dök",
+    "kind": "birlestirme",
+    "params": []
+  },
+  {
+    "id": "uzerine-serp",
+    "name": "Üzerine serp",
+    "kind": "birlestirme",
+    "params": []
+  },
+  {
+    "id": "uzerine-gezdir",
+    "name": "Üzerine gezdir",
+    "kind": "birlestirme",
+    "params": []
+  },
+  {
+    "id": "erit",
+    "name": "Erit",
+    "kind": "pisirme",
+    "params": [
+      "heat",
+      "duration"
+    ]
+  },
+  {
+    "id": "kavur",
+    "name": "Kavur",
+    "kind": "pisirme",
+    "params": [
+      "heat",
+      "duration"
+    ]
+  },
+  {
+    "id": "sotele",
+    "name": "Sotele",
+    "kind": "pisirme",
+    "params": [
+      "heat",
+      "duration"
+    ]
+  },
+  {
+    "id": "tavada-pisir",
+    "name": "Tavada pişir",
+    "kind": "pisirme",
+    "params": [
+      "heat",
+      "duration"
+    ]
+  },
+  {
+    "id": "kizart",
+    "name": "Kızart",
+    "kind": "pisirme",
+    "params": [
+      "heat",
+      "duration"
+    ]
+  },
+  {
+    "id": "derin-yagda-kizart",
+    "name": "Derin yağda kızart",
+    "kind": "pisirme",
+    "params": [
+      "temp",
+      "duration"
+    ]
+  },
+  {
+    "id": "hasla",
+    "name": "Haşla",
+    "kind": "pisirme",
+    "params": [
+      "duration"
+    ]
+  },
+  {
+    "id": "kaynat",
+    "name": "Kaynat",
+    "kind": "pisirme",
+    "params": [
+      "duration"
+    ]
+  },
+  {
+    "id": "kisik-ateste-pisir",
+    "name": "Kısık ateşte pişir",
+    "kind": "pisirme",
+    "params": [
+      "duration"
+    ]
+  },
+  {
+    "id": "buharda-pisir",
+    "name": "Buharda pişir",
+    "kind": "pisirme",
+    "params": [
+      "duration"
+    ]
+  },
+  {
+    "id": "firinda-pisir",
+    "name": "Fırında pişir",
+    "kind": "pisirme",
+    "params": [
+      "temp",
+      "duration"
+    ]
+  },
+  {
+    "id": "izgara-yap",
+    "name": "Izgara yap",
+    "kind": "pisirme",
+    "params": [
+      "heat",
+      "duration"
+    ]
+  },
+  {
+    "id": "kozle",
+    "name": "Közle",
+    "kind": "pisirme",
+    "params": [
+      "duration"
+    ]
+  },
+  {
+    "id": "demle",
+    "name": "Demle",
+    "kind": "pisirme",
+    "params": [
+      "duration"
+    ]
+  },
+  {
+    "id": "karamelize-et",
+    "name": "Karamelize et",
+    "kind": "pisirme",
+    "params": [
+      "heat",
+      "duration"
+    ]
+  },
+  {
+    "id": "dinlendir",
+    "name": "Dinlendir",
+    "kind": "bekletme",
+    "params": [
+      "duration"
+    ]
+  },
+  {
+    "id": "mayalandir",
+    "name": "Mayalandır",
+    "kind": "bekletme",
+    "params": [
+      "temp",
+      "duration"
+    ]
+  },
+  {
+    "id": "sogut",
+    "name": "Soğut",
+    "kind": "bekletme",
+    "params": [
+      "duration"
+    ]
+  },
+  {
+    "id": "buzdolabinda-beklet",
+    "name": "Buzdolabında beklet",
+    "kind": "bekletme",
+    "params": [
+      "duration"
+    ]
+  },
+  {
+    "id": "dondur",
+    "name": "Dondur",
+    "kind": "bekletme",
+    "params": [
+      "duration"
+    ]
+  }
+]

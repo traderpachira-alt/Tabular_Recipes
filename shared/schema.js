@@ -1,0 +1,192 @@
+// Uygulama (tarayıcı) ve GitHub Action betikleri (Node) tarafından ortak kullanılan
+// sabitler ve doğrulama kuralları. Bağımlılıksız, saf ESM JavaScript.
+
+/** Ölçü birimleri. factor: temel birime (g veya ml) çarpan. count birimleri malzemeye göre grama çevrilir. */
+export const UNITS = {
+  g: { label: 'g', type: 'mass', factor: 1 },
+  kg: { label: 'kg', type: 'mass', factor: 1000 },
+  ml: { label: 'ml', type: 'volume', factor: 1 },
+  l: { label: 'litre', short: 'l', type: 'volume', factor: 1000 },
+  'su-bardagi': { label: 'su bardağı', type: 'volume', factor: 200, fraction: true },
+  'cay-bardagi': { label: 'çay bardağı', type: 'volume', factor: 100, fraction: true },
+  'yemek-kasigi': { label: 'yemek kaşığı', type: 'volume', factor: 15, fraction: true },
+  'tatli-kasigi': { label: 'tatlı kaşığı', type: 'volume', factor: 10, fraction: true },
+  'cay-kasigi': { label: 'çay kaşığı', type: 'volume', factor: 5, fraction: true },
+  cup: { label: 'cup (ABD)', short: 'cup', type: 'volume', factor: 240, fraction: true },
+  adet: { label: 'adet', type: 'count', fraction: true },
+  dis: { label: 'diş', type: 'count', fraction: true },
+  dilim: { label: 'dilim', type: 'count', fraction: true },
+  demet: { label: 'demet', type: 'count', fraction: true },
+  paket: { label: 'paket', type: 'count', fraction: true },
+  tutam: { label: 'tutam', type: 'count', fraction: true, defaultGrams: 0.5 },
+  'goz-karari': { label: 'göz kararı', type: 'free' },
+}
+
+export const INGREDIENT_CATEGORIES = [
+  'Sebze',
+  'Meyve',
+  'Et & Tavuk',
+  'Balık & Deniz Ürünleri',
+  'Süt Ürünleri',
+  'Yumurta',
+  'Tahıl & Un',
+  'Bakliyat',
+  'Yağ',
+  'Şeker & Tatlandırıcı',
+  'Baharat & Ot',
+  'Sos & Çeşni',
+  'Kuruyemiş & Tohum',
+  'Sıvı',
+  'Hamur İşi Malzemesi',
+  'Diğer',
+]
+
+export const TECHNIQUE_KINDS = {
+  hazirlik: { label: 'Hazırlık' },
+  birlestirme: { label: 'Birleştirme' },
+  pisirme: { label: 'Pişirme' },
+  bekletme: { label: 'Bekletme' },
+}
+
+export const TECHNIQUE_PARAMS = ['temp', 'duration', 'heat']
+export const HEAT_LEVELS = { kisik: 'kısık ateş', orta: 'orta ateş', yuksek: 'yüksek ateş' }
+
+export const RECIPE_CATEGORIES = [
+  'Çorba',
+  'Ana Yemek',
+  'Zeytinyağlı',
+  'Kahvaltılık',
+  'Salata & Meze',
+  'Hamur İşi',
+  'Tatlı',
+  'İçecek',
+  'Sos',
+  'Diğer',
+]
+
+const TR_MAP = { ç: 'c', ğ: 'g', ı: 'i', i: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' }
+
+/** Türkçe harfleri sadeleştirip küçük harfe çevirir (arama için). */
+export function normalizeTr(text) {
+  return String(text ?? '')
+    .replace(/İ/g, 'i')
+    .replace(/I/g, 'ı')
+    .toLowerCase()
+    .replace(/[çğıöşüâîû]/g, (ch) => TR_MAP[ch] ?? ch)
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .trim()
+}
+
+/** "Kırmızı Mercimek" -> "kirmizi-mercimek" */
+export function slugify(text) {
+  return normalizeTr(text)
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60)
+}
+
+const ID_RE = /^[a-z0-9][a-z0-9-]{0,79}$/
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
+const isNum = (v) => typeof v === 'number' && Number.isFinite(v)
+const isStr = (v, max = 200) => typeof v === 'string' && v.trim().length > 0 && v.length <= max
+const optStr = (v, max = 500) => v === undefined || (typeof v === 'string' && v.length <= max)
+const optNum = (v, min, max) => v === undefined || v === null || (isNum(v) && v >= min && v <= max)
+
+/** Malzeme kaydını doğrular. Hata mesajları dizisi döner (boşsa geçerli). */
+export function validateIngredient(item) {
+  const e = []
+  if (!isObj(item)) return ['Malzeme bir nesne olmalı']
+  if (!ID_RE.test(item.id ?? '')) e.push(`Geçersiz malzeme id: ${item.id}`)
+  if (!isStr(item.name, 80)) e.push('Malzeme adı zorunlu (en fazla 80 karakter)')
+  if (!INGREDIENT_CATEGORIES.includes(item.category)) e.push(`Geçersiz kategori: ${item.category}`)
+  if (!(item.defaultUnit in UNITS)) e.push(`Geçersiz varsayılan birim: ${item.defaultUnit}`)
+  if (!optNum(item.density, 0.05, 5)) e.push('Yoğunluk (g/ml) 0.05–5 arasında olmalı')
+  if (item.unitWeights !== undefined) {
+    if (!isObj(item.unitWeights)) e.push('unitWeights nesne olmalı')
+    else
+      for (const [u, w] of Object.entries(item.unitWeights)) {
+        if (!(u in UNITS) || UNITS[u].type !== 'count') e.push(`unitWeights için geçersiz birim: ${u}`)
+        if (!isNum(w) || w <= 0 || w > 10000) e.push(`unitWeights.${u} pozitif sayı olmalı`)
+      }
+  }
+  if (item.nutrition !== undefined) {
+    if (!isObj(item.nutrition)) e.push('nutrition nesne olmalı')
+    else
+      for (const k of ['kcal', 'protein', 'carb', 'fat']) {
+        if (!optNum(item.nutrition[k], 0, 1000)) e.push(`nutrition.${k} 0–1000 arasında olmalı`)
+      }
+  }
+  if (item.aliases !== undefined && (!Array.isArray(item.aliases) || !item.aliases.every((a) => isStr(a, 80))))
+    e.push('aliases metin dizisi olmalı')
+  return e
+}
+
+/** Teknik (işlem/pişirme yöntemi) kaydını doğrular. */
+export function validateTechnique(item) {
+  const e = []
+  if (!isObj(item)) return ['Teknik bir nesne olmalı']
+  if (!ID_RE.test(item.id ?? '')) e.push(`Geçersiz teknik id: ${item.id}`)
+  if (!isStr(item.name, 60)) e.push('Teknik adı zorunlu (en fazla 60 karakter)')
+  if (!(item.kind in TECHNIQUE_KINDS)) e.push(`Geçersiz teknik türü: ${item.kind}`)
+  if (!Array.isArray(item.params) || !item.params.every((p) => TECHNIQUE_PARAMS.includes(p)))
+    e.push('params yalnızca temp, duration, heat içerebilir')
+  if (!optStr(item.description, 300)) e.push('Açıklama en fazla 300 karakter')
+  return e
+}
+
+/**
+ * Tarif yapısını ve ağaç bütünlüğünü doğrular.
+ * catalog verilirse malzeme/teknik referanslarının var olduğu da kontrol edilir.
+ * @param {any} r
+ * @param {{ingredients: Set<string>, techniques: Set<string>}} [catalog]
+ */
+export function validateRecipe(r, catalog) {
+  const e = []
+  if (!isObj(r)) return ['Tarif bir nesne olmalı']
+  if (!ID_RE.test(r.id ?? '')) e.push(`Geçersiz tarif id: ${r.id}`)
+  if (!isStr(r.title, 120)) e.push('Tarif adı zorunlu (en fazla 120 karakter)')
+  if (!optStr(r.description, 2000)) e.push('Açıklama en fazla 2000 karakter')
+  if (!isNum(r.servings) || r.servings < 1 || r.servings > 200) e.push('Porsiyon 1–200 arasında olmalı')
+  if (r.category !== undefined && !RECIPE_CATEGORIES.includes(r.category)) e.push(`Geçersiz kategori: ${r.category}`)
+  if (r.tags !== undefined && (!Array.isArray(r.tags) || r.tags.length > 20 || !r.tags.every((t) => isStr(t, 40))))
+    e.push('Etiketler en fazla 20 adet ve 40 karakter olmalı')
+  if (!optNum(r.prepMin, 0, 10000) || !optNum(r.cookMin, 0, 10000)) e.push('Süreler 0–10000 dk olmalı')
+  if (!Array.isArray(r.ingredients) || r.ingredients.length === 0) e.push('En az bir malzeme gerekli')
+  if (!Array.isArray(r.steps)) e.push('steps dizi olmalı')
+  if (e.length) return e
+  if (r.ingredients.length > 200 || r.steps.length > 200) return ['Tarif çok büyük (en fazla 200 malzeme/adım)']
+
+  const known = new Map() // id -> 'ing' | 'step'
+  const used = new Set()
+  for (const line of r.ingredients) {
+    if (!isObj(line) || !ID_RE.test(line.id ?? '')) { e.push('Geçersiz malzeme satırı'); continue }
+    if (known.has(line.id)) e.push(`Tekrarlanan düğüm id: ${line.id}`)
+    known.set(line.id, 'ing')
+    if (!ID_RE.test(line.ingredientId ?? '')) e.push(`Geçersiz malzeme referansı: ${line.ingredientId}`)
+    else if (catalog && !catalog.ingredients.has(line.ingredientId)) e.push(`Arşivde olmayan malzeme: ${line.ingredientId}`)
+    if (!(line.unit in UNITS)) e.push(`Geçersiz birim: ${line.unit}`)
+    if (!(line.amount === null || line.amount === undefined || (isNum(line.amount) && line.amount >= 0 && line.amount < 1e6)))
+      e.push(`Geçersiz miktar: ${line.amount}`)
+    if (!optStr(line.note, 120)) e.push('Malzeme notu en fazla 120 karakter')
+  }
+  for (const s of r.steps) {
+    if (!isObj(s) || !ID_RE.test(s.id ?? '')) { e.push('Geçersiz adım'); continue }
+    if (known.has(s.id)) e.push(`Tekrarlanan düğüm id: ${s.id}`)
+    if (!ID_RE.test(s.techniqueId ?? '')) e.push(`Geçersiz teknik referansı: ${s.techniqueId}`)
+    else if (catalog && !catalog.techniques.has(s.techniqueId)) e.push(`Arşivde olmayan teknik: ${s.techniqueId}`)
+    if (!Array.isArray(s.inputs) || s.inputs.length === 0) e.push(`Adım ${s.id} en az bir girdi almalı`)
+    else
+      for (const inp of s.inputs) {
+        if (!known.has(inp)) e.push(`Adım ${s.id}: bilinmeyen veya sonraki bir düğüme referans (${inp})`)
+        if (used.has(inp)) e.push(`Düğüm ${inp} birden fazla adımda kullanılmış`)
+        used.add(inp)
+      }
+    if (!optNum(s.tempC, -50, 400)) e.push(`Adım ${s.id}: sıcaklık -50–400 °C olmalı`)
+    if (!optNum(s.durationMin, 0, 100000)) e.push(`Adım ${s.id}: süre geçersiz`)
+    if (s.heat !== undefined && s.heat !== null && !(s.heat in HEAT_LEVELS)) e.push(`Adım ${s.id}: geçersiz ateş seviyesi`)
+    if (!optStr(s.note, 200)) e.push(`Adım ${s.id}: not en fazla 200 karakter`)
+    known.set(s.id, 'step')
+  }
+  return e
+}

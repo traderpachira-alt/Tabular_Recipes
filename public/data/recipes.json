@@ -1,0 +1,542 @@
+[
+  {
+    "createdAt": "2026-11-28T00:00:00.000Z",
+    "updatedAt": "2026-11-28T00:00:00.000Z",
+    "author": "tabular-tarifler",
+    "id": "mercimek-corbasi",
+    "title": "Mercimek Çorbası",
+    "servings": 4,
+    "category": "Çorba",
+    "tags": [
+      "klasik",
+      "vejetaryen",
+      "kış"
+    ],
+    "prepMin": 10,
+    "cookMin": 35,
+    "description": "Lokanta usulü, blenderdan geçirilmiş pürüzsüz kırmızı mercimek çorbası.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "tereyagi",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "bugday-unu",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "domates-salcasi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "havuc",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "patates",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "kirmizi-mercimek",
+        "amount": 1,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "sicak-su",
+        "amount": 6,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i10",
+        "ingredientId": "kimyon",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i11",
+        "ingredientId": "karabiber",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i12",
+        "ingredientId": "pul-biber",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "techniqueId": "kup-dogra",
+        "inputs": [
+          "i2"
+        ]
+      },
+      {
+        "id": "s2",
+        "techniqueId": "kavur",
+        "inputs": [
+          "i1",
+          "s1"
+        ],
+        "heat": "orta",
+        "durationMin": 4
+      },
+      {
+        "id": "s3",
+        "techniqueId": "kavur",
+        "inputs": [
+          "s2",
+          "i3",
+          "i4"
+        ],
+        "heat": "orta",
+        "durationMin": 2
+      },
+      {
+        "id": "s4",
+        "techniqueId": "kup-dogra",
+        "inputs": [
+          "i5",
+          "i6"
+        ]
+      },
+      {
+        "id": "s5",
+        "techniqueId": "yika",
+        "inputs": [
+          "i7"
+        ]
+      },
+      {
+        "id": "s6",
+        "techniqueId": "kisik-ateste-pisir",
+        "inputs": [
+          "s3",
+          "s4",
+          "s5",
+          "i8"
+        ],
+        "durationMin": 30
+      },
+      {
+        "id": "s7",
+        "techniqueId": "blenderdan-gecir",
+        "inputs": [
+          "s6"
+        ]
+      },
+      {
+        "id": "s8",
+        "techniqueId": "ekle-ve-karistir",
+        "inputs": [
+          "s7",
+          "i9",
+          "i10",
+          "i11"
+        ]
+      },
+      {
+        "id": "s9",
+        "techniqueId": "uzerine-serp",
+        "inputs": [
+          "s8",
+          "i12"
+        ],
+        "note": "Servis ederken"
+      }
+    ]
+  },
+  {
+    "createdAt": "2026-11-28T00:00:00.000Z",
+    "updatedAt": "2026-11-28T00:00:00.000Z",
+    "author": "tabular-tarifler",
+    "id": "menemen",
+    "title": "Menemen",
+    "servings": 2,
+    "category": "Kahvaltılık",
+    "tags": [
+      "kahvaltı",
+      "pratik",
+      "vejetaryen"
+    ],
+    "prepMin": 5,
+    "cookMin": 12,
+    "description": "Biber ve domatesle, yumurtası hafif akışkan klasik menemen.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "tereyagi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "sivri-biber",
+        "amount": 4,
+        "unit": "adet"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "domates",
+        "amount": 3,
+        "unit": "adet"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "yumurta",
+        "amount": 3,
+        "unit": "adet"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tutam"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "karabiber",
+        "amount": 1,
+        "unit": "tutam"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "pul-biber",
+        "amount": 1,
+        "unit": "tutam"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "techniqueId": "dogra",
+        "inputs": [
+          "i2"
+        ]
+      },
+      {
+        "id": "s2",
+        "techniqueId": "kavur",
+        "inputs": [
+          "i1",
+          "s1"
+        ],
+        "heat": "orta",
+        "durationMin": 3
+      },
+      {
+        "id": "s3",
+        "techniqueId": "soy",
+        "inputs": [
+          "i3"
+        ]
+      },
+      {
+        "id": "s4",
+        "techniqueId": "kup-dogra",
+        "inputs": [
+          "s3"
+        ]
+      },
+      {
+        "id": "s5",
+        "techniqueId": "kisik-ateste-pisir",
+        "inputs": [
+          "s2",
+          "s4"
+        ],
+        "durationMin": 5,
+        "note": "Suyunu çekene kadar"
+      },
+      {
+        "id": "s6",
+        "techniqueId": "cirp",
+        "inputs": [
+          "i4"
+        ]
+      },
+      {
+        "id": "s7",
+        "techniqueId": "tavada-pisir",
+        "inputs": [
+          "s5",
+          "s6",
+          "i5",
+          "i6"
+        ],
+        "heat": "kisik",
+        "durationMin": 2
+      },
+      {
+        "id": "s8",
+        "techniqueId": "uzerine-serp",
+        "inputs": [
+          "s7",
+          "i7"
+        ]
+      }
+    ]
+  },
+  {
+    "createdAt": "2026-11-28T00:00:00.000Z",
+    "updatedAt": "2026-11-28T00:00:00.000Z",
+    "author": "tabular-tarifler",
+    "id": "sade-kek",
+    "title": "Sade Kek",
+    "servings": 8,
+    "category": "Tatlı",
+    "tags": [
+      "fırın",
+      "çay saati"
+    ],
+    "prepMin": 15,
+    "cookMin": 35,
+    "description": "Ölçüleri su bardağıyla, kabarık ve yumuşacık ev keki.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "yumurta",
+        "amount": 3,
+        "unit": "adet"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "toz-seker",
+        "amount": 1,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "sut",
+        "amount": 1,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "aycicek-yagi",
+        "amount": 0.5,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "bugday-unu",
+        "amount": 2.5,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "kabartma-tozu",
+        "amount": 1,
+        "unit": "paket"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "vanilin",
+        "amount": 1,
+        "unit": "paket"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "techniqueId": "kopurt",
+        "inputs": [
+          "i1",
+          "i2"
+        ],
+        "durationMin": 5,
+        "note": "Rengi açılana kadar"
+      },
+      {
+        "id": "s2",
+        "techniqueId": "ekle-ve-karistir",
+        "inputs": [
+          "s1",
+          "i3",
+          "i4"
+        ]
+      },
+      {
+        "id": "s3",
+        "techniqueId": "ele",
+        "inputs": [
+          "i5",
+          "i6",
+          "i7"
+        ]
+      },
+      {
+        "id": "s4",
+        "techniqueId": "katla",
+        "inputs": [
+          "s2",
+          "s3"
+        ],
+        "note": "Topaksız olana kadar"
+      },
+      {
+        "id": "s5",
+        "techniqueId": "kaliba-dok",
+        "inputs": [
+          "s4"
+        ],
+        "note": "Yağlanmış kalıp"
+      },
+      {
+        "id": "s6",
+        "techniqueId": "firinda-pisir",
+        "inputs": [
+          "s5"
+        ],
+        "tempC": 180,
+        "durationMin": 35
+      },
+      {
+        "id": "s7",
+        "techniqueId": "dinlendir",
+        "inputs": [
+          "s6"
+        ],
+        "durationMin": 10
+      }
+    ]
+  },
+  {
+    "createdAt": "2026-11-28T00:00:00.000Z",
+    "updatedAt": "2026-11-28T00:00:00.000Z",
+    "author": "tabular-tarifler",
+    "id": "cacik",
+    "title": "Cacık",
+    "servings": 4,
+    "category": "Salata & Meze",
+    "tags": [
+      "yaz",
+      "vejetaryen",
+      "pratik"
+    ],
+    "prepMin": 10,
+    "cookMin": 0,
+    "description": "Serinletici, sulu yoğurtlu salatalık mezesi.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "yogurt",
+        "amount": 2,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "su",
+        "amount": 1,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "salatalik",
+        "amount": 2,
+        "unit": "adet"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "sarimsak",
+        "amount": 1,
+        "unit": "dis"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "kuru-nane",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "zeytinyagi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "techniqueId": "cirp",
+        "inputs": [
+          "i1",
+          "i2"
+        ]
+      },
+      {
+        "id": "s2",
+        "techniqueId": "rendele",
+        "inputs": [
+          "i3"
+        ]
+      },
+      {
+        "id": "s3",
+        "techniqueId": "ez",
+        "inputs": [
+          "i4"
+        ]
+      },
+      {
+        "id": "s4",
+        "techniqueId": "karistir",
+        "inputs": [
+          "s1",
+          "s2",
+          "s3",
+          "i5"
+        ]
+      },
+      {
+        "id": "s5",
+        "techniqueId": "buzdolabinda-beklet",
+        "inputs": [
+          "s4"
+        ],
+        "durationMin": 30
+      },
+      {
+        "id": "s6",
+        "techniqueId": "uzerine-gezdir",
+        "inputs": [
+          "s5",
+          "i6",
+          "i7"
+        ]
+      }
+    ]
+  }
+]

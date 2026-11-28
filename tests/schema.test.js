@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest'
+import { normalizeTr, slugify, validateRecipe, validateIngredient } from '../shared/schema.js'
+import { buildIssue, parseIssueBody } from '../shared/suggestion.js'
+
+describe('şema', () => {
+  it('Türkçe metni sadeleştirir', () => {
+    expect(normalizeTr('IŞIK İçli Köfte')).toBe('isik icli kofte')
+    expect(slugify('Kırmızı Mercimek Çorbası!')).toBe('kirmizi-mercimek-corbasi')
+  })
+  it('döngülü veya çift kullanımlı ağacı reddeder', () => {
+    const r = {
+      id: 'x', title: 'X', servings: 1,
+      ingredients: [{ id: 'i1', ingredientId: 'un', amount: 1, unit: 'g' }],
+      steps: [
+        { id: 's1', techniqueId: 'ele', inputs: ['i1'] },
+        { id: 's2', techniqueId: 'ele', inputs: ['i1'] },
+        { id: 's3', techniqueId: 'ele', inputs: ['s4'] },
+      ],
+    }
+    const errs = validateRecipe(r)
+    expect(errs.some((e) => e.includes('birden fazla'))).toBe(true)
+    expect(errs.some((e) => e.includes('bilinmeyen'))).toBe(true)
+  })
+  it('arşivde olmayan referansı yakalar', () => {
+    const r = { id: 'x', title: 'X', servings: 1, ingredients: [{ id: 'i1', ingredientId: 'yok', amount: 1, unit: 'g' }], steps: [] }
+    expect(validateRecipe(r, { ingredients: new Set(), techniques: new Set() })).toContain('Arşivde olmayan malzeme: yok')
+  })
+  it('malzeme doğrulaması', () => {
+    expect(validateIngredient({ id: 'kinoa', name: 'Kinoa', category: 'Tahıl & Un', defaultUnit: 'g' })).toEqual([])
+    expect(validateIngredient({ id: 'Kötü id', name: '', category: 'X', defaultUnit: 'zz' }).length).toBe(4)
+  })
+})
+
+describe('öneri issue biçimi', () => {
+  it('üretilen gövde geri ayrıştırılır', () => {
+    const payload = { type: 'ingredient', item: { id: 'kinoa', name: 'Kinoa', category: 'Tahıl & Un', defaultUnit: 'g' } }
+    const { title, body } = buildIssue(payload)
+    expect(title).toBe('[Öneri] Malzeme: Kinoa')
+    expect(parseIssueBody(body)).toEqual(payload)
+  })
+  it('işaretsiz veya bozuk gövdeyi reddeder', () => {
+    expect(parseIssueBody('```json\n{"type":"ingredient","item":{}}\n```')).toBeNull()
+    expect(parseIssueBody('<!-- tabular-recipes:suggestion v1 -->\n```json\n{bozuk\n```')).toBeNull()
+    expect(parseIssueBody('<!-- tabular-recipes:suggestion v1 -->\n```json\n{"type":"recipe","gistId":"../x","recipeId":"a"}\n```')).toBeNull()
+  })
+})

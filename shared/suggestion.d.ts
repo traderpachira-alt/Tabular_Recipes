@@ -1,0 +1,10 @@
+import type { Ingredient, Technique } from '../src/lib/types'
+export type SuggestionPayload =
+  | { type: 'ingredient'; item: Ingredient }
+  | { type: 'technique'; item: Technique }
+  | { type: 'recipe'; gistId: string; recipeId: string; updatedAt: string; title: string }
+export declare const SUGGESTION_MARKER: string
+export declare const APPROVE_LABEL: string
+export declare const TITLE_PREFIX: string
+export declare function buildIssue(payload: SuggestionPayload): { title: string; body: string }
+export declare function parseIssueBody(body: string | null | undefined): SuggestionPayload | null

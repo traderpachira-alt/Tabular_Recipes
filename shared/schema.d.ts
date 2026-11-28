@@ -1,0 +1,23 @@
+export type UnitType = 'mass' | 'volume' | 'count' | 'free'
+export interface UnitDef {
+  label: string
+  short?: string
+  type: UnitType
+  factor?: number
+  fraction?: boolean
+  defaultGrams?: number
+}
+export declare const UNITS: Record<string, UnitDef>
+export declare const INGREDIENT_CATEGORIES: string[]
+export declare const TECHNIQUE_KINDS: Record<string, { label: string }>
+export declare const TECHNIQUE_PARAMS: string[]
+export declare const HEAT_LEVELS: Record<string, string>
+export declare const RECIPE_CATEGORIES: string[]
+export declare function normalizeTr(text: string): string
+export declare function slugify(text: string): string
+export declare function validateIngredient(item: unknown): string[]
+export declare function validateTechnique(item: unknown): string[]
+export declare function validateRecipe(
+  r: unknown,
+  catalog?: { ingredients: Set<string>; techniques: Set<string> },
+): string[]

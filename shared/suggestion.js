@@ -1,0 +1,46 @@
+// Kullanıcı önerileri GitHub Issue olarak açılır. Issue gövdesinde, işaretten sonra
+// tek bir ```json bloğu bulunur. Uygulama bu biçimi üretir, onay Action'ı ayrıştırır.
+
+export const SUGGESTION_MARKER = '<!-- tabular-recipes:suggestion v1 -->'
+export const APPROVE_LABEL = 'onaylandı'
+export const TITLE_PREFIX = '[Öneri]'
+
+const TYPE_LABELS = { ingredient: 'Malzeme', technique: 'Teknik', recipe: 'Tarif' }
+
+/** @param {{type:'ingredient'|'technique', item:any} | {type:'recipe', gistId:string, recipeId:string, updatedAt:string, title:string}} payload */
+export function buildIssue(payload) {
+  const name = payload.type === 'recipe' ? payload.title : payload.item.name
+  const title = `${TITLE_PREFIX} ${TYPE_LABELS[payload.type]}: ${name}`
+  const intro =
+    payload.type === 'recipe'
+      ? `Galeride yayınlanması için tarif önerisi. Tarif, öneren kişinin Gist'inden okunur: https://gist.github.com/${payload.gistId}`
+      : `Ortak arşive yeni ${TYPE_LABELS[payload.type].toLowerCase()} önerisi.`
+  const body = [
+    SUGGESTION_MARKER,
+    intro,
+    '',
+    'Yönetici incelemesinden sonra `' + APPROVE_LABEL + '` etiketi eklendiğinde otomatik olarak işlenir. Lütfen aşağıdaki bloğu değiştirmeyin.',
+    '',
+    '```json',
+    JSON.stringify(payload, null, 2),
+    '```',
+  ].join('\n')
+  return { title, body }
+}
+
+/** Issue gövdesinden öneriyi çıkarır; biçim uymazsa null. */
+export function parseIssueBody(body) {
+  if (typeof body !== 'string' || !body.includes(SUGGESTION_MARKER)) return null
+  const after = body.slice(body.indexOf(SUGGESTION_MARKER))
+  const m = after.match(/```json\s*\n([\s\S]*?)\n```/)
+  if (!m) return null
+  try {
+    const p = JSON.parse(m[1])
+    if (!p || typeof p !== 'object') return null
+    if ((p.type === 'ingredient' || p.type === 'technique') && p.item && typeof p.item === 'object') return p
+    if (p.type === 'recipe' && /^[0-9a-f]{20,40}$/i.test(p.gistId ?? '') && typeof p.recipeId === 'string') return p
+    return null
+  } catch {
+    return null
+  }
+}

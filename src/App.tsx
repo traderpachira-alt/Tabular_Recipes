@@ -1,0 +1,32 @@
+import { createHashRouter, RouterProvider } from 'react-router-dom'
+import { Layout } from './components/Layout'
+import { HomePage, MyRecipesPage } from './pages/HomePage'
+import { RecipeRoute, SharedRecipeRoute } from './pages/RecipePage'
+import EditorPage from './pages/EditorPage'
+import CatalogPage from './pages/CatalogPage'
+import SettingsPage from './pages/SettingsPage'
+import AdminPage from './pages/AdminPage'
+import { EmptyState } from './components/ui'
+
+// GitHub Pages'te sunucu tarafı yönlendirme olmadığından hash tabanlı yönlendirme kullanılır.
+const router = createHashRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: '/', element: <HomePage /> },
+      { path: '/tariflerim', element: <MyRecipesPage /> },
+      { path: '/yeni', element: <EditorPage /> },
+      { path: '/duzenle/:id', element: <EditorPage key="edit" /> },
+      { path: '/tarif/:id', element: <RecipeRoute /> },
+      { path: '/paylasim/:gistId/:recipeId', element: <SharedRecipeRoute /> },
+      { path: '/arsiv', element: <CatalogPage /> },
+      { path: '/ayarlar', element: <SettingsPage /> },
+      { path: '/yonetim', element: <AdminPage /> },
+      { path: '*', element: <EmptyState icon="🤷" title="Sayfa bulunamadı" /> },
+    ],
+  },
+])
+
+export default function App() {
+  return <RouterProvider router={router} />
+}
