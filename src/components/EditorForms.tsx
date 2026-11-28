@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowDown, Flame, Plus, Thermometer, Timer, Trash2 } from 'lucide-react'
-import { TECHNIQUE_KINDS, UNITS } from '../../shared/schema.js'
+import { ArrowDown, Flame, Plus, Thermometer, Timer, Trash2, X } from 'lucide-react'
+import { TECHNIQUE_KINDS, UNITS, kindGroup, normalizeTr } from '../../shared/schema.js'
 import { UNIT_GROUPS } from '../lib/units'
-import { HEAT_LEVELS, kindStyles } from '../lib/describe'
-import type { Catalog, HeatLevel, RecipeIngredient, RecipeStep, StepAction, TechniqueKind } from '../lib/types'
+import { HEAT_LEVELS, actionKind, kindStyles } from '../lib/describe'
+import type { Catalog, HeatLevel, RecipeIngredient, RecipeStep, StepAction } from '../lib/types'
 import { Combobox, type ComboItem } from './Combobox'
-import { NewIngredientDialog, NewTechniqueDialog } from './CatalogDialogs'
-import { Button, Field, Input, Select, cx } from './ui'
+import { NewIngredientDialog } from './CatalogDialogs'
+import { Button, Input, Select, cx } from './ui'
 
 const UNICODE_FRAC: Record<string, number> = { '¼': 0.25, '½': 0.5, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 }
 
@@ -157,43 +157,65 @@ export function IngredientLineForm({
   )
 }
 
-export type StepFields = Pick<RecipeStep, 'techniqueId' | 'tempC' | 'durationMin' | 'heat' | 'note' | 'then'>
+export type StepFields = Pick<RecipeStep, 'techniqueId' | 'label' | 'kind' | 'tempC' | 'durationMin' | 'heat' | 'note' | 'then'>
+
+type Param = 'temp' | 'duration' | 'heat'
+type Kind = 'hazirlik' | 'pisirme'
 
 interface ActionState {
   key: number
+  /** Kutuda yazan işlem adı */
+  text: string
+  /** Yazılan ad arşivdeki bir teknikle eşleşiyorsa onun id'si */
   techniqueId: string | null
+  kind: Kind
   tempC: string
   durationMin: string
   heat: HeatLevel | null
   note: string
+  /** Görünen ayar alanları */
+  shown: Param[]
 }
 
 let actionKey = 0
-const toState = (a?: Partial<StepAction>): ActionState => ({
-  key: ++actionKey,
-  techniqueId: a?.techniqueId ?? null,
-  tempC: a?.tempC?.toString() ?? '',
-  durationMin: a?.durationMin?.toString() ?? '',
-  heat: a?.heat ?? null,
-  note: a?.note ?? '',
-})
+function toState(catalog: Catalog, a?: Partial<StepAction>): ActionState {
+  const tech = a?.techniqueId ? catalog.techniques.get(a.techniqueId) : undefined
+  const shown = new Set<Param>((tech?.params ?? []) as Param[])
+  if (a?.tempC !== undefined && a?.tempC !== null) shown.add('temp')
+  if (a?.durationMin) shown.add('duration')
+  if (a?.heat) shown.add('heat')
+  return {
+    key: ++actionKey,
+    text: a ? (a.techniqueId ? (tech?.name ?? a.techniqueId) : (a.label ?? '')) : '',
+    techniqueId: a?.techniqueId ?? null,
+    kind: a ? actionKind(catalog, a as StepAction) : 'hazirlik',
+    tempC: a?.tempC?.toString() ?? '',
+    durationMin: a?.durationMin?.toString() ?? '',
+    heat: a?.heat ?? null,
+    note: a?.note ?? '',
+    shown: [...shown],
+  }
+}
 
 function toAction(a: ActionState, catalog: Catalog): StepAction | null {
-  if (!a.techniqueId) return null
-  const params = catalog.techniques.get(a.techniqueId)?.params ?? []
+  const text = a.text.trim()
+  if (!text) return null
   const n = (v: string) => (v.trim() === '' ? undefined : Number(v.replace(',', '.')))
+  const techKind = a.techniqueId ? kindGroup(catalog.techniques.get(a.techniqueId)?.kind) : 'hazirlik'
   return {
-    techniqueId: a.techniqueId,
-    ...(params.includes('temp') && n(a.tempC) !== undefined ? { tempC: n(a.tempC) } : {}),
-    ...(params.includes('duration') && n(a.durationMin) !== undefined ? { durationMin: n(a.durationMin) } : {}),
-    ...(params.includes('heat') && a.heat ? { heat: a.heat } : {}),
+    ...(a.techniqueId ? { techniqueId: a.techniqueId } : { label: text.slice(0, 80) }),
+    // Tür yalnızca varsayılandan farklıysa saklanır
+    ...(a.kind !== techKind ? { kind: a.kind } : {}),
+    ...(a.shown.includes('temp') && n(a.tempC) !== undefined ? { tempC: n(a.tempC) } : {}),
+    ...(a.shown.includes('duration') && n(a.durationMin) ? { durationMin: n(a.durationMin) } : {}),
+    ...(a.shown.includes('heat') && a.heat ? { heat: a.heat } : {}),
     ...(a.note.trim() ? { note: a.note.trim() } : {}),
   }
 }
 
 /**
- * Adım formu: ana işlem (türe göre çoktan seçmeli + arama) ve isteğe bağlı olarak
- * aynı hücrede sırayla yapılan ek işlemler (ör. Şekil ver → Fırında pişir).
+ * Adım formu: işlem adı serbestçe yazılır (arşivden öneriler çıkar), tür hazırlık/pişirme seçilir,
+ * süre/sıcaklık/ateş isteğe bağlı eklenir. Aynı hücrede sırayla yapılan ek işlemler de eklenebilir.
  */
 export function StepForm({
   catalog,
@@ -212,7 +234,9 @@ export function StepForm({
   disabledHint?: string
   secondary?: React.ReactNode
 }) {
-  const [actions, setActions] = useState<ActionState[]>(() => [toState(initial), ...(initial?.then ?? []).map(toState)])
+  const [actions, setActions] = useState<ActionState[]>(() =>
+    initial ? [toState(catalog, initial as StepAction), ...(initial.then ?? []).map((a) => toState(catalog, a))] : [toState(catalog)],
+  )
   const update = (i: number, patch: Partial<ActionState>) => setActions((list) => list.map((a, j) => (j === i ? { ...a, ...patch } : a)))
 
   const submit = () => {
@@ -221,12 +245,12 @@ export function StepForm({
     if (!first) return
     const then = rest.filter((a): a is StepAction => !!a)
     onSubmit({ ...first, then: then.length ? then : undefined })
-    if (!initial) setActions([toState()])
+    if (!initial) setActions([toState(catalog)])
   }
 
   return (
     <div className="space-y-4">
-      <ActionFields catalog={catalog} value={actions[0]} onChange={(p) => update(0, p)} full />
+      <ActionFields catalog={catalog} value={actions[0]} onChange={(p) => update(0, p)} onEnter={submit} />
 
       {actions.slice(1).map((a, idx) => (
         <div key={a.key} className="rounded-xl bg-stone-50 p-3 ring-1 ring-stone-200 dark:bg-stone-800/40 dark:ring-stone-700">
@@ -250,7 +274,7 @@ export function StepForm({
       {actions.length < 6 && (
         <button
           type="button"
-          onClick={() => setActions((list) => [...list, toState()])}
+          onClick={() => setActions((list) => [...list, toState(catalog)])}
           className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 hover:underline dark:text-brand-300"
         >
           <Plus size={15} /> Aynı adımda ardından başka işlem ekle
@@ -260,114 +284,177 @@ export function StepForm({
       <div className="flex flex-wrap items-center justify-end gap-2">
         {disabled && disabledHint && <span className="mr-auto text-xs text-stone-500">{disabledHint}</span>}
         {secondary}
-        <Button onClick={submit} disabled={!actions[0].techniqueId || disabled}>{submitLabel}</Button>
+        <Button onClick={submit} disabled={!actions[0].text.trim() || disabled}>{submitLabel}</Button>
       </div>
     </div>
   )
 }
 
-/** Tek bir işlemin teknik seçimi ve ayarları. full: tür sekmeleri ve teknik düğmeleri de gösterilir. */
+const PARAM_INFO: Record<Param, { add: string }> = {
+  duration: { add: 'Süre' },
+  temp: { add: 'Sıcaklık' },
+  heat: { add: 'Ateş' },
+}
+
+/** Tek bir işlemin adı (serbest yazım + öneri), türü ve isteğe bağlı ayarları. */
 function ActionFields({
   catalog,
   value,
   onChange,
-  full,
+  onEnter,
 }: {
   catalog: Catalog
   value: ActionState
   onChange: (patch: Partial<ActionState>) => void
-  full?: boolean
+  onEnter?: () => void
 }) {
-  const tech = value.techniqueId ? catalog.techniques.get(value.techniqueId) : undefined
-  const [kind, setKind] = useState<TechniqueKind>(tech?.kind ?? 'hazirlik')
-  const [creating, setCreating] = useState<string | null>(null)
+  const [focused, setFocused] = useState(false)
+  const [active, setActive] = useState(0)
+  const all = useMemo(() => [...catalog.techniques.values()].sort((a, b) => a.name.localeCompare(b.name, 'tr')), [catalog])
 
-  useEffect(() => {
-    if (tech) setKind(tech.kind)
-  }, [tech])
+  const q = normalizeTr(value.text)
+  const suggestions = useMemo(() => {
+    if (!q) return []
+    const score = (name: string) => {
+      const n = normalizeTr(name)
+      if (n === q) return -1
+      if (n.startsWith(q)) return 3
+      if (n.split(/\s+/).some((w) => w.startsWith(q))) return 2
+      if (n.includes(q)) return 1
+      return 0
+    }
+    return all
+      .map((t) => ({ t, s: score(t.name) }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s)
+      .slice(0, 6)
+      .map((x) => x.t)
+  }, [all, q])
+  useEffect(() => setActive(0), [q])
 
-  const all = useMemo(() => [...catalog.techniques.values()], [catalog])
-  const items: ComboItem[] = useMemo(
-    () =>
-      [...all]
-        .sort((a, b) => a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name, 'tr'))
-        .map((t) => ({ id: t.id, label: t.name, group: TECHNIQUE_KINDS[t.kind]?.label, hint: t.status === 'pending' ? 'onay bekliyor' : undefined })),
-    [all],
-  )
-  const ofKind = all.filter((t) => t.kind === kind)
-  const params = tech?.params ?? []
+  /** Yazılan metin arşivdeki bir teknikle birebir eşleşiyorsa onu bağla (tür ve ayar alanları gelir) */
+  const setText = (text: string) => {
+    const match = all.find((t) => normalizeTr(t.name) === normalizeTr(text))
+    if (match) pick(match.id, text)
+    else onChange({ text, techniqueId: null })
+  }
+  const pick = (id: string, text?: string) => {
+    const t = catalog.techniques.get(id)!
+    onChange({
+      text: text ?? t.name,
+      techniqueId: id,
+      kind: kindGroup(t.kind),
+      shown: [...new Set([...value.shown, ...(t.params as Param[])])],
+    })
+    setFocused(false)
+  }
+  const hidden = (Object.keys(PARAM_INFO) as Param[]).filter((p) => !value.shown.includes(p))
+  const hideParam = (p: Param) =>
+    onChange({
+      shown: value.shown.filter((x) => x !== p),
+      ...(p === 'temp' ? { tempC: '' } : p === 'duration' ? { durationMin: '' } : { heat: null }),
+    })
+  const open = focused && suggestions.length > 0
 
   return (
-    <div className="space-y-4">
-      <div>
-        {full && (
-          <>
-            <div className="mb-2 flex flex-wrap gap-1.5">
-              {(Object.entries(TECHNIQUE_KINDS) as [TechniqueKind, { label: string }][]).map(([k, v]) => (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => setKind(k)}
-                  className={cx(
-                    'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition',
-                    kind === k ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900' : 'bg-stone-100 text-stone-600 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300',
-                  )}
-                >
-                  <span className={cx('size-2 rounded-full', kindStyles[k].dot)} />
-                  {v.label}
-                </button>
-              ))}
-            </div>
-            <div className="mb-2 flex flex-wrap gap-1.5">
-              {ofKind.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => onChange({ techniqueId: t.id })}
-                  className={cx(
-                    'rounded-lg px-2.5 py-1 text-sm ring-1 ring-inset transition',
-                    value.techniqueId === t.id
-                      ? 'bg-brand-600 text-white ring-brand-600'
-                      : 'bg-white text-stone-700 ring-stone-200 hover:ring-brand-300 dark:bg-stone-900 dark:text-stone-300 dark:ring-stone-700',
-                  )}
-                >
-                  {t.name}
-                  {t.status === 'pending' && <span className="ml-1 inline-block size-1.5 rounded-full bg-amber-500 align-middle" />}
-                </button>
-              ))}
-            </div>
-          </>
-        )}
-        <Combobox
-          items={items}
-          value={value.techniqueId}
-          onChange={(id) => onChange({ techniqueId: id })}
-          placeholder={full ? 'veya tüm tekniklerde ara…' : 'Teknik seç…'}
-          onCreate={(q) => setCreating(q)}
-          createLabel={(q) => `"${q}" yeni teknik olarak ekle`}
+    <div className="space-y-3">
+      <div className="relative">
+        <Input
+          value={value.text}
+          onChange={(e) => setText(e.target.value)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setTimeout(() => setFocused(false), 150)}
+          onKeyDown={(e) => {
+            if (open && e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => Math.min(suggestions.length - 1, a + 1)) }
+            else if (open && e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(0, a - 1)) }
+            else if (e.key === 'Enter') {
+              e.preventDefault()
+              if (open) pick(suggestions[active].id)
+              else onEnter?.()
+            } else if (e.key === 'Escape') setFocused(false)
+          }}
+          placeholder="İşlemi yaz: ör. Kavur, Kenarları kızarana kadar sotele…"
+          maxLength={80}
+          aria-label="İşlem"
+          autoComplete="off"
         />
+        {open && (
+          <ul className="absolute z-40 mt-1.5 w-full overflow-hidden rounded-xl bg-white p-1 shadow-xl ring-1 ring-stone-200 dark:bg-stone-900 dark:ring-stone-700">
+            {suggestions.map((t, i) => (
+              <li key={t.id}>
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => pick(t.id)}
+                  onMouseEnter={() => setActive(i)}
+                  className={cx(
+                    'flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm sm:py-1.5',
+                    i === active && 'bg-brand-50 text-brand-800 dark:bg-brand-500/15 dark:text-brand-200',
+                  )}
+                >
+                  <span className={cx('size-2 shrink-0 rounded-full', kindStyles[kindGroup(t.kind)].dot)} />
+                  <span className="flex-1">{t.name}</span>
+                  {t.params.length > 0 && (
+                    <span className="text-xs text-stone-400">
+                      {t.params.map((p) => PARAM_INFO[p as Param].add.toLowerCase()).join(', ')}
+                    </span>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
-      {params.length > 0 && (
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="inline-flex rounded-lg bg-stone-100 p-0.5 dark:bg-stone-800">
+          {(['hazirlik', 'pisirme'] as Kind[]).map((k) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => onChange({ kind: k })}
+              className={cx(
+                'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition',
+                value.kind === k ? 'bg-white text-stone-900 shadow-sm dark:bg-stone-950 dark:text-white' : 'text-stone-500',
+              )}
+            >
+              <span className={cx('size-2 rounded-full', kindStyles[k].dot)} />
+              {TECHNIQUE_KINDS[k].label}
+            </button>
+          ))}
+        </div>
+        {hidden.map((p) => (
+          <button
+            key={p}
+            type="button"
+            onClick={() => onChange({ shown: [...value.shown, p] })}
+            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-stone-600 ring-1 ring-inset ring-stone-200 hover:ring-brand-300 dark:text-stone-300 dark:ring-stone-700"
+          >
+            <Plus size={12} /> {PARAM_INFO[p].add}
+          </button>
+        ))}
+      </div>
+
+      {value.shown.length > 0 && (
         <div className="grid gap-3 sm:grid-cols-3">
-          {params.includes('temp') && (
-            <Field label="Sıcaklık (°C)">
+          {value.shown.includes('temp') && (
+            <ParamField label="Sıcaklık (°C)" onRemove={() => hideParam('temp')}>
               <div className="relative">
                 <Thermometer size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
                 <Input className="pl-9" inputMode="numeric" value={value.tempC} onChange={(e) => onChange({ tempC: e.target.value })} placeholder="180" />
               </div>
-            </Field>
+            </ParamField>
           )}
-          {params.includes('duration') && (
-            <Field label="Süre (dakika)">
+          {value.shown.includes('duration') && (
+            <ParamField label="Süre (dakika)" onRemove={() => hideParam('duration')}>
               <div className="relative">
                 <Timer size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
                 <Input className="pl-9" inputMode="numeric" value={value.durationMin} onChange={(e) => onChange({ durationMin: e.target.value })} placeholder="10" />
               </div>
-            </Field>
+            </ParamField>
           )}
-          {params.includes('heat') && (
-            <Field label="Ateş">
+          {value.shown.includes('heat') && (
+            <ParamField label="Ateş" onRemove={() => hideParam('heat')}>
               <div className="flex gap-1">
                 {(Object.entries(HEAT_LEVELS) as [HeatLevel, string][]).map(([k, label]) => (
                   <button
@@ -384,21 +471,26 @@ function ActionFields({
                   </button>
                 ))}
               </div>
-            </Field>
+            </ParamField>
           )}
         </div>
       )}
 
-      <Field label="Not (isteğe bağlı)">
-        <Input value={value.note} onChange={(e) => onChange({ note: e.target.value })} placeholder="ör. Kenarları kızarana kadar" maxLength={200} />
-      </Field>
+      <Input value={value.note} onChange={(e) => onChange({ note: e.target.value })} placeholder="Not (isteğe bağlı): ör. topaksız olana kadar" maxLength={200} aria-label="Not" />
+    </div>
+  )
+}
 
-      <NewTechniqueDialog
-        open={creating !== null}
-        initialName={creating ?? ''}
-        onClose={() => setCreating(null)}
-        onCreated={(t) => onChange({ techniqueId: t.id })}
-      />
+function ParamField({ label, onRemove, children }: { label: string; onRemove: () => void; children: React.ReactNode }) {
+  return (
+    <div>
+      <div className="mb-1.5 flex items-center justify-between">
+        <span className="text-sm font-medium text-stone-700 dark:text-stone-300">{label}</span>
+        <button type="button" onClick={onRemove} className="rounded p-0.5 text-stone-400 hover:text-red-600" aria-label={`${label} alanını kaldır`}>
+          <X size={14} />
+        </button>
+      </div>
+      {children}
     </div>
   )
 }

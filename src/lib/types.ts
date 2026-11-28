@@ -1,3 +1,4 @@
+/** Eski verilerde birleştirme/bekletme de bulunabilir; görüntülemede hazırlık sayılır */
 export type TechniqueKind = 'hazirlik' | 'birlestirme' | 'pisirme' | 'bekletme'
 export type TechniqueParam = 'temp' | 'duration' | 'heat'
 export type HeatLevel = 'kisik' | 'orta' | 'yuksek'
@@ -43,9 +44,13 @@ export interface RecipeIngredient {
   note?: string
 }
 
-/** Tek bir işlem: teknik + ayarları */
+/** Tek bir işlem: arşivdeki bir teknik (techniqueId) ya da serbest yazılmış işlem (label) + ayarları */
 export interface StepAction {
-  techniqueId: string
+  techniqueId?: string
+  /** Serbest yazılmış işlem adı (arşivde yoksa) */
+  label?: string
+  /** Serbest işlemin türü; boşsa hazırlık sayılır */
+  kind?: 'hazirlik' | 'pisirme'
   tempC?: number | null
   durationMin?: number | null
   heat?: HeatLevel | null

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ArrowDown, Check, ChevronsRight, Clock } from 'lucide-react'
 import { computeLayout, layoutRows } from '../lib/tree'
-import { kindStyles, lineQuantity, stepActions, stepDetails, techniqueName } from '../lib/describe'
+import { actionKind, actionName, kindStyles, lineQuantity, stepActions, stepDetails } from '../lib/describe'
 import type { Catalog, Recipe, UnitMode } from '../lib/types'
 import { cx } from './ui'
 
@@ -82,9 +82,8 @@ export function TabularView({ recipe, catalog, unitMode = 'orijinal', selected, 
 
                 const st = steps.get(c.nodeId)!
                 const actions = stepActions(st)
-                // Hücre rengi son işlemin türüne göre (ör. Şekil ver → Fırında pişir = pişirme)
-                const lastTech = catalog.techniques.get(actions[actions.length - 1].techniqueId)
-                const style = kindStyles[lastTech?.kind ?? 'birlestirme']
+                // Hücrede herhangi bir pişirme işlemi varsa hücre pişirme rengindedir (ör. Şekil ver → Fırında pişir)
+                const style = kindStyles[actions.some((a) => actionKind(catalog, a) === 'pisirme') ? 'pisirme' : 'hazirlik']
                 const isFinal = c.isRoot && layout.cells.filter((x) => x.isRoot).length === 1
                 return (
                   <td
@@ -107,16 +106,12 @@ export function TabularView({ recipe, catalog, unitMode = 'orijinal', selected, 
                       )}
                       <div className="space-y-1.5">
                         {actions.map((a, i) => {
-                          const tech = catalog.techniques.get(a.techniqueId)
                           const details = stepDetails(a)
                           return (
                             <div key={i} className={cx(i > 0 && 'border-t border-stone-900/10 pt-1.5 dark:border-white/10')}>
                               <div className="flex items-center gap-1.5 font-semibold text-stone-900 dark:text-white">
                                 {i > 0 && <ArrowDown size={12} className="shrink-0 text-stone-400" aria-label="ardından" />}
-                                {techniqueName(catalog, a.techniqueId)}
-                                {tech?.status === 'pending' && (
-                                  <span title="Onay bekleyen kişisel teknik" className="size-1.5 rounded-full bg-amber-500" />
-                                )}
+                                {actionName(catalog, a)}
                               </div>
                               {details.length > 0 && (
                                 <div className="mt-0.5 text-xs font-medium text-stone-600 dark:text-stone-400">
@@ -186,12 +181,10 @@ function ScrollArea({ children }: { children: ReactNode }) {
   )
 }
 
-export function KindLegend() {
+export function KindLegend({ showPending = true }: { showPending?: boolean }) {
   const items: [string, string][] = [
     ['hazirlik', 'Hazırlık'],
-    ['birlestirme', 'Birleştirme'],
     ['pisirme', 'Pişirme'],
-    ['bekletme', 'Bekletme'],
   ]
   return (
     <div className="flex flex-wrap gap-3 text-xs text-stone-500 print:hidden">
@@ -201,10 +194,12 @@ export function KindLegend() {
           {l}
         </span>
       ))}
-      <span className="inline-flex items-center gap-1.5">
-        <span className="size-2 rounded-full bg-amber-500" />
-        Onay bekliyor
-      </span>
+      {showPending && (
+        <span className="inline-flex items-center gap-1.5">
+          <span className="size-2 rounded-full bg-amber-500" />
+          Onay bekliyor
+        </span>
+      )}
     </div>
   )
 }

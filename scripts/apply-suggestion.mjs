@@ -93,11 +93,11 @@ async function main() {
 
     const recipe = pick(raw, RECIPE_KEYS)
     recipe.ingredients = (recipe.ingredients ?? []).map((l) => ({ ...l, ingredientId: ingMap.get(l.ingredientId) ?? l.ingredientId }))
-    const mapT = (id) => techMap.get(id) ?? id
+    const mapT = (id) => (id === undefined ? undefined : (techMap.get(id) ?? id))
     recipe.steps = (recipe.steps ?? []).map((s) => ({
       ...s,
-      techniqueId: mapT(s.techniqueId),
-      ...(Array.isArray(s.then) ? { then: s.then.map((a) => ({ ...a, techniqueId: mapT(a?.techniqueId) })) } : {}),
+      ...(s.techniqueId !== undefined ? { techniqueId: mapT(s.techniqueId) } : {}),
+      ...(Array.isArray(s.then) ? { then: s.then.map((a) => (a?.techniqueId !== undefined ? { ...a, techniqueId: mapT(a.techniqueId) } : a)) } : {}),
     }))
     recipe.author = issue.user.login
     recipe.source = { gistId: payload.gistId, issue: issue.number }

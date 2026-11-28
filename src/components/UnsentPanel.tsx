@@ -25,24 +25,17 @@ export function useCanApprove(): boolean {
 type Entry = { type: 'ingredient' | 'technique'; item: Ingredient | Technique }
 
 /** Kullanıcının henüz yöneticiye gönderilmemiş kişisel kayıtları (isteğe bağlı olarak bir tarifle sınırlı). */
-export function useUnsent(filter?: { ingredients: Set<string>; techniques: Set<string> }): Entry[] {
+/** Henüz gönderilmemiş kişisel malzemeler. Teknikler serbest yazıldığı için onaya gönderilmez. */
+export function useUnsent(filter?: { ingredients: Set<string> }): Entry[] {
   const customI = useUser((s) => s.customIngredients)
-  const customT = useUser((s) => s.customTechniques)
   const submitted = useUser((s) => s.submitted)
   const approvedI = usePublicData((s) => s.ingredients)
-  const approvedT = usePublicData((s) => s.techniques)
   return useMemo(() => {
     const ai = new Set(approvedI.map((i) => i.id))
-    const at = new Set(approvedT.map((t) => t.id))
-    return [
-      ...customI
-        .filter((i) => !ai.has(i.id) && !submitted[itemKey('ingredient', i.id)] && (!filter || filter.ingredients.has(i.id)))
-        .map((item) => ({ type: 'ingredient' as const, item })),
-      ...customT
-        .filter((t) => !at.has(t.id) && !submitted[itemKey('technique', t.id)] && (!filter || filter.techniques.has(t.id)))
-        .map((item) => ({ type: 'technique' as const, item })),
-    ]
-  }, [customI, customT, submitted, approvedI, approvedT, filter])
+    return customI
+      .filter((i) => !ai.has(i.id) && !submitted[itemKey('ingredient', i.id)] && (!filter || filter.ingredients.has(i.id)))
+      .map((item) => ({ type: 'ingredient' as const, item }))
+  }, [customI, submitted, approvedI, filter])
 }
 
 export function UnsentPanel({

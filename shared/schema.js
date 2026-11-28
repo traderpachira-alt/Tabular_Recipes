@@ -41,12 +41,17 @@ export const INGREDIENT_CATEGORIES = [
   'Diğer',
 ]
 
+/** Adım türleri: ısıl işlem (pişirme) ve geri kalan her şey (hazırlık). */
 export const TECHNIQUE_KINDS = {
   hazirlik: { label: 'Hazırlık' },
-  birlestirme: { label: 'Birleştirme' },
   pisirme: { label: 'Pişirme' },
-  bekletme: { label: 'Bekletme' },
 }
+
+/** Eski verilerdeki türler (birleştirme, bekletme) hazırlık sayılır */
+export function kindGroup(kind) {
+  return kind === 'pisirme' ? 'pisirme' : 'hazirlik'
+}
+const LEGACY_KINDS = ['hazirlik', 'pisirme', 'birlestirme', 'bekletme']
 
 export const TECHNIQUE_PARAMS = ['temp', 'duration', 'heat']
 export const HEAT_LEVELS = { kisik: 'kısık ateş', orta: 'orta ateş', yuksek: 'yüksek ateş' }
@@ -158,10 +163,30 @@ export function validateTechnique(item) {
   if (!isObj(item)) return ['Teknik bir nesne olmalı']
   if (!ID_RE.test(item.id ?? '')) e.push(`Geçersiz teknik id: ${item.id}`)
   if (!isStr(item.name, 60)) e.push('Teknik adı zorunlu (en fazla 60 karakter)')
-  if (!(item.kind in TECHNIQUE_KINDS)) e.push(`Geçersiz teknik türü: ${item.kind}`)
+  if (!LEGACY_KINDS.includes(item.kind)) e.push(`Geçersiz teknik türü: ${item.kind}`)
   if (!Array.isArray(item.params) || !item.params.every((p) => TECHNIQUE_PARAMS.includes(p)))
     e.push('params yalnızca temp, duration, heat içerebilir')
   if (!optStr(item.description, 300)) e.push('Açıklama en fazla 300 karakter')
+  return e
+}
+
+/**
+ * Bir işlem ya arşivdeki bir tekniğe bağlıdır (techniqueId) ya da serbestçe yazılmıştır (label).
+ * Serbest işlemler onay gerektirmez; türü (hazırlık/pişirme) isteğe bağlıdır.
+ */
+function validateAction(a, where, catalog) {
+  const e = []
+  if (!isObj(a)) return [`${where}: geçersiz işlem`]
+  const hasId = a.techniqueId !== undefined && a.techniqueId !== null
+  if (hasId) {
+    if (!ID_RE.test(a.techniqueId)) e.push(`${where}: geçersiz teknik referansı (${a.techniqueId})`)
+    else if (catalog && !catalog.techniques.has(a.techniqueId)) e.push(`Arşivde olmayan teknik: ${a.techniqueId}`)
+  } else if (!isStr(a.label, 80)) e.push(`${where}: işlem adı yazılmalı (en fazla 80 karakter)`)
+  if (a.kind !== undefined && a.kind !== null && !(a.kind in TECHNIQUE_KINDS)) e.push(`${where}: geçersiz tür`)
+  if (!optNum(a.tempC, -50, 400)) e.push(`${where}: sıcaklık -50–400 °C olmalı`)
+  if (!optNum(a.durationMin, 0, 100000)) e.push(`${where}: süre geçersiz`)
+  if (a.heat !== undefined && a.heat !== null && !(a.heat in HEAT_LEVELS)) e.push(`${where}: geçersiz ateş seviyesi`)
+  if (!optStr(a.note, 200)) e.push(`${where}: not en fazla 200 karakter`)
   return e
 }
 
@@ -206,8 +231,7 @@ export function validateRecipe(r, catalog) {
   for (const s of r.steps) {
     if (!isObj(s) || !ID_RE.test(s.id ?? '')) { e.push('Geçersiz adım'); continue }
     if (known.has(s.id)) e.push(`Tekrarlanan düğüm id: ${s.id}`)
-    if (!ID_RE.test(s.techniqueId ?? '')) e.push(`Geçersiz teknik referansı: ${s.techniqueId}`)
-    else if (catalog && !catalog.techniques.has(s.techniqueId)) e.push(`Arşivde olmayan teknik: ${s.techniqueId}`)
+    e.push(...validateAction(s, `Adım ${s.id}`, catalog))
     if (!Array.isArray(s.inputs) || s.inputs.length === 0) e.push(`Adım ${s.id} en az bir girdi almalı`)
     else
       for (const inp of s.inputs) {
@@ -215,21 +239,9 @@ export function validateRecipe(r, catalog) {
         if (used.has(inp)) e.push(`Düğüm ${inp} birden fazla adımda kullanılmış`)
         used.add(inp)
       }
-    if (!optNum(s.tempC, -50, 400)) e.push(`Adım ${s.id}: sıcaklık -50–400 °C olmalı`)
-    if (!optNum(s.durationMin, 0, 100000)) e.push(`Adım ${s.id}: süre geçersiz`)
-    if (s.heat !== undefined && s.heat !== null && !(s.heat in HEAT_LEVELS)) e.push(`Adım ${s.id}: geçersiz ateş seviyesi`)
-    if (!optStr(s.note, 200)) e.push(`Adım ${s.id}: not en fazla 200 karakter`)
     if (s.then !== undefined) {
       if (!Array.isArray(s.then) || s.then.length > 5) e.push(`Adım ${s.id}: en fazla 5 ek işlem olabilir`)
-      else
-        for (const a of s.then) {
-          if (!isObj(a) || !ID_RE.test(a.techniqueId ?? '')) { e.push(`Adım ${s.id}: geçersiz ek işlem`); continue }
-          if (catalog && !catalog.techniques.has(a.techniqueId)) e.push(`Arşivde olmayan teknik: ${a.techniqueId}`)
-          if (!optNum(a.tempC, -50, 400)) e.push(`Adım ${s.id}: ek işlem sıcaklığı geçersiz`)
-          if (!optNum(a.durationMin, 0, 100000)) e.push(`Adım ${s.id}: ek işlem süresi geçersiz`)
-          if (a.heat !== undefined && a.heat !== null && !(a.heat in HEAT_LEVELS)) e.push(`Adım ${s.id}: geçersiz ateş seviyesi`)
-          if (!optStr(a.note, 200)) e.push(`Adım ${s.id}: not en fazla 200 karakter`)
-        }
+      else for (const a of s.then) e.push(...validateAction(a, `Adım ${s.id} ek işlem`, catalog))
     }
     known.set(s.id, 'step')
   }

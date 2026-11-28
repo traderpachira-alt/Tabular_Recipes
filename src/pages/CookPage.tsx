@@ -29,7 +29,7 @@ import {
   type CookSession,
   type CookTimer,
 } from '../lib/cook'
-import { HEAT_LEVELS, formatDuration, ingredientName, lineQuantity, nodeSummary, stepActions, techniqueName } from '../lib/describe'
+import { HEAT_LEVELS, actionName, formatDuration, ingredientName, lineQuantity, nodeSummary, stepActions } from '../lib/describe'
 import type { Catalog, Recipe, RecipeStep, StepAction } from '../lib/types'
 import { TabularView } from '../components/TabularView'
 import { Toasts } from '../components/Layout'
@@ -205,7 +205,7 @@ function Cook({ recipe, backTo }: { recipe: Recipe; backTo: string }) {
     const t: CookTimer = {
       id,
       stepId: step.id,
-      label: techniqueName(catalog, a.techniqueId),
+      label: actionName(catalog, a),
       endsAt: Date.now() + (a.durationMin ?? 0) * 60_000,
       durationMin: a.durationMin ?? 0,
     }
@@ -435,7 +435,7 @@ function StepCard({
           return (
             <div key={idx} className={cx(idx > 0 && 'border-t border-stone-100 pt-5 dark:border-stone-800')}>
               {idx > 0 && <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-stone-400">Ardından</div>}
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{techniqueName(catalog, a.techniqueId)}</h2>
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{actionName(catalog, a)}</h2>
               <div className="mt-3 flex flex-wrap gap-2">
                 {a.tempC !== undefined && a.tempC !== null && (
                   <Badge tone="brand" className="!px-3 !py-1 !text-sm"><Thermometer size={14} /> {a.tempC} °C</Badge>

@@ -20,7 +20,7 @@ import {
 import { CUISINES, RECIPE_CATEGORIES, TURKISH_REGIONS, slugify, validateRecipe } from '../../shared/schema.js'
 import { toast, useCatalog, useUser } from '../lib/store'
 import { addStep, getRoots, insertStepAfter, insertStepBefore, isComplete, newId, removeIngredient, removeStep, updateStep } from '../lib/tree'
-import { lineQuantity, nodeSummary, stepDetails, techniqueName, ingredientName } from '../lib/describe'
+import { actionName, lineQuantity, nodeSummary, stepDetails, ingredientName } from '../lib/describe'
 import type { Catalog, Recipe } from '../lib/types'
 import { IngredientLineForm, StepForm } from '../components/EditorForms'
 import { KindLegend, TabularView } from '../components/TabularView'
@@ -696,7 +696,7 @@ function NodeEditor({
             </Button>
           }
           onSubmit={(f) => {
-            setDraft((d) => updateStep(d, step.id, { tempC: undefined, durationMin: undefined, heat: undefined, note: undefined, then: undefined, ...f }))
+            setDraft((d) => updateStep(d, step.id, { techniqueId: undefined, label: undefined, kind: undefined, tempC: undefined, durationMin: undefined, heat: undefined, note: undefined, then: undefined, ...f }))
             onDone()
           }}
         />
@@ -706,7 +706,7 @@ function NodeEditor({
         <>
           <p className="mb-3 rounded-lg bg-sky-50 px-3 py-2 text-xs text-sky-800 dark:bg-sky-500/10 dark:text-sky-200">
             Yeni işlem <strong>{summary}</strong> ile{' '}
-            {parent ? <><strong>{techniqueName(catalog, parent.techniqueId)}</strong> arasına</> : 'sonuna'} eklenir.
+            {parent ? <><strong>{actionName(catalog, parent)}</strong> arasına</> : 'sonuna'} eklenir.
           </p>
           <StepForm
             catalog={catalog}

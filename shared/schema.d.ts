@@ -11,6 +11,7 @@ export declare const UNITS: Record<string, UnitDef>
 export declare const INGREDIENT_CATEGORIES: string[]
 export declare const TECHNIQUE_KINDS: Record<string, { label: string }>
 export declare const TECHNIQUE_PARAMS: string[]
+export declare function kindGroup(kind: string | undefined | null): 'hazirlik' | 'pisirme'
 export declare const HEAT_LEVELS: Record<string, string>
 export declare const RECIPE_CATEGORIES: string[]
 export declare const CUISINES: { id: string; label: string; flag: string }[]

@@ -1,4 +1,4 @@
-import { CUISINES, HEAT_LEVELS, TECHNIQUE_KINDS, TURKISH_REGIONS } from '../../shared/schema.js'
+import { CUISINES, HEAT_LEVELS, TECHNIQUE_KINDS, TURKISH_REGIONS, kindGroup } from '../../shared/schema.js'
 
 /** "🇹🇷 Türk · Ege" gibi mutfak etiketi; mutfak yoksa null */
 export function cuisineLabel(r: { cuisine?: string; region?: string }, withRegion = true): string | null {
@@ -64,29 +64,29 @@ export function nodeSummary(recipe: Recipe, id: string, catalog: Catalog, mode: 
   }
   const names = leaves(id)
   const shown = names.slice(0, 3).join(', ') + (names.length > 3 ? ` +${names.length - 3}` : '')
-  const names2 = stepActions(st).map((a) => techniqueName(catalog, a.techniqueId)).join(' → ')
+  const names2 = stepActions(st).map((a) => actionName(catalog, a)).join(' → ')
   return `${names2} (${shown})`
 }
 
-export const kindStyles: Record<string, { cell: string; dot: string; badge: 'green' | 'blue' | 'brand' | 'violet' }> = {
-  hazirlik: {
-    cell: 'bg-emerald-50/80 dark:bg-emerald-500/10',
-    dot: 'bg-emerald-500',
-    badge: 'green',
-  },
-  birlestirme: {
-    cell: 'bg-sky-50/80 dark:bg-sky-500/10',
-    dot: 'bg-sky-500',
-    badge: 'blue',
-  },
-  pisirme: {
-    cell: 'bg-orange-50/90 dark:bg-orange-500/10',
-    dot: 'bg-orange-500',
-    badge: 'brand',
-  },
-  bekletme: {
-    cell: 'bg-violet-50/80 dark:bg-violet-500/10',
-    dot: 'bg-violet-500',
-    badge: 'violet',
-  },
+const HAZIRLIK = { cell: 'bg-emerald-50/80 dark:bg-emerald-500/10', dot: 'bg-emerald-500', badge: 'green' as const }
+const PISIRME = { cell: 'bg-orange-50/90 dark:bg-orange-500/10', dot: 'bg-orange-500', badge: 'brand' as const }
+
+/** İki görünüm grubu: pişirme (ısıl işlem) ve hazırlık (geri kalan her şey). Eski türler hazırlığa eşlenir. */
+export const kindStyles: Record<string, { cell: string; dot: string; badge: 'green' | 'brand' }> = {
+  hazirlik: HAZIRLIK,
+  birlestirme: HAZIRLIK,
+  bekletme: HAZIRLIK,
+  pisirme: PISIRME,
+}
+
+/** İşlemin görünen adı: arşivdeki teknik adı ya da serbest yazılmış metin */
+export function actionName(catalog: Catalog, a: StepAction): string {
+  if (a.techniqueId) return techniqueName(catalog, a.techniqueId)
+  return a.label?.trim() || 'İşlem'
+}
+
+/** İşlemin türü (hazırlık/pişirme): serbest işlemde seçilen tür, arşivdekinde tekniğin türü */
+export function actionKind(catalog: Catalog, a: StepAction): 'hazirlik' | 'pisirme' {
+  if (a.kind) return kindGroup(a.kind)
+  return kindGroup(a.techniqueId ? catalog.techniques.get(a.techniqueId)?.kind : undefined)
 }

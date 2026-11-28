@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
 import { Clock, Plus, Search, Send, Trash2 } from 'lucide-react'
-import { INGREDIENT_CATEGORIES, TECHNIQUE_KINDS, UNITS, normalizeTr } from '../../shared/schema.js'
+import { INGREDIENT_CATEGORIES, TECHNIQUE_KINDS, UNITS, kindGroup, normalizeTr } from '../../shared/schema.js'
 import { useCatalog, useUser } from '../lib/store'
 import { itemKey, submitItem } from '../lib/suggest'
 import { kindStyles } from '../lib/describe'
-import type { Ingredient, Technique } from '../lib/types'
-import { NewIngredientDialog, NewTechniqueDialog } from '../components/CatalogDialogs'
+import type { Ingredient } from '../lib/types'
+import { NewIngredientDialog } from '../components/CatalogDialogs'
 import { Badge, Button, Card, Input, PageHeader, Segmented, Select, cx } from '../components/ui'
 
 const PARAM_LABEL: Record<string, string> = { temp: 'sıcaklık', duration: 'süre', heat: 'ateş' }
@@ -17,7 +17,6 @@ export default function CatalogPage() {
   const [cat, setCat] = useState('')
   const [onlyPending, setOnlyPending] = useState(false)
   const [newIng, setNewIng] = useState(false)
-  const [newTech, setNewTech] = useState(false)
   const removeIng = useUser((s) => s.removeCustomIngredient)
   const removeTech = useUser((s) => s.removeCustomTechnique)
 
@@ -32,15 +31,15 @@ export default function CatalogPage() {
   const techniques = useMemo(() => {
     const nq = normalizeTr(q)
     return [...catalog.techniques.values()]
-      .filter((t) => (!cat || t.kind === cat) && (!onlyPending || t.status === 'pending'))
+      .filter((t) => (!cat || kindGroup(t.kind) === cat) && (!onlyPending || t.status === 'pending'))
       .filter((t) => !nq || normalizeTr(t.name).includes(nq))
       .sort((a, b) => (a.status === b.status ? a.name.localeCompare(b.name, 'tr') : a.status === 'pending' ? -1 : 1))
   }, [catalog, q, cat, onlyPending])
 
-  const pendingCount = [...catalog.ingredients.values(), ...catalog.techniques.values()].filter((x) => x.status === 'pending').length
+  const pendingCount = [...catalog.ingredients.values()].filter((x) => x.status === 'pending').length
 
   const submitted = useUser((s) => s.submitted)
-  const propose = (item: Ingredient | Technique, type: 'ingredient' | 'technique') => void submitItem(type, item)
+  const propose = (item: Ingredient, type: 'ingredient') => void submitItem(type, item)
   const sentBadge = (type: 'ingredient' | 'technique', id: string) => {
     const s = submitted[itemKey(type, id)]
     if (!s) return null
@@ -55,20 +54,19 @@ export default function CatalogPage() {
     <div>
       <PageHeader
         title="Arşiv"
-        subtitle="Tariflerde seçilebilen malzemeler ve teknikler. Yeni kayıtlar yönetici onayından sonra herkese açılır."
-        actions={
-          <>
-            <Button variant="secondary" icon={<Plus size={16} />} onClick={() => setNewTech(true)}>Yeni teknik</Button>
-            <Button icon={<Plus size={16} />} onClick={() => setNewIng(true)}>Yeni malzeme</Button>
-          </>
+        subtitle={
+          tab === 'teknik'
+            ? 'Adım yazarken öneri olarak çıkan teknikler. Listede olmayan bir işlemi tarifte doğrudan yazabilirsin; onay gerekmez.'
+            : 'Tariflerde seçilebilen malzemeler. Yeni malzemeler yönetici onayından sonra herkese açılır.'
         }
+        actions={tab === 'malzeme' ? <Button icon={<Plus size={16} />} onClick={() => setNewIng(true)}>Yeni malzeme</Button> : undefined}
       />
 
       {pendingCount > 0 && (
         <Card className="mb-6 border-l-4 border-amber-400 p-4">
           <p className="text-sm">
-            <span className="font-semibold">{pendingCount} kişisel kaydın onay bekliyor.</span>{' '}
-            Bunları kendi tariflerinde kullanabilirsin. Herkesin görmesi için yanındaki <Send size={13} className="inline" /> düğmesiyle yöneticiye gönder (GitHub hesabı gerekir). Bir tarifi galeriye önerdiğinde, içindeki kayıtlar tarifle birlikte de onaylanabilir.
+            <span className="font-semibold">{pendingCount} kişisel malzemen onay bekliyor.</span>{' '}
+            Bunları kendi tariflerinde kullanabilirsin. Herkesin görmesi için yanındaki <Send size={13} className="inline" /> düğmesiyle yöneticiye gönder (GitHub hesabı gerekir).
           </p>
         </Card>
       )}
@@ -175,15 +173,14 @@ export default function CatalogPage() {
                     {t.name}
                   </div>
                   <div className="mt-1 text-xs text-stone-500">
-                    {TECHNIQUE_KINDS[t.kind]?.label}
+                    {TECHNIQUE_KINDS[kindGroup(t.kind)].label}
                     {t.params.length > 0 && ` · ${t.params.map((p) => PARAM_LABEL[p]).join(', ')}`}
                   </div>
                   {t.description && <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">{t.description}</p>}
                 </div>
                 {t.status === 'pending' && (
                   <div className="flex shrink-0 items-center gap-1">
-                    <Badge tone="amber">onay bekliyor</Badge>
-                    {sentBadge('technique', t.id) ?? <Button size="sm" variant="ghost" title="Onaya gönder" onClick={() => propose(t, 'technique')} icon={<Send size={14} />} />}
+                    <Badge>kişisel</Badge>
                     <Button size="sm" variant="ghost" title="Sil" onClick={() => removeTech(t.id)} icon={<Trash2 size={14} />} />
                   </div>
                 )}
@@ -194,7 +191,6 @@ export default function CatalogPage() {
       )}
 
       <NewIngredientDialog open={newIng} initialName={tab === 'malzeme' ? q : ''} onClose={() => setNewIng(false)} />
-      <NewTechniqueDialog open={newTech} initialName={tab === 'teknik' ? q : ''} onClose={() => setNewTech(false)} />
     </div>
   )
 }

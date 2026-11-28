@@ -56,3 +56,18 @@ describe('mutfak ve yöre', () => {
     expect(validateRecipe(r({ cuisine: 'italyan', region: 'ege' }))).toContain('Geçersiz yöre: ege')
   })
 })
+
+describe('serbest yazılmış işlemler', () => {
+  const base = (step) => ({ id: 'x', title: 'X', servings: 1, ingredients: [{ id: 'i1', ingredientId: 'un', amount: 1, unit: 'g' }], steps: [{ id: 's1', inputs: ['i1'], ...step }] })
+  const catalog = { ingredients: new Set(['un']), techniques: new Set(['ele']) }
+  it('arşivde olmayan serbest işlem onay gerektirmeden geçerlidir', () => {
+    expect(validateRecipe(base({ label: 'Kenarları kızarana kadar sotele', kind: 'pisirme', durationMin: 5 }), catalog)).toEqual([])
+  })
+  it('arşiv tekniği ile serbest işlem aynı hücrede zincirlenebilir', () => {
+    expect(validateRecipe(base({ techniqueId: 'ele', then: [{ label: 'Dinlendir', durationMin: 10 }] }), catalog)).toEqual([])
+  })
+  it('adı olmayan işlem ve geçersiz tür reddedilir', () => {
+    expect(validateRecipe(base({}), catalog).join()).toContain('işlem adı yazılmalı')
+    expect(validateRecipe(base({ label: 'Kavur', kind: 'bekletme' }), catalog).join()).toContain('geçersiz tür')
+  })
+})

@@ -334,7 +334,7 @@ function RecipeUnsent({ recipe }: { recipe: Recipe }) {
   const filter = useMemo(
     () => ({
       ingredients: new Set(recipe.ingredients.map((l) => l.ingredientId)),
-      techniques: new Set(recipe.steps.flatMap((s) => [s.techniqueId, ...(s.then ?? []).map((a) => a.techniqueId)])),
+      techniques: new Set(recipe.steps.flatMap((s) => [s, ...(s.then ?? [])]).flatMap((a) => (a.techniqueId ? [a.techniqueId] : []))),
     }),
     [recipe],
   )

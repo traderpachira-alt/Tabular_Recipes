@@ -111,7 +111,7 @@
   {
     "id": "islat",
     "name": "Islat",
-    "kind": "bekletme",
+    "kind": "hazirlik",
     "params": [
       "duration"
     ],
@@ -120,7 +120,7 @@
   {
     "id": "marine-et",
     "name": "Marine et",
-    "kind": "bekletme",
+    "kind": "hazirlik",
     "params": [
       "duration"
     ]
@@ -128,26 +128,26 @@
   {
     "id": "karistir",
     "name": "Karıştır",
-    "kind": "birlestirme",
+    "kind": "hazirlik",
     "params": []
   },
   {
     "id": "ekle-ve-karistir",
     "name": "Ekle ve karıştır",
-    "kind": "birlestirme",
+    "kind": "hazirlik",
     "params": []
   },
   {
     "id": "harmanla",
     "name": "Harmanla",
-    "kind": "birlestirme",
+    "kind": "hazirlik",
     "params": [],
     "description": "Kuru malzemeleri birleştir"
   },
   {
     "id": "yogur",
     "name": "Yoğur",
-    "kind": "birlestirme",
+    "kind": "hazirlik",
     "params": [
       "duration"
     ]
@@ -155,51 +155,51 @@
   {
     "id": "katla",
     "name": "Katla",
-    "kind": "birlestirme",
+    "kind": "hazirlik",
     "params": [],
     "description": "Hava kaçırmadan yavaşça karıştır"
   },
   {
     "id": "bula",
     "name": "Bula",
-    "kind": "birlestirme",
+    "kind": "hazirlik",
     "params": [],
     "description": "Kaplama: una, yumurtaya veya galetaya bula"
   },
   {
     "id": "doldur",
     "name": "Doldur",
-    "kind": "birlestirme",
+    "kind": "hazirlik",
     "params": []
   },
   {
     "id": "sar",
     "name": "Sar",
-    "kind": "birlestirme",
+    "kind": "hazirlik",
     "params": []
   },
   {
     "id": "sekil-ver",
     "name": "Şekil ver",
-    "kind": "birlestirme",
+    "kind": "hazirlik",
     "params": []
   },
   {
     "id": "kaliba-dok",
     "name": "Kalıba dök",
-    "kind": "birlestirme",
+    "kind": "hazirlik",
     "params": []
   },
   {
     "id": "uzerine-serp",
     "name": "Üzerine serp",
-    "kind": "birlestirme",
+    "kind": "hazirlik",
     "params": []
   },
   {
     "id": "uzerine-gezdir",
     "name": "Üzerine gezdir",
-    "kind": "birlestirme",
+    "kind": "hazirlik",
     "params": []
   },
   {
@@ -334,7 +334,7 @@
   {
     "id": "dinlendir",
     "name": "Dinlendir",
-    "kind": "bekletme",
+    "kind": "hazirlik",
     "params": [
       "duration"
     ]
@@ -342,7 +342,7 @@
   {
     "id": "mayalandir",
     "name": "Mayalandır",
-    "kind": "bekletme",
+    "kind": "hazirlik",
     "params": [
       "temp",
       "duration"
@@ -351,7 +351,7 @@
   {
     "id": "sogut",
     "name": "Soğut",
-    "kind": "bekletme",
+    "kind": "hazirlik",
     "params": [
       "duration"
     ]
@@ -359,7 +359,7 @@
   {
     "id": "buzdolabinda-beklet",
     "name": "Buzdolabında beklet",
-    "kind": "bekletme",
+    "kind": "hazirlik",
     "params": [
       "duration"
     ]
@@ -367,7 +367,7 @@
   {
     "id": "dondur",
     "name": "Dondur",
-    "kind": "bekletme",
+    "kind": "hazirlik",
     "params": [
       "duration"
     ]

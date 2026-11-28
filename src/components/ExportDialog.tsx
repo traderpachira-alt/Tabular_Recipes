@@ -36,7 +36,7 @@ export function RecipeExportCard({ recipe, catalog, unitMode }: { recipe: Recipe
       </div>
       <TabularView recipe={recipe} catalog={catalog} unitMode={unitMode} />
       <div className="mt-4 flex items-center justify-between gap-6 text-xs text-stone-400">
-        <KindLegend />
+        <KindLegend showPending={false} />
         <span>Miktarlar {UNIT_LABEL[unitMode]}{recipe.author ? ` · ${recipe.author}` : ''}</span>
       </div>
     </div>
