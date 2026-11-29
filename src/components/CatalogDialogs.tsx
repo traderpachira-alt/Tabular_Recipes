@@ -143,6 +143,8 @@ export function IngredientFormDialog({
     try {
       await actions[i].onSubmit(item)
       onClose()
+    } catch {
+      // Hata bildirimi işlemin kendisinde gösterilir; pencere açık kalır
     } finally {
       setBusy(null)
     }
@@ -297,6 +299,8 @@ export function TechniqueFormDialog({
     try {
       await actions[i].onSubmit(item)
       onClose()
+    } catch {
+      // Hata bildirimi işlemin kendisinde gösterilir; pencere açık kalır
     } finally {
       setBusy(null)
     }

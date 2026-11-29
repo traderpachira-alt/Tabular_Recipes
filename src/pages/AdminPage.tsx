@@ -8,6 +8,7 @@ import { addLabel, listSuggestionIssues, readGist, recipeFile, rejectIssue, REPO
 import { IngredientFormDialog, TechniqueFormDialog } from '../components/CatalogDialogs'
 import type { Ingredient, Recipe, Technique } from '../lib/types'
 import { CompletionNotice, UnsentPanel, useCanApprove, useUnsent } from '../components/UnsentPanel'
+import { DataTasks } from '../components/DataTasks'
 import { approvalIssues } from '../../shared/schema.js'
 import { TabularView } from '../components/TabularView'
 import { Badge, Button, Card, EmptyState, PageHeader, Spinner } from '../components/ui'
@@ -46,6 +47,11 @@ export default function AdminPage() {
           {!auth && <> İşlem yapmak için <Link className="font-medium underline" to="/ayarlar">GitHub hesabını bağla</Link>.</>}
         </p>
       </Card>
+      {canApprove && (
+        <div className="mb-6">
+          <DataTasks />
+        </div>
+      )}
       <div className="mb-6">
         <UnsentPanel
           entries={unsent}
@@ -76,7 +82,8 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
   const [editing, setEditing] = useState(false)
   const [completing, setCompleting] = useState<string[] | null>(null)
   const approved = issue.labels.some((l) => l.name === APPROVE_LABEL)
-  const editable = payload?.type === 'ingredient' || payload?.type === 'technique'
+  const isIngredient = payload?.type === 'ingredient' || payload?.type === 'ingredient-edit'
+  const editable = isIngredient || payload?.type === 'technique'
 
   const approve = async () => {
     if (!auth) return
@@ -88,7 +95,7 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
   const act = async (kind: 'approve' | 'reject') => {
     if (!auth) return
     // Besin değeri ya da gram dönüşümü eksik malzeme önerisi onaylanamaz: önce düzenle
-    if (kind === 'approve' && payload?.type === 'ingredient') {
+    if (kind === 'approve' && (payload?.type === 'ingredient' || payload?.type === 'ingredient-edit')) {
       const issues = approvalIssues(payload.item)
       if (issues.length) {
         setCompleting(issues)
@@ -141,10 +148,10 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
         <div>
           <div className="flex items-center gap-2">
             <Badge tone={payload?.type === 'recipe' ? 'brand' : payload?.type === 'technique' ? 'blue' : 'green'}>
-              {payload?.type === 'recipe' ? 'Tarif' : payload?.type === 'technique' ? 'Teknik' : payload?.type === 'ingredient' ? 'Malzeme' : 'Bilinmiyor'}
+              {payload?.type === 'recipe' ? 'Tarif' : payload?.type === 'technique' ? 'Teknik' : payload?.type === 'ingredient' ? 'Malzeme' : payload?.type === 'ingredient-edit' ? 'Malzeme düzeltme' : 'Bilinmiyor'}
             </Badge>
             {approved && <Badge tone="amber">işleniyor…</Badge>}
-            {payload?.type === 'ingredient' && approvalIssues(payload.item).length > 0 && <Badge tone="red">besin değerleri eksik</Badge>}
+            {(payload?.type === 'ingredient' || payload?.type === 'ingredient-edit') && approvalIssues(payload.item).length > 0 && <Badge tone="red">besin değerleri eksik</Badge>}
             <span className="text-xs text-stone-500">#{issue.number} · @{issue.user.login} · {new Date(issue.created_at).toLocaleDateString('tr-TR')}</span>
           </div>
           <h3 className="mt-1 font-semibold">
@@ -169,7 +176,7 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
         </div>
       </div>
       {payload ? <PayloadPreview payload={payload} /> : <p className="text-sm text-red-600">Issue gövdesi geçerli bir öneri içermiyor.</p>}
-      {payload?.type === 'ingredient' && (
+      {(payload?.type === 'ingredient' || payload?.type === 'ingredient-edit') && (
         <IngredientFormDialog
           open={editing}
           onClose={() => {
@@ -191,7 +198,7 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
 }
 
 function PayloadPreview({ payload }: { payload: SuggestionPayload }) {
-  if (payload.type === 'ingredient') {
+  if (payload.type === 'ingredient' || payload.type === 'ingredient-edit') {
     const i = payload.item
     return (
       <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-4">

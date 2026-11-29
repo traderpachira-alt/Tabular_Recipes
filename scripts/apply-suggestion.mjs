@@ -64,6 +64,23 @@ async function main() {
     done(true, `✅ Malzeme arşive eklendi: **${payload.item.name}** (\`${r.id}\`). Site birkaç dakika içinde güncellenecek.`)
   }
 
+  if (payload.type === 'ingredient-edit') {
+    // Arşivdeki malzemenin düzeltilmesi: kimlik aynı kalır, bilgiler değiştirilir
+    const idx = ingredients.findIndex((i) => i.id === payload.item?.id)
+    if (idx < 0) throw new Error(`Arşivde "${payload.item?.id}" kimlikli malzeme yok.`)
+    const item = pick(payload.item, ING_KEYS)
+    item.name = String(item.name ?? '').trim()
+    const errs = [...validateIngredient(item), ...approvalIssues(item)]
+    const clash = ingredients.find((x) => x.id !== item.id && normalizeTr(x.name) === normalizeTr(item.name))
+    if (clash) errs.push(`"${clash.name}" adında başka bir malzeme var`)
+    if (errs.length) throw new Error(`Malzeme düzeltmesi "${item.name}" geçersiz:\n- ${errs.join('\n- ')}`)
+    const before = ingredients[idx]
+    ingredients[idx] = item
+    writeData('ingredients', ingredients)
+    const changed = ING_KEYS.filter((k) => JSON.stringify(before[k]) !== JSON.stringify(item[k]))
+    done(true, `✅ Malzeme güncellendi: **${item.name}** (\`${item.id}\`). Değişen alanlar: ${changed.join(', ') || 'yok'}. Site birkaç dakika içinde güncellenecek.`)
+  }
+
   if (payload.type === 'technique') {
     const r = addItem(techniques, payload.item, TECH_KEYS, validateTechnique, 'Teknik')
     if (!r.added) done(true, `ℹ️ "${payload.item.name}" zaten arşivde (\`${r.id}\`), değişiklik yapılmadı.`)

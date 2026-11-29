@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react'
-import { Clock, Plus, Search, Send, Trash2 } from 'lucide-react'
+import { Clock, Plus, Search, Send, Trash2, Pencil } from 'lucide-react'
 import { INGREDIENT_CATEGORIES, TECHNIQUE_KINDS, UNITS, kindGroup, normalizeTr } from '../../shared/schema.js'
 import { useCatalog, useUser } from '../lib/store'
 import { itemKey, submitItem } from '../lib/suggest'
 import { kindStyles } from '../lib/describe'
 import type { Ingredient } from '../lib/types'
 import { NewIngredientDialog } from '../components/CatalogDialogs'
+import { EditIngredientDialog } from '../components/DataTasks'
+import { useCanApprove } from '../components/UnsentPanel'
 import { Badge, Button, Card, Input, PageHeader, Segmented, Select, cx } from '../components/ui'
 
 const PARAM_LABEL: Record<string, string> = { temp: 'sıcaklık', duration: 'süre', heat: 'ateş' }
@@ -19,6 +21,8 @@ export default function CatalogPage() {
   const [newIng, setNewIng] = useState(false)
   const removeIng = useUser((s) => s.removeCustomIngredient)
   const removeTech = useUser((s) => s.removeCustomTechnique)
+  const canApprove = useCanApprove()
+  const [editing, setEditing] = useState<Ingredient | null>(null)
 
   const ingredients = useMemo(() => {
     const nq = normalizeTr(q)
@@ -118,6 +122,9 @@ export default function CatalogPage() {
                   <Button size="sm" variant="ghost" aria-label="Sil" onClick={() => removeIng(i.id)} icon={<Trash2 size={15} />} />
                 </div>
               )}
+              {canApprove && i.status === 'approved' && (
+                <Button size="sm" variant="ghost" aria-label={`${i.name} düzenle`} onClick={() => setEditing(i)} icon={<Pencil size={15} />} />
+              )}
             </div>
           ))}
         </Card>
@@ -157,6 +164,9 @@ export default function CatalogPage() {
                           <Button size="sm" variant="ghost" title="Kişisel arşivden sil" onClick={() => removeIng(i.id)} icon={<Trash2 size={14} />} />
                         </div>
                       )}
+                      {canApprove && i.status === 'approved' && (
+                        <Button size="sm" variant="ghost" title="Arşivde düzenle (yönetici)" aria-label={`${i.name} düzenle`} onClick={() => setEditing(i)} icon={<Pencil size={14} />} />
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -193,6 +203,7 @@ export default function CatalogPage() {
         </div>
       )}
 
+      <EditIngredientDialog editing={editing ? { item: editing } : null} onClose={() => setEditing(null)} />
       <NewIngredientDialog open={newIng} initialName={tab === 'malzeme' ? q : ''} onClose={() => setNewIng(false)} />
     </div>
   )

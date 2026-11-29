@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { APPROVE_LABEL } from '../../shared/suggestion.js'
+import { approvalIssues } from '../../shared/schema.js'
 import type { SuggestionPayload } from '../../shared/suggestion.js'
 import { addLabel, createSuggestionIssue, suggestionUrl } from './github'
 import { toast, useUser } from './store'
@@ -63,3 +64,42 @@ export function saveCustom(type: 'ingredient' | 'technique', item: Ingredient | 
   if (type === 'ingredient') s.addCustomIngredient(item as Ingredient)
   else s.addCustomTechnique(item as Technique)
 }
+
+/** Yönetici: arşivdeki malzemenin düzeltmesini öneri olarak açar ve hemen onaylar (Action arşivi günceller). */
+export async function publishIngredientEdit(item: Ingredient): Promise<boolean> {
+  const { auth, markSubmitted } = useUser.getState()
+  if (!auth) {
+    toast('error', 'Önce Ayarlar\'dan GitHub hesabını bağla.')
+    return false
+  }
+  const { status: _s, ...clean } = item
+  try {
+    const issue = await createSuggestionIssue({ type: 'ingredient-edit', item: clean as Ingredient }, auth.token)
+    await addLabel(issue.number, APPROVE_LABEL, auth.token)
+    markSubmitted(`ingredient-edit:${item.id}`, { number: issue.number, url: issue.html_url })
+    toast('success', `"${item.name}" güncellendi; birkaç dakika içinde herkesin arşivinde görünür.`)
+    return true
+  } catch {
+    toast('error', 'Yayınlanamadı: token\'ın depoda issue izni olmalı (Ayarlar\'da "yöneticiyim" kutusuyla oluşturulan token).')
+    return false
+  }
+}
+
+export interface DataTask {
+  ingredient: Ingredient
+  reasons: string[]
+}
+
+/** Ortak arşivde bakım gerektiren malzemeler: eksik besin/gram bilgisi ya da kaynaksız tahmini değer */
+export function findDataTasks(ingredients: Ingredient[]): DataTask[] {
+  return ingredients
+    .map((ingredient) => {
+      const reasons = [...approvalIssues(ingredient)]
+      const src = ingredient.nutritionSource
+      if (ingredient.nutrition && (!src || src.db === 'tahmini')) reasons.push('Kaynaksız tahmini değer: TÜRKOMP/USDA ile kontrol et')
+      return { ingredient, reasons }
+    })
+    .filter((t) => t.reasons.length > 0)
+}
+
+export const dismissKey = (id: string) => `gorev-kapat:${id}`

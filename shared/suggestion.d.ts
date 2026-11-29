@@ -1,6 +1,7 @@
 import type { Ingredient, Technique } from '../src/lib/types'
 export type SuggestionPayload =
   | { type: 'ingredient'; item: Ingredient }
+  | { type: 'ingredient-edit'; item: Ingredient }
   | { type: 'technique'; item: Technique }
   | { type: 'recipe'; gistId: string; recipeId: string; updatedAt: string; title: string }
 export declare const SUGGESTION_MARKER: string

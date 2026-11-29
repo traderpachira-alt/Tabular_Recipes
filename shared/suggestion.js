@@ -5,7 +5,7 @@ export const SUGGESTION_MARKER = '<!-- tabular-recipes:suggestion v1 -->'
 export const APPROVE_LABEL = 'onaylandı'
 export const TITLE_PREFIX = '[Öneri]'
 
-const TYPE_LABELS = { ingredient: 'Malzeme', technique: 'Teknik', recipe: 'Tarif' }
+const TYPE_LABELS = { ingredient: 'Malzeme', 'ingredient-edit': 'Malzeme düzeltme', technique: 'Teknik', recipe: 'Tarif' }
 
 /** @param {{type:'ingredient'|'technique', item:any} | {type:'recipe', gistId:string, recipeId:string, updatedAt:string, title:string}} payload */
 export function buildIssue(payload) {
@@ -14,7 +14,9 @@ export function buildIssue(payload) {
   const intro =
     payload.type === 'recipe'
       ? `Galeride yayınlanması için tarif önerisi. Tarif, öneren kişinin Gist'inden okunur: https://gist.github.com/${payload.gistId}`
-      : `Ortak arşive yeni ${TYPE_LABELS[payload.type].toLowerCase()} önerisi.`
+      : payload.type === 'ingredient-edit'
+        ? `Ortak arşivdeki "${payload.item.id}" malzemesinin bilgilerini güncelleme önerisi.`
+        : `Ortak arşive yeni ${TYPE_LABELS[payload.type].toLowerCase()} önerisi.`
   const body = [
     SUGGESTION_MARKER,
     intro,
@@ -37,7 +39,7 @@ export function parseIssueBody(body) {
   try {
     const p = JSON.parse(m[1])
     if (!p || typeof p !== 'object') return null
-    if ((p.type === 'ingredient' || p.type === 'technique') && p.item && typeof p.item === 'object') return p
+    if ((p.type === 'ingredient' || p.type === 'ingredient-edit' || p.type === 'technique') && p.item && typeof p.item === 'object') return p
     if (p.type === 'recipe' && /^[0-9a-f]{20,40}$/i.test(p.gistId ?? '') && typeof p.recipeId === 'string') return p
     return null
   } catch {
