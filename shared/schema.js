@@ -179,6 +179,23 @@ export function validateIngredient(item) {
   return e
 }
 
+/**
+ * Ortak arşive onaylanmadan önce malzemede bulunması gereken bilgiler:
+ * temel besin değerleri ve tarif ölçüsünü grama çevirmek için gereken yoğunluk / adet ağırlığı.
+ * Eksikleri açıklayan mesajlar döner (boşsa onaylanabilir).
+ */
+export function approvalIssues(item) {
+  const e = []
+  const n = isObj(item?.nutrition) ? item.nutrition : {}
+  const missing = ['kcal', 'protein', 'carb', 'fat'].filter((k) => !isNum(n[k])).map((k) => NUTRIENTS[k].label.toLowerCase())
+  if (missing.length) e.push(`Besin değerleri eksik: ${missing.join(', ')}`)
+  const unit = UNITS[item?.defaultUnit]
+  if (unit?.type === 'volume' && !isNum(item.density)) e.push(`"${unit.label}" grama çevrilebilsin diye yoğunluk (g/ml) gerekli`)
+  if (unit?.type === 'count' && !unit.defaultGrams && !isNum(item?.unitWeights?.[item.defaultUnit]))
+    e.push(`1 ${unit.label} kaç gram, girilmeli`)
+  return e
+}
+
 /** Teknik (işlem/pişirme yöntemi) kaydını doğrular. */
 export function validateTechnique(item) {
   const e = []

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { normalizeTr, slugify, validateRecipe, validateIngredient } from '../shared/schema.js'
+import { approvalIssues, normalizeTr, slugify, validateRecipe, validateIngredient } from '../shared/schema.js'
 import { buildIssue, parseIssueBody } from '../shared/suggestion.js'
 
 describe('şema', () => {
@@ -69,5 +69,18 @@ describe('serbest yazılmış işlemler', () => {
   it('adı olmayan işlem ve geçersiz tür reddedilir', () => {
     expect(validateRecipe(base({}), catalog).join()).toContain('işlem adı yazılmalı')
     expect(validateRecipe(base({ label: 'Kavur', kind: 'bekletme' }), catalog).join()).toContain('geçersiz tür')
+  })
+})
+
+describe('onay şartları', () => {
+  it('besin değeri ve gram dönüşümü olmadan malzeme onaylanamaz', () => {
+    const base = { id: 'x', name: 'X', category: 'Diğer' }
+    expect(approvalIssues({ ...base, defaultUnit: 'g' }).join()).toContain('Besin değerleri eksik')
+    const nut = { kcal: 100, protein: 1, carb: 2, fat: 3 }
+    expect(approvalIssues({ ...base, defaultUnit: 'g', nutrition: nut })).toEqual([])
+    expect(approvalIssues({ ...base, defaultUnit: 'su-bardagi', nutrition: nut }).join()).toContain('yoğunluk')
+    expect(approvalIssues({ ...base, defaultUnit: 'adet', nutrition: nut }).join()).toContain('kaç gram')
+    expect(approvalIssues({ ...base, defaultUnit: 'adet', nutrition: nut, unitWeights: { adet: 50 } })).toEqual([])
+    expect(approvalIssues({ ...base, defaultUnit: 'tutam', nutrition: nut })).toEqual([])
   })
 })

@@ -21,6 +21,7 @@ export declare const TURKISH_REGIONS: { id: string; label: string }[]
 export declare function normalizeTr(text: string): string
 export declare function slugify(text: string): string
 export declare function validateIngredient(item: unknown): string[]
+export declare function approvalIssues(item: unknown): string[]
 export declare function validateTechnique(item: unknown): string[]
 export declare function validateRecipe(
   r: unknown,

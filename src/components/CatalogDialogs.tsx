@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
-import { INGREDIENT_CATEGORIES, NUTRIENTS, TECHNIQUE_KINDS, UNITS, normalizeTr, slugify, validateIngredient, validateTechnique } from '../../shared/schema.js'
+import { INGREDIENT_CATEGORIES, NUTRIENTS, approvalIssues, TECHNIQUE_KINDS, UNITS, normalizeTr, slugify, validateIngredient, validateTechnique } from '../../shared/schema.js'
 import type { NutrientKey } from '../lib/calc'
 import { UNIT_GROUPS } from '../lib/units'
 import { toast, useCatalog, useUser } from '../lib/store'
-import type { Ingredient, Technique, TechniqueKind, TechniqueParam } from '../lib/types'
+import type { Ingredient, NutritionSource, Technique, TechniqueKind, TechniqueParam } from '../lib/types'
+import { NutritionLookup, densityFrom, pieceFrom, type UsdaFood } from './NutritionLookup'
 import { Button, Field, Input, Modal, Select, Spinner, Textarea } from './ui'
 
 const NUTRIENT_KEYS = Object.keys(NUTRIENTS) as NutrientKey[]
@@ -16,6 +17,8 @@ export interface FormAction<T> {
   label: string
   variant?: 'primary' | 'secondary'
   onSubmit: (item: T) => void | Promise<void>
+  /** Onay gibi işlemlerde: besin değerleri ve gram dönüşümü eksiksiz olmalı */
+  requireComplete?: boolean
 }
 
 /**
@@ -48,6 +51,9 @@ export function IngredientFormDialog({
   const [aliases, setAliases] = useState('')
   const [n, setN] = useState<Record<NutrientKey, string>>(emptyNutrition)
   const [nutritionEdited, setNutritionEdited] = useState(false)
+  /** USDA'dan seçilen kayıt (değerler sonradan elle değiştirilirse kaynak "kullanıcı" olur) */
+  const [picked, setPicked] = useState<NutritionSource | null>(null)
+  const [pickHint, setPickHint] = useState<string | null>(null)
   const [errors, setErrors] = useState<string[]>([])
   const [busy, setBusy] = useState<number | null>(null)
 
@@ -63,9 +69,34 @@ export function IngredientFormDialog({
     const nu = initial?.nutrition
     setN(Object.fromEntries(NUTRIENT_KEYS.map((k) => [k, str(nu?.[k])])) as Record<NutrientKey, string>)
     setNutritionEdited(false)
+    setPicked(null)
+    setPickHint(null)
     setErrors([])
     setBusy(null)
   }, [open, initial])
+
+  const applyUsda = (food: UsdaFood) => {
+    setN(Object.fromEntries(NUTRIENT_KEYS.map((k) => [k, str(food.values[k])])) as Record<NutrientKey, string>)
+    setPicked({ db: 'usda-fdc', fdcId: food.fdcId, description: food.description })
+    setNutritionEdited(false)
+    const hints: string[] = [`USDA #${food.fdcId}: ${food.description}`]
+    const unitType = UNITS[defaultUnit]?.type
+    if (unitType === 'volume' && !density.trim()) {
+      const d = densityFrom(food)
+      if (d) {
+        setDensity(str(d))
+        hints.push(`yoğunluk ${str(d)} g/ml porsiyondan hesaplandı`)
+      }
+    }
+    if (unitType === 'count' && !pieceWeight.trim()) {
+      const p = pieceFrom(food)
+      if (p) {
+        setPieceWeight(str(p.grams))
+        hints.push(`1 ${UNITS[defaultUnit].label} ≈ ${str(p.grams)} g ("${p.label}" porsiyonundan; kontrol et)`)
+      }
+    }
+    setPickHint(hints.join(' · '))
+  }
 
   const isCount = UNITS[defaultUnit]?.type === 'count'
 
@@ -74,7 +105,9 @@ export function IngredientFormDialog({
     const nutrition = Object.fromEntries(NUTRIENT_KEYS.flatMap((k) => (num(n[k]) !== undefined ? [[k, num(n[k])]] : [])))
     const hasNutrition = Object.keys(nutrition).length > 0
     // Değerler değiştirildiyse kaynak "kullanıcı girdisi" olur; değiştirilmediyse mevcut kaynak korunur
-    const nutritionSource = !hasNutrition ? undefined : nutritionEdited || !initial?.nutritionSource ? { db: 'kullanici' as const } : initial.nutritionSource
+    const nutritionSource: NutritionSource | undefined = !hasNutrition
+      ? undefined
+      : picked ?? (nutritionEdited || !initial?.nutritionSource ? { db: 'kullanici' } : initial.nutritionSource)
     const aliasList = aliases.split(',').map((a) => a.trim()).filter(Boolean)
     const item: Ingredient = {
       id,
@@ -102,6 +135,10 @@ export function IngredientFormDialog({
   const run = async (i: number) => {
     const item = build()
     if (!item) return
+    if (actions[i].requireComplete) {
+      const issues = approvalIssues(item)
+      if (issues.length) return setErrors(['Onaylamadan önce tamamla:', ...issues])
+    }
     setBusy(i)
     try {
       await actions[i].onSubmit(item)
@@ -158,8 +195,12 @@ export function IngredientFormDialog({
             </Field>
           )}
         </div>
+        <NutritionLookup name={name} onPick={applyUsda} />
+        {pickHint && <p className="-mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-xs text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200">{pickHint}</p>}
         <fieldset>
-          <legend className="mb-1.5 text-sm font-medium text-stone-700 dark:text-stone-300">Besin değerleri (100 g için, isteğe bağlı)</legend>
+          <legend className="mb-1.5 text-sm font-medium text-stone-700 dark:text-stone-300">
+            Besin değerleri (100 g için{actions.some((a) => a.requireComplete) ? '; onay için kcal, protein, karbonhidrat ve yağ zorunlu' : ', isteğe bağlı'})
+          </legend>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-3">
             {NUTRIENT_KEYS.map((k) => (
               <label key={k} className="block">
@@ -172,12 +213,13 @@ export function IngredientFormDialog({
                   onChange={(e) => {
                     setN({ ...n, [k]: e.target.value })
                     setNutritionEdited(true)
+                    setPicked(null)
                   }}
                 />
               </label>
             ))}
           </div>
-          {initial?.nutritionSource?.db === 'usda-fdc' && !nutritionEdited && (
+          {!picked && initial?.nutritionSource?.db === 'usda-fdc' && !nutritionEdited && (
             <p className="mt-1.5 text-xs text-stone-500">Kaynak: USDA FoodData Central #{initial.nutritionSource.fdcId}</p>
           )}
         </fieldset>

@@ -7,7 +7,8 @@ import { toast, useCatalog, useUser } from '../lib/store'
 import { addLabel, listSuggestionIssues, readGist, recipeFile, rejectIssue, REPO, updateSuggestionIssue, type Issue } from '../lib/github'
 import { IngredientFormDialog, TechniqueFormDialog } from '../components/CatalogDialogs'
 import type { Ingredient, Recipe, Technique } from '../lib/types'
-import { UnsentPanel, useCanApprove, useUnsent } from '../components/UnsentPanel'
+import { CompletionNotice, UnsentPanel, useCanApprove, useUnsent } from '../components/UnsentPanel'
+import { approvalIssues } from '../../shared/schema.js'
 import { TabularView } from '../components/TabularView'
 import { Badge, Button, Card, EmptyState, PageHeader, Spinner } from '../components/ui'
 
@@ -73,6 +74,7 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
   const [payload, setPayload] = useState<SuggestionPayload | null>(() => parseIssueBody(issue.body))
   const [busy, setBusy] = useState(false)
   const [editing, setEditing] = useState(false)
+  const [completing, setCompleting] = useState<string[] | null>(null)
   const approved = issue.labels.some((l) => l.name === APPROVE_LABEL)
   const editable = payload?.type === 'ingredient' || payload?.type === 'technique'
 
@@ -85,6 +87,14 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
 
   const act = async (kind: 'approve' | 'reject') => {
     if (!auth) return
+    // Besin değeri ya da gram dönüşümü eksik malzeme önerisi onaylanamaz: önce düzenle
+    if (kind === 'approve' && payload?.type === 'ingredient') {
+      const issues = approvalIssues(payload.item)
+      if (issues.length) {
+        setCompleting(issues)
+        return setEditing(true)
+      }
+    }
     let reason = ''
     if (kind === 'reject') {
       const r = prompt('Ret gerekçesi (isteğe bağlı, öneren kişi görür):')
@@ -122,7 +132,7 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
   }
   const editActions = [
     { label: 'Kaydet', variant: 'secondary' as const, onSubmit: (item: Ingredient | Technique) => saveEdit(item, false) },
-    { label: 'Kaydet ve onayla', onSubmit: (item: Ingredient | Technique) => saveEdit(item, true) },
+    { label: 'Kaydet ve onayla', requireComplete: true, onSubmit: (item: Ingredient | Technique) => saveEdit(item, true) },
   ]
 
   return (
@@ -134,6 +144,7 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
               {payload?.type === 'recipe' ? 'Tarif' : payload?.type === 'technique' ? 'Teknik' : payload?.type === 'ingredient' ? 'Malzeme' : 'Bilinmiyor'}
             </Badge>
             {approved && <Badge tone="amber">işleniyor…</Badge>}
+            {payload?.type === 'ingredient' && approvalIssues(payload.item).length > 0 && <Badge tone="red">besin değerleri eksik</Badge>}
             <span className="text-xs text-stone-500">#{issue.number} · @{issue.user.login} · {new Date(issue.created_at).toLocaleDateString('tr-TR')}</span>
           </div>
           <h3 className="mt-1 font-semibold">
@@ -159,7 +170,18 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
       </div>
       {payload ? <PayloadPreview payload={payload} /> : <p className="text-sm text-red-600">Issue gövdesi geçerli bir öneri içermiyor.</p>}
       {payload?.type === 'ingredient' && (
-        <IngredientFormDialog open={editing} onClose={() => setEditing(false)} title="Öneriyi düzenle" mode="edit" initial={payload.item} actions={editActions} />
+        <IngredientFormDialog
+          open={editing}
+          onClose={() => {
+            setEditing(false)
+            setCompleting(null)
+          }}
+          title="Öneriyi düzenle"
+          mode="edit"
+          initial={payload.item}
+          actions={editActions}
+          notice={completing && <CompletionNotice issues={completing} />}
+        />
       )}
       {payload?.type === 'technique' && (
         <TechniqueFormDialog open={editing} onClose={() => setEditing(false)} title="Öneriyi düzenle" mode="edit" initial={payload.item} actions={editActions} />

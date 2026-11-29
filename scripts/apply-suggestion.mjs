@@ -1,7 +1,7 @@
 // GitHub Action: "onaylandı" etiketi eklenen öneri issue'sunu arşive / galeriye işler.
 // Issue içeriği güvenilmezdir: sadece JSON olarak ayrıştırılır ve sıkı şekilde doğrulanır, asla çalıştırılmaz.
 import { readFileSync, writeFileSync } from 'node:fs'
-import { validateIngredient, validateTechnique, validateRecipe, normalizeTr, slugify } from '../shared/schema.js'
+import { approvalIssues, validateIngredient, validateTechnique, validateRecipe, normalizeTr, slugify } from '../shared/schema.js'
 import { parseIssueBody } from '../shared/suggestion.js'
 import { readData, writeData } from './lib/data.mjs'
 
@@ -23,7 +23,8 @@ function addItem(list, raw, keys, validate, label) {
   item.name = String(item.name ?? '').trim()
   if (!item.id) item.id = slugify(item.name)
   const errs = validate(item)
-  if (errs.length) throw new Error(`${label} geçersiz:\n- ${errs.join('\n- ')}`)
+  if (validate === validateIngredient) errs.push(...approvalIssues(item))
+  if (errs.length) throw new Error(`${label} "${item.name}" eksik veya geçersiz (Yönetim sayfasında Düzenle ile tamamlayıp yeniden onaylayın):\n- ${errs.join('\n- ')}`)
   const sameName = list.find((x) => normalizeTr(x.name) === normalizeTr(item.name))
   if (sameName) return { id: sameName.id, added: false }
   if (list.some((x) => x.id === item.id)) throw new Error(`${label} id'si zaten kullanılıyor: ${item.id}`)

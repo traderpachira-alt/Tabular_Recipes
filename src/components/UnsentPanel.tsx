@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Check, ExternalLink, Pencil, Send, X } from 'lucide-react'
-import { usePublicData, useUser } from '../lib/store'
+import { toast, usePublicData, useUser } from '../lib/store'
 import { itemKey, keepPersonal, saveCustom, submitItem, useSuggestFallback } from '../lib/suggest'
+import { approvalIssues } from '../../shared/schema.js'
 import { IngredientFormDialog, TechniqueFormDialog } from './CatalogDialogs'
 import { repoPermissions } from '../lib/github'
 import type { Ingredient, Technique } from '../lib/types'
@@ -52,9 +53,24 @@ export function UnsentPanel({
   const auth = useUser((s) => s.auth)
   const [busy, setBusy] = useState<string | null>(null)
   const [editing, setEditing] = useState<Entry | null>(null)
+  /** Onaylamak için açıldıysa: eksik bilgiler pencerenin üstünde gösterilir */
+  const [completing, setCompleting] = useState<string[] | null>(null)
   if (!entries.length) return null
 
   const run = async (list: Entry[], approve: boolean, key: string) => {
+    if (approve) {
+      // Besin değeri ya da gram dönüşümü eksik olan malzeme onaylanamaz: önce düzenleme penceresi
+      const incomplete = list.filter((e) => e.type === 'ingredient' && approvalIssues(e.item).length)
+      if (incomplete.length === 1 && list.length === 1) {
+        setCompleting(approvalIssues(incomplete[0].item))
+        return setEditing(incomplete[0])
+      }
+      if (incomplete.length) {
+        toast('info', `${incomplete.map((e) => e.item.name).join(', ')} için besin değerleri eksik; "Düzenle" ile tamamlayıp onayla.`)
+        list = list.filter((e) => !incomplete.includes(e))
+        if (!list.length) return
+      }
+    }
     setBusy(key)
     for (const e of list) {
       const ok = await submitItem(e.type, e.item, { approve })
@@ -73,6 +89,7 @@ export function UnsentPanel({
     { label: 'Kaydet', variant: 'secondary' as const, onSubmit: (item: Ingredient | Technique) => saveCustom(e.type, item) },
     {
       label: canApprove ? 'Kaydet ve onayla' : 'Kaydet ve gönder',
+      requireComplete: canApprove,
       onSubmit: async (item: Ingredient | Technique) => {
         saveCustom(e.type, item)
         await submitItem(e.type, item, { approve: canApprove })
@@ -137,11 +154,15 @@ export function UnsentPanel({
       )}
       <IngredientFormDialog
         open={editing?.type === 'ingredient'}
-        onClose={() => setEditing(null)}
+        onClose={() => {
+          setEditing(null)
+          setCompleting(null)
+        }}
         title="Malzemeyi düzenle"
         mode="edit"
         initial={editing?.type === 'ingredient' ? (editing.item as Ingredient) : undefined}
         actions={editing ? editActions(editing) : []}
+        notice={completing && <CompletionNotice issues={completing} />}
       />
       <TechniqueFormDialog
         open={editing?.type === 'technique'}
@@ -180,5 +201,18 @@ export function SuggestFallbackModal() {
         Bir dahakine tek tıkla göndermek için Ayarlar'da bağlantıyı kesip "Öneri onaylayan yöneticiyim" kutusuyla yeni token oluşturabilirsin.
       </p>
     </Modal>
+  )
+}
+
+/** Onay öncesi eksik bilgiler */
+export function CompletionNotice({ issues }: { issues: string[] }) {
+  return (
+    <div className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
+      <p className="font-semibold">Onaylamadan önce tamamla:</p>
+      <ul className="mt-1 list-inside list-disc">
+        {issues.map((i) => <li key={i}>{i}</li>)}
+      </ul>
+      <p className="mt-1 text-xs">Değerleri aşağıdan TÜRKOMP ve USDA ile kontrol edip doldurabilirsin.</p>
+    </div>
   )
 }

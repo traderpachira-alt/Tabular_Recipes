@@ -82,3 +82,15 @@ değiştirilmediğini ve Gist sahibinin öneren kişi olduğunu doğrular; tarif
 
 - Besin değerleri yaklaşık değerlerdir (100 g başına); kızartma yağı gibi tamamı tüketilmeyen malzemeler de hesaba katılır.
 - Gizli Gist'ler arama motorlarında listelenmez ama bağlantıya sahip herkes görebilir.
+
+## Besin değerleri
+
+- Kaynak: [USDA FoodData Central](https://fdc.nal.usda.gov/) (kamu malı, CC0). Her malzemede `nutritionSource` alanı
+  hangi USDA kaydının kullanıldığını ya da değerin tahmini/kullanıcı girdisi olduğunu gösterir.
+- `scripts/nutrition/usda-map.json`: arşiv malzemesi → USDA kaydı eşleştirmesi (birebir olmayanlar notlu).
+- `scripts/nutrition/extract.py` + `apply-usda.mjs`: USDA toplu indirme dosyalarından değerleri çıkarıp arşive işler.
+- `scripts/nutrition/build-search-index.py` → `public/data/usda-index.json`: Yönetim'deki "USDA'da ara ve doldur" için arama dosyası.
+- TÜRKOMP verileri izinsiz kopyalanamadığı ve dağıtılamadığı için depoya konmaz; yönetici değerleri TÜRKOMP sitesinde
+  kontrol edip elle girebilir.
+- Yeni malzeme, temel besin değerleri (enerji, protein, karbonhidrat, yağ) ve gerekiyorsa yoğunluk / adet ağırlığı
+  girilmeden onaylanamaz (uygulama ve onay Action'ı aynı kuralı uygular).
