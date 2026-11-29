@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronRight, ClipboardPaste, ShieldCheck, Download, ExternalLink, Cloud, KeyRound, LogOut, RefreshCw, Trash2, Upload, Wallet } from 'lucide-react'
+import { Archive, ChevronRight, ClipboardPaste, ShieldCheck, Download, ExternalLink, Cloud, KeyRound, LogOut, RefreshCw, Trash2, Upload, Wallet } from 'lucide-react'
 import { UNITS } from '../../shared/schema.js'
 import { toast, useCatalog, useUser } from '../lib/store'
 import { cleanToken, tokenCreateUrl } from '../lib/github'
@@ -14,6 +14,13 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <PageHeader title="Ayarlar" subtitle="Hesap bağlantısı, kişisel fiyatlar ve yedekleme" />
+      <Link to="/arsiv" className="block md:hidden">
+        <Card className="flex items-center gap-3 p-4">
+          <Archive size={20} className="text-brand-600" />
+          <span className="flex-1 font-medium">Arşiv (malzemeler ve teknikler)</span>
+          <ChevronRight size={18} className="text-stone-400" />
+        </Card>
+      </Link>
       <Link to="/yonetim" className="block md:hidden">
         <Card className="flex items-center gap-3 p-4">
           <ShieldCheck size={20} className="text-brand-600" />

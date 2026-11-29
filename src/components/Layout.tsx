@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { RefreshCw, Archive, BookOpen, CheckCircle2, Cloud, CloudOff, Home, Info, Plus, Settings, ShieldCheck, X, XCircle } from 'lucide-react'
+import { RefreshCw, Archive, BookOpen, NotebookPen, CheckCircle2, Cloud, CloudOff, Home, Info, Plus, Settings, ShieldCheck, X, XCircle } from 'lucide-react'
 import { usePublicData, useToasts, useUser } from '../lib/store'
 import { Button, Spinner, cx } from './ui'
 import { SuggestFallbackModal } from './UnsentPanel'
@@ -9,6 +9,7 @@ import { reloadFresh, useUpdateAvailable } from '../lib/version'
 const NAV = [
   { to: '/', label: 'Galeri', icon: Home, end: true },
   { to: '/tariflerim', label: 'Tariflerim', icon: BookOpen },
+  { to: '/gunluk', label: 'Günlük', icon: NotebookPen },
   { to: '/arsiv', label: 'Arşiv', icon: Archive },
   { to: '/yonetim', label: 'Yönetim', icon: ShieldCheck },
   { to: '/ayarlar', label: 'Ayarlar', icon: Settings },
@@ -55,7 +56,7 @@ const MOBILE_NAV = [
   { to: '/', label: 'Galeri', icon: Home, end: true },
   { to: '/tariflerim', label: 'Tariflerim', icon: BookOpen },
   { to: '/yeni', label: 'Yeni', icon: Plus, primary: true },
-  { to: '/arsiv', label: 'Arşiv', icon: Archive },
+  { to: '/gunluk', label: 'Günlük', icon: NotebookPen },
   { to: '/ayarlar', label: 'Ayarlar', icon: Settings },
 ]
 

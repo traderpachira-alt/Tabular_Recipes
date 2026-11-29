@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   Check,
   ChefHat,
+  NotebookPen,
   Clock,
   Flame,
   PartyPopper,
@@ -33,6 +34,7 @@ import { HEAT_LEVELS, actionName, formatDuration, ingredientName, lineQuantity, 
 import type { Catalog, Recipe, RecipeStep, StepAction } from '../lib/types'
 import { TabularView } from '../components/TabularView'
 import { Toasts } from '../components/Layout'
+import { AddLogDialog } from '../components/AddLogDialog'
 import { Badge, Button, EmptyState, NumberStepper, Spinner, cx } from '../components/ui'
 import { useSharedRecipe } from './RecipePage'
 
@@ -141,6 +143,7 @@ function Cook({ recipe, backTo }: { recipe: Recipe; backTo: string }) {
     return newSession(recipe, kisi >= 1 && kisi <= 200 ? kisi : recipe.servings)
   })
   const [showTable, setShowTable] = useState(false)
+  const [logging, setLogging] = useState(false)
   const [now, setNow] = useState(() => Date.now())
   const wake = useWakeLock(session.phase !== 'bitti')
 
@@ -307,7 +310,8 @@ function Cook({ recipe, backTo }: { recipe: Recipe; backTo: string }) {
               {recipe.title} hazır{session.finishedAt ? ` · ${formatDuration(Math.max(1, Math.round((session.finishedAt - session.startedAt) / 60000)))} sürdü` : ''}.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-2">
-              <Link to={backTo}><Button size="lg">Tarife dön</Button></Link>
+              <Button size="lg" icon={<NotebookPen size={18} />} onClick={() => setLogging(true)}>Günlüğe ekle</Button>
+              <Link to={backTo}><Button size="lg" variant="secondary">Tarife dön</Button></Link>
               <Button size="lg" variant="secondary" icon={<RotateCcw size={18} />} onClick={restart}>Baştan başla</Button>
             </div>
           </div>
@@ -336,6 +340,7 @@ function Cook({ recipe, backTo }: { recipe: Recipe; backTo: string }) {
           </div>
         </div>
       )}
+      <AddLogDialog open={logging} onClose={() => setLogging(false)} recipe={recipe} />
       <Toasts />
     </div>
   )

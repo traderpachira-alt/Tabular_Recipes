@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
   ChefHat,
+  NotebookPen,
   CookingPot,
   Maximize2,
   X,
@@ -27,6 +28,7 @@ import { isComplete } from '../lib/tree'
 import type { Recipe, UnitMode } from '../lib/types'
 import { KindLegend, TabularView } from '../components/TabularView'
 import { ExportDialog } from '../components/ExportDialog'
+import { AddLogDialog } from '../components/AddLogDialog'
 import { NutritionPanel } from '../components/NutritionPanel'
 import { UnsentPanel, useCanApprove, useUnsent } from '../components/UnsentPanel'
 import { Badge, Button, Card, EmptyState, NumberStepper, Segmented, Spinner } from '../components/ui'
@@ -88,6 +90,7 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
   const [busy, setBusy] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
   const [exporting, setExporting] = useState(false)
+  const [logging, setLogging] = useState(false)
 
   // Yazdırırken geniş tabloyu sığdır: dikey A4'e (≈700 px) sığmıyorsa yatay sayfa (≈1040 px) ve gerekirse küçült
   useEffect(() => {
@@ -200,6 +203,7 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
               </Button>
             </Link>
           )}
+          <Button variant="secondary" icon={<NotebookPen size={16} />} onClick={() => setLogging(true)}>Günlüğe ekle</Button>
           {source === 'mine' ? (
             <>
               <Link to={`/duzenle/${recipe.id}`}><Button variant="secondary" icon={<Pencil size={16} />}>Düzenle</Button></Link>
@@ -247,6 +251,7 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
         <div data-print-fit>
           <TabularView recipe={scaled} catalog={catalog} unitMode={unitMode} />
         </div>
+        <AddLogDialog open={logging} onClose={() => setLogging(false)} recipe={recipe} />
         <ExportDialog open={exporting} onClose={() => setExporting(false)} recipe={scaled} catalog={catalog} unitMode={unitMode} />
       </Card>
 

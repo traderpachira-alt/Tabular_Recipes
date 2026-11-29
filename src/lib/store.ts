@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { useMemo } from 'react'
 import type { Catalog, Ingredient, Price, Recipe, Technique, UnitMode } from './types'
+import { DEFAULT_GOALS, LOG_FILE_RE, buildLogFile, logFileName, mergeLogs, monthOf, newLogId, type Goals, type LogEntry, type LogFile } from './log'
 import {
   findOrCreateGist,
   getUser,
@@ -89,6 +90,7 @@ interface Profile {
   prices: Record<string, Price>
   tombstones: Record<string, string>
   submitted?: Record<string, { number: number; url: string }>
+  goals?: Goals
 }
 
 interface UserState {
@@ -103,6 +105,13 @@ interface UserState {
   /** Onaya gönderilmiş kişisel kayıtlar: "ingredient:kinoa" → issue */
   submitted: Record<string, { number: number; url: string }>
   markSubmitted: (key: string, issue: { number: number; url: string }) => void
+  /** Günlük besin takibi */
+  logs: Record<string, LogEntry>
+  logDeleted: Record<string, string>
+  goals: Goals
+  addLog: (e: Omit<LogEntry, 'id' | 'createdAt'>) => LogEntry
+  deleteLog: (id: string) => void
+  setGoals: (g: Goals) => void
   syncStatus: 'idle' | 'syncing' | 'error'
   syncMessage?: string
   lastSync?: string
@@ -145,8 +154,13 @@ export const useUser = create<UserState>()(
           prices: s.prices,
           tombstones: s.tombstones,
           submitted: s.submitted,
+          goals: s.goals,
         }
         return JSON.stringify(p, null, 2)
+      }
+      const logFileJson = (month: string) => {
+        const s = get()
+        return JSON.stringify(buildLogFile(month, s.logs, s.logDeleted), null, 1)
       }
 
       /** Değişikliği arka planda Gist'e yazar. */
@@ -175,6 +189,28 @@ export const useUser = create<UserState>()(
         profileUpdatedAt: new Date(0).toISOString(),
         unitMode: 'orijinal',
         auth: null,
+        logs: {},
+        logDeleted: {},
+        goals: DEFAULT_GOALS,
+        addLog: (input) => {
+          const e: LogEntry = { ...input, id: newLogId(input.date), createdAt: nowIso() }
+          set((s) => ({ logs: { ...s.logs, [e.id]: e } }))
+          void push({ [logFileName(monthOf(e.date))]: logFileJson(monthOf(e.date)) })
+          return e
+        },
+        deleteLog: (id) => {
+          const e = get().logs[id]
+          if (!e) return
+          set((s) => {
+            const { [id]: _removed, ...rest } = s.logs
+            return { logs: rest, logDeleted: { ...s.logDeleted, [id]: nowIso() } }
+          })
+          void push({ [logFileName(monthOf(e.date))]: logFileJson(monthOf(e.date)) })
+        },
+        setGoals: (goals) => {
+          set({ goals })
+          touchProfile()
+        },
         submitted: {},
         markSubmitted: (key, issue) => {
           set((s) => ({ submitted: { ...s.submitted, [key]: issue } }))
@@ -244,10 +280,13 @@ export const useUser = create<UserState>()(
           try {
             const gist: Gist = await readGist(auth.gistId, auth.token)
             const remoteRecipes: Record<string, Recipe> = {}
+            const remoteLogs: Record<string, LogFile> = {}
             let remoteProfile: Profile | null = null
             for (const f of Object.values(gist.files)) {
               try {
-                if (f.filename === PROFILE_FILE) remoteProfile = JSON.parse(f.content ?? '{}')
+                const lm = f.filename.match(LOG_FILE_RE)
+                if (lm) remoteLogs[lm[1]] = JSON.parse(f.content ?? '{}')
+                else if (f.filename === PROFILE_FILE) remoteProfile = JSON.parse(f.content ?? '{}')
                 else if (/^recipe-.+\.json$/.test(f.filename)) {
                   const r = JSON.parse(f.content ?? '') as Recipe
                   remoteRecipes[r.id] = r
@@ -290,8 +329,13 @@ export const useUser = create<UserState>()(
               ),
               prices: remoteNewer ? { ...s.prices, ...remoteProfile!.prices } : { ...(remoteProfile?.prices ?? {}), ...s.prices },
               submitted: { ...(remoteProfile?.submitted ?? {}), ...s.submitted },
+              goals: remoteNewer && remoteProfile?.goals ? remoteProfile.goals : s.goals,
               profileUpdatedAt: nowIso(),
             })
+            // Günlük: iki taraftaki kayıtları birleştir, değişen ayların dosyalarını yaz
+            const lg = mergeLogs(s.logs, s.logDeleted, remoteLogs)
+            set({ logs: lg.logs, logDeleted: lg.deleted })
+            for (const m of lg.changedMonths) toWrite[logFileName(m)] = logFileJson(m)
             toWrite[PROFILE_FILE] = profileJson()
             await writeGistFiles(auth.gistId, auth.token, toWrite)
             set({ syncStatus: 'idle', syncMessage: undefined, lastSync: nowIso() })
@@ -323,6 +367,11 @@ export const useUser = create<UserState>()(
           prices: isObj(p.prices) ? (p.prices as Record<string, Price>) : {},
           auth: isObj(p.auth) && typeof p.auth.token === 'string' ? p.auth : null,
           submitted: isObj(p.submitted) ? (p.submitted as UserState['submitted']) : {},
+          logs: isObj(p.logs)
+            ? Object.fromEntries(Object.entries(p.logs).filter(([, e]) => isObj(e) && typeof e.date === 'string' && isObj(e.nutrition)))
+            : {},
+          logDeleted: isObj(p.logDeleted) ? (p.logDeleted as Record<string, string>) : {},
+          goals: isObj(p.goals) ? (p.goals as Goals) : DEFAULT_GOALS,
         }
       },
       partialize: (s) => ({
@@ -336,6 +385,9 @@ export const useUser = create<UserState>()(
         auth: s.auth,
         lastSync: s.lastSync,
         submitted: s.submitted,
+        logs: s.logs,
+        logDeleted: s.logDeleted,
+        goals: s.goals,
       }),
     },
   ),
