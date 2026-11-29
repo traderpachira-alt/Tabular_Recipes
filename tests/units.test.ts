@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { convertUnit, displayQuantity, formatAmount, formatQuantity, toGrams } from '../src/lib/units'
-import { computeCost, computeNutrition, scaleRecipe } from '../src/lib/calc'
+import { computeCost, computeNutrition, per100g, scaleRecipe } from '../src/lib/calc'
 import { parseAmount } from '../src/components/EditorForms'
 import type { Catalog, Ingredient, Recipe } from '../src/lib/types'
 import ingredients from '../public/data/ingredients.json'
@@ -68,5 +68,45 @@ describe('hesaplamalar', () => {
     // un: 2.5 su bardağı = 500 ml * 0.57 = 285 g → 11,4 ₺; yumurta: 3 × 5 = 15 ₺
     expect(c.total).toBeCloseTo(26.4)
     expect(c.missing).toContain('Süt')
+  })
+})
+
+describe('genişletilmiş besin hesabı', () => {
+  const frit: Recipe = {
+    id: 'f', title: 'Patates kızartması', servings: 2, createdAt: '', updatedAt: '',
+    ingredients: [
+      { id: 'i1', ingredientId: 'patates', amount: 2, unit: 'adet' }, // 340 g
+      { id: 'i2', ingredientId: 'aycicek-yagi', amount: 500, unit: 'ml', eatenPct: 10 }, // 460 g yağın %10'u
+      { id: 'i3', ingredientId: 'tuz', amount: 1, unit: 'cay-kasigi' },
+    ],
+    steps: [],
+  }
+  it('yenen kısım oranı uygulanır', () => {
+    const n = computeNutrition(frit, catalog)
+    const oil = 500 * 0.92 * 0.1
+    expect(n.totalGrams).toBeCloseTo(340 + oil + 6, 0)
+    expect(n.total.fat).toBeCloseTo(oil + 340 * 0.0009, 0)
+    expect(n.missing).toEqual([])
+    expect(n.coverage).toBe(1)
+  })
+  it('sodyum ve diğer yeni alanlar toplanır; tuz eksik sayılmaz', () => {
+    const n = computeNutrition(frit, catalog)
+    expect(n.total.sodium).toBeGreaterThan(2000) // 6 g tuz ≈ 2328 mg sodyum
+    expect(n.total.fiber).toBeGreaterThan(5)
+  })
+  it('kapsama: ağırlığı bilinmeyen satır kapsamayı düşürür', () => {
+    const r = { ...frit, ingredients: [...frit.ingredients, { id: 'i4', ingredientId: 'yok', amount: 1, unit: 'adet' }] }
+    const n = computeNutrition(r, catalog)
+    expect(n.coverage).toBeLessThan(1)
+    expect(n.missing).toContain('yok')
+  })
+  it('100 g başına: pişmiş ağırlık varsa ona göre', () => {
+    const n = computeNutrition(frit, catalog)
+    expect(per100g(n, 400)!.basis).toBe('pismis')
+    expect(per100g(n, 400)!.values.kcal).toBeCloseTo((n.total.kcal * 100) / 400)
+    expect(per100g(n)!.basis).toBe('cig')
+  })
+  it('ölçekleme pişmiş ağırlığı da ölçekler', () => {
+    expect(scaleRecipe({ ...frit, cookedWeightG: 400 }, 4).cookedWeightG).toBe(800)
   })
 })

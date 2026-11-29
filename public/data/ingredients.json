@@ -9,7 +9,17 @@
       "kcal": 364,
       "protein": 10.3,
       "carb": 76.3,
-      "fat": 1
+      "fat": 0.98,
+      "fiber": 2.7,
+      "sugar": 0.27,
+      "satFat": 0.16,
+      "sodium": 2,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 168936,
+      "description": "Wheat flour, white, all-purpose, enriched, unbleached"
     },
     "aliases": [
       "un"
@@ -25,7 +35,17 @@
       "kcal": 340,
       "protein": 13.2,
       "carb": 72,
-      "fat": 2.5
+      "fat": 2.5,
+      "fiber": 10.7,
+      "sugar": 0.41,
+      "satFat": 0.43,
+      "sodium": 2,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 168893,
+      "description": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
     }
   },
   {
@@ -36,9 +56,19 @@
     "density": 0.6,
     "nutrition": {
       "kcal": 381,
-      "protein": 0.3,
-      "carb": 91,
-      "fat": 0.1
+      "protein": 0.26,
+      "carb": 91.3,
+      "fat": 0.05,
+      "fiber": 0.9,
+      "sugar": 0,
+      "satFat": 0.01,
+      "sodium": 9,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 169698,
+      "description": "Cornstarch"
     },
     "aliases": [
       "nişasta"
@@ -53,8 +83,17 @@
     "nutrition": {
       "kcal": 360,
       "protein": 12.7,
-      "carb": 73,
-      "fat": 1
+      "carb": 72.8,
+      "fat": 1.05,
+      "fiber": 3.9,
+      "satFat": 0.15,
+      "sodium": 1,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 169715,
+      "description": "Semolina, enriched"
     }
   },
   {
@@ -64,10 +103,20 @@
     "defaultUnit": "su-bardagi",
     "density": 0.85,
     "nutrition": {
-      "kcal": 360,
-      "protein": 6.6,
-      "carb": 79,
-      "fat": 0.6
+      "kcal": 365,
+      "protein": 7.13,
+      "carb": 80,
+      "fat": 0.66,
+      "fiber": 1.3,
+      "sugar": 0.12,
+      "satFat": 0.18,
+      "sodium": 5,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 168877,
+      "description": "Rice, white, long-grain, regular, raw, enriched"
     }
   },
   {
@@ -79,8 +128,18 @@
     "nutrition": {
       "kcal": 342,
       "protein": 12.3,
-      "carb": 76,
-      "fat": 1.3
+      "carb": 75.9,
+      "fat": 1.33,
+      "fiber": 12.5,
+      "sugar": 0.41,
+      "satFat": 0.23,
+      "sodium": 17,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170688,
+      "description": "Bulgur, dry"
     }
   },
   {
@@ -94,8 +153,18 @@
     "nutrition": {
       "kcal": 371,
       "protein": 13,
-      "carb": 75,
-      "fat": 1.5
+      "carb": 74.7,
+      "fat": 1.51,
+      "fiber": 3.2,
+      "sugar": 2.67,
+      "satFat": 0.28,
+      "sodium": 6,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 169736,
+      "description": "Pasta, dry, enriched"
     }
   },
   {
@@ -105,10 +174,20 @@
     "defaultUnit": "su-bardagi",
     "density": 0.4,
     "nutrition": {
-      "kcal": 389,
-      "protein": 16.9,
-      "carb": 66,
-      "fat": 6.9
+      "kcal": 371,
+      "protein": 13.7,
+      "carb": 68.2,
+      "fat": 6.87,
+      "fiber": 9.4,
+      "sugar": 1.42,
+      "satFat": 1.11,
+      "sodium": 3,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 172989,
+      "description": "Cereals, QUAKER, Quick Oats, Dry"
     }
   },
   {
@@ -119,9 +198,19 @@
     "density": 0.45,
     "nutrition": {
       "kcal": 395,
-      "protein": 13,
+      "protein": 13.4,
       "carb": 72,
-      "fat": 5.3
+      "fat": 5.3,
+      "fiber": 4.5,
+      "sugar": 6.2,
+      "satFat": 1.2,
+      "sodium": 732,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 174928,
+      "description": "Bread, crumbs, dry, grated, plain"
     }
   },
   {
@@ -134,10 +223,20 @@
       "adet": 350
     },
     "nutrition": {
-      "kcal": 265,
-      "protein": 9,
-      "carb": 49,
-      "fat": 3.2
+      "kcal": 266,
+      "protein": 8.85,
+      "carb": 49.4,
+      "fat": 3.33,
+      "fiber": 2.7,
+      "sugar": 5.67,
+      "satFat": 0.7,
+      "sodium": 490,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 174924,
+      "description": "Bread, white, commercially prepared (includes soft bread crumbs)"
     }
   },
   {
@@ -149,10 +248,21 @@
       "adet": 120
     },
     "nutrition": {
-      "kcal": 290,
-      "protein": 9,
-      "carb": 60,
-      "fat": 1.5
+      "kcal": 299,
+      "protein": 7.1,
+      "carb": 52.6,
+      "fat": 6,
+      "fiber": 1.9,
+      "sugar": 0.18,
+      "satFat": 1.47,
+      "sodium": 483,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 172791,
+      "description": "Phyllo dough",
+      "note": "En yakın karşılık: phyllo (milföy değil, ince yufka hamuru)"
     }
   },
   {
@@ -166,9 +276,19 @@
     },
     "nutrition": {
       "kcal": 325,
-      "protein": 40,
-      "carb": 41,
-      "fat": 7.6
+      "protein": 40.4,
+      "carb": 41.2,
+      "fat": 7.61,
+      "fiber": 26.9,
+      "sugar": 0,
+      "satFat": 1,
+      "sodium": 51,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 175043,
+      "description": "Leavening agents, yeast, baker's, active dry"
     }
   },
   {
@@ -182,8 +302,18 @@
     "nutrition": {
       "kcal": 105,
       "protein": 8.4,
-      "carb": 18,
-      "fat": 1.9
+      "carb": 18.1,
+      "fat": 1.9,
+      "fiber": 8.1,
+      "sugar": 0,
+      "satFat": 0.24,
+      "sodium": 30,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 175042,
+      "description": "Leavening agents, yeast, baker's, compressed"
     }
   },
   {
@@ -198,8 +328,18 @@
     "nutrition": {
       "kcal": 53,
       "protein": 0,
-      "carb": 28,
-      "fat": 0
+      "carb": 27.7,
+      "fat": 0,
+      "fiber": 0.2,
+      "sugar": 0,
+      "satFat": 0,
+      "sodium": 10600,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 172803,
+      "description": "Leavening agents, baking powder, double-acting, sodium aluminum sulfate"
     }
   },
   {
@@ -212,7 +352,17 @@
       "kcal": 0,
       "protein": 0,
       "carb": 0,
-      "fat": 0
+      "fat": 0,
+      "fiber": 0,
+      "sugar": 0,
+      "satFat": 0,
+      "sodium": 27400,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 175040,
+      "description": "Leavening agents, baking soda"
     }
   },
   {
@@ -224,10 +374,21 @@
       "paket": 5
     },
     "nutrition": {
-      "kcal": 288,
+      "kcal": 387,
       "protein": 0,
-      "carb": 13,
-      "fat": 0
+      "carb": 100,
+      "fat": 0,
+      "fiber": 0,
+      "sugar": 99.8,
+      "satFat": 0,
+      "sodium": 1,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 169655,
+      "description": "Sugars, granulated",
+      "note": "Paket vanilin büyük ölçüde şekerdir; toz şeker değerleri kullanıldı"
     }
   },
   {
@@ -239,8 +400,18 @@
     "nutrition": {
       "kcal": 228,
       "protein": 19.6,
-      "carb": 58,
-      "fat": 13.7
+      "carb": 57.9,
+      "fat": 13.7,
+      "fiber": 37,
+      "sugar": 1.75,
+      "satFat": 8.07,
+      "sodium": 21,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 169593,
+      "description": "Cocoa, dry powder, unsweetened"
     }
   },
   {
@@ -252,10 +423,20 @@
       "paket": 80
     },
     "nutrition": {
-      "kcal": 546,
-      "protein": 4.9,
-      "carb": 61,
-      "fat": 31
+      "kcal": 598,
+      "protein": 7.79,
+      "carb": 45.9,
+      "fat": 42.6,
+      "fiber": 10.9,
+      "sugar": 24,
+      "satFat": 24.5,
+      "sodium": 20,
+      "cholesterol": 3
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170273,
+      "description": "Chocolate, dark, 70-85% cacao solids"
     }
   },
   {
@@ -268,7 +449,17 @@
       "kcal": 387,
       "protein": 0,
       "carb": 100,
-      "fat": 0
+      "fat": 0,
+      "fiber": 0,
+      "sugar": 99.8,
+      "satFat": 0,
+      "sodium": 1,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 169655,
+      "description": "Sugars, granulated"
     },
     "aliases": [
       "şeker"
@@ -284,7 +475,17 @@
       "kcal": 389,
       "protein": 0,
       "carb": 99.8,
-      "fat": 0
+      "fat": 0,
+      "fiber": 0,
+      "sugar": 97.8,
+      "satFat": 0,
+      "sodium": 2,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 169656,
+      "description": "Sugars, powdered"
     }
   },
   {
@@ -295,9 +496,19 @@
     "density": 0.8,
     "nutrition": {
       "kcal": 380,
-      "protein": 0.1,
-      "carb": 98,
-      "fat": 0
+      "protein": 0.12,
+      "carb": 98.1,
+      "fat": 0,
+      "fiber": 0,
+      "sugar": 97,
+      "satFat": 0,
+      "sodium": 28,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 168833,
+      "description": "Sugars, brown"
     }
   },
   {
@@ -310,7 +521,17 @@
       "kcal": 304,
       "protein": 0.3,
       "carb": 82.4,
-      "fat": 0
+      "fat": 0,
+      "fiber": 0.2,
+      "sugar": 82.1,
+      "satFat": 0,
+      "sodium": 4,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 169640,
+      "description": "Honey"
     }
   },
   {
@@ -320,10 +541,21 @@
     "defaultUnit": "yemek-kasigi",
     "density": 1.4,
     "nutrition": {
-      "kcal": 293,
+      "kcal": 290,
       "protein": 0,
-      "carb": 75,
-      "fat": 0
+      "carb": 74.7,
+      "fat": 0.1,
+      "fiber": 0,
+      "sugar": 74.7,
+      "satFat": 0.02,
+      "sodium": 37,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 168820,
+      "description": "Molasses",
+      "note": "En yakın karşılık: şeker kamışı melası (molasses)"
     }
   },
   {
@@ -338,8 +570,18 @@
     "nutrition": {
       "kcal": 143,
       "protein": 12.6,
-      "carb": 0.7,
-      "fat": 9.5
+      "carb": 0.72,
+      "fat": 9.51,
+      "fiber": 0,
+      "sugar": 0.37,
+      "satFat": 3.13,
+      "sodium": 142,
+      "cholesterol": 372
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 171287,
+      "description": "Egg, whole, raw, fresh"
     }
   },
   {
@@ -350,9 +592,19 @@
     "density": 1.03,
     "nutrition": {
       "kcal": 61,
-      "protein": 3.2,
+      "protein": 3.15,
       "carb": 4.8,
-      "fat": 3.3
+      "fat": 3.25,
+      "fiber": 0,
+      "sugar": 5.05,
+      "satFat": 1.86,
+      "sodium": 43,
+      "cholesterol": 10
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 171265,
+      "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
     }
   },
   {
@@ -363,9 +615,19 @@
     "density": 1.03,
     "nutrition": {
       "kcal": 61,
-      "protein": 3.5,
-      "carb": 4.7,
-      "fat": 3.3
+      "protein": 3.47,
+      "carb": 4.66,
+      "fat": 3.25,
+      "fiber": 0,
+      "sugar": 4.66,
+      "satFat": 2.1,
+      "sodium": 46,
+      "cholesterol": 13
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 171284,
+      "description": "Yogurt, plain, whole milk"
     }
   },
   {
@@ -377,8 +639,19 @@
     "nutrition": {
       "kcal": 97,
       "protein": 9,
-      "carb": 4,
-      "fat": 5
+      "carb": 3.98,
+      "fat": 5,
+      "fiber": 0,
+      "sugar": 4,
+      "satFat": 2.4,
+      "sodium": 35,
+      "cholesterol": 13
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 171304,
+      "description": "Yogurt, Greek, plain, whole milk",
+      "note": "Tam yağlı Yunan tipi süzme yoğurt"
     }
   },
   {
@@ -392,9 +665,19 @@
     },
     "nutrition": {
       "kcal": 340,
-      "protein": 2.8,
-      "carb": 2.7,
-      "fat": 36
+      "protein": 2.84,
+      "carb": 2.84,
+      "fat": 36.1,
+      "fiber": 0,
+      "sugar": 2.92,
+      "satFat": 23,
+      "sodium": 27,
+      "cholesterol": 113
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170859,
+      "description": "Cream, fluid, heavy whipping"
     },
     "aliases": [
       "krema"
@@ -408,9 +691,19 @@
     "density": 0.91,
     "nutrition": {
       "kcal": 717,
-      "protein": 0.9,
-      "carb": 0.1,
-      "fat": 81
+      "protein": 0.85,
+      "carb": 0.06,
+      "fat": 81.1,
+      "fiber": 0,
+      "sugar": 0.06,
+      "satFat": 50.5,
+      "sodium": 11,
+      "cholesterol": 215
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 173430,
+      "description": "Butter, without salt"
     }
   },
   {
@@ -422,10 +715,21 @@
       "dilim": 30
     },
     "nutrition": {
-      "kcal": 264,
-      "protein": 14,
-      "carb": 4,
-      "fat": 21
+      "kcal": 265,
+      "protein": 14.2,
+      "carb": 3.88,
+      "fat": 21.5,
+      "fiber": 0,
+      "sugar": 0,
+      "satFat": 13.3,
+      "sodium": 1140,
+      "cholesterol": 89
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 173420,
+      "description": "Cheese, feta",
+      "note": "En yakın karşılık: feta"
     }
   },
   {
@@ -437,10 +741,21 @@
       "dilim": 20
     },
     "nutrition": {
-      "kcal": 380,
-      "protein": 25,
-      "carb": 2,
-      "fat": 30
+      "kcal": 351,
+      "protein": 25.6,
+      "carb": 2.14,
+      "fat": 26.6,
+      "fiber": 0,
+      "sugar": 0.56,
+      "satFat": 17.1,
+      "sodium": 727,
+      "cholesterol": 69
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170850,
+      "description": "Cheese, provolone",
+      "note": "En yakın karşılık: provolone"
     }
   },
   {
@@ -450,9 +765,20 @@
     "defaultUnit": "g",
     "nutrition": {
       "kcal": 98,
-      "protein": 11,
-      "carb": 3,
-      "fat": 4
+      "protein": 11.1,
+      "carb": 3.38,
+      "fat": 4.3,
+      "fiber": 0,
+      "sugar": 2.67,
+      "satFat": 1.72,
+      "sodium": 315,
+      "cholesterol": 17
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 172179,
+      "description": "Cheese, cottage, creamed, large or small curd",
+      "note": "En yakın karşılık: cottage peyniri"
     }
   },
   {
@@ -466,6 +792,10 @@
       "protein": 6,
       "carb": 4,
       "fat": 21
+    },
+    "nutritionSource": {
+      "db": "tahmini",
+      "note": "USDA veri tabanında birebir karşılığı yok; yaklaşık değer"
     }
   },
   {
@@ -478,7 +808,17 @@
       "kcal": 884,
       "protein": 0,
       "carb": 0,
-      "fat": 100
+      "fat": 100,
+      "fiber": 0,
+      "sugar": 0,
+      "satFat": 13.8,
+      "sodium": 2,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 171413,
+      "description": "Oil, olive, salad or cooking"
     }
   },
   {
@@ -491,7 +831,17 @@
       "kcal": 884,
       "protein": 0,
       "carb": 0,
-      "fat": 100
+      "fat": 100,
+      "fiber": 0,
+      "sugar": 0,
+      "satFat": 10.3,
+      "sodium": 0,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 171025,
+      "description": "Oil, sunflower, linoleic, (approx. 65%)"
     },
     "aliases": [
       "sıvı yağ"
@@ -507,9 +857,19 @@
     },
     "nutrition": {
       "kcal": 18,
-      "protein": 0.9,
-      "carb": 3.9,
-      "fat": 0.2
+      "protein": 0.88,
+      "carb": 3.89,
+      "fat": 0.2,
+      "fiber": 1.2,
+      "sugar": 2.63,
+      "satFat": 0.03,
+      "sodium": 5,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170457,
+      "description": "Tomatoes, red, ripe, raw, year round average"
     }
   },
   {
@@ -523,8 +883,18 @@
     "nutrition": {
       "kcal": 40,
       "protein": 1.1,
-      "carb": 9.3,
-      "fat": 0.1
+      "carb": 9.34,
+      "fat": 0.1,
+      "fiber": 1.7,
+      "sugar": 4.24,
+      "satFat": 0.04,
+      "sodium": 4,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170000,
+      "description": "Onions, raw"
     },
     "aliases": [
       "kuru soğan"
@@ -541,9 +911,19 @@
     },
     "nutrition": {
       "kcal": 32,
-      "protein": 1.8,
-      "carb": 7.3,
-      "fat": 0.2
+      "protein": 1.83,
+      "carb": 7.34,
+      "fat": 0.19,
+      "fiber": 2.6,
+      "sugar": 2.33,
+      "satFat": 0.03,
+      "sodium": 16,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170005,
+      "description": "Onions, spring or scallions (includes tops and bulb), raw"
     }
   },
   {
@@ -557,9 +937,19 @@
     },
     "nutrition": {
       "kcal": 149,
-      "protein": 6.4,
-      "carb": 33,
-      "fat": 0.5
+      "protein": 6.36,
+      "carb": 33.1,
+      "fat": 0.5,
+      "fiber": 2.1,
+      "sugar": 1,
+      "satFat": 0.09,
+      "sodium": 17,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 169230,
+      "description": "Garlic, raw"
     }
   },
   {
@@ -572,9 +962,19 @@
     },
     "nutrition": {
       "kcal": 77,
-      "protein": 2,
-      "carb": 17,
-      "fat": 0.1
+      "protein": 2.05,
+      "carb": 17.5,
+      "fat": 0.09,
+      "fiber": 2.1,
+      "sugar": 0.82,
+      "satFat": 0.03,
+      "sodium": 6,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170026,
+      "description": "Potatoes, flesh and skin, raw"
     }
   },
   {
@@ -587,9 +987,19 @@
     },
     "nutrition": {
       "kcal": 41,
-      "protein": 0.9,
-      "carb": 9.6,
-      "fat": 0.2
+      "protein": 0.93,
+      "carb": 9.58,
+      "fat": 0.24,
+      "fiber": 2.8,
+      "sugar": 4.74,
+      "satFat": 0.03,
+      "sodium": 69,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170393,
+      "description": "Carrots, raw"
     }
   },
   {
@@ -602,9 +1012,19 @@
     },
     "nutrition": {
       "kcal": 15,
-      "protein": 0.7,
-      "carb": 3.6,
-      "fat": 0.1
+      "protein": 0.65,
+      "carb": 3.63,
+      "fat": 0.11,
+      "fiber": 0.5,
+      "sugar": 1.67,
+      "satFat": 0.04,
+      "sodium": 2,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 168409,
+      "description": "Cucumber, with peel, raw"
     }
   },
   {
@@ -617,9 +1037,19 @@
     },
     "nutrition": {
       "kcal": 17,
-      "protein": 1.2,
-      "carb": 3.1,
-      "fat": 0.3
+      "protein": 1.21,
+      "carb": 3.11,
+      "fat": 0.32,
+      "fiber": 1,
+      "sugar": 2.5,
+      "satFat": 0.08,
+      "sodium": 8,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 169291,
+      "description": "Squash, summer, zucchini, includes skin, raw"
     }
   },
   {
@@ -632,9 +1062,19 @@
     },
     "nutrition": {
       "kcal": 25,
-      "protein": 1,
-      "carb": 6,
-      "fat": 0.2
+      "protein": 0.98,
+      "carb": 5.88,
+      "fat": 0.18,
+      "fiber": 3,
+      "sugar": 3.53,
+      "satFat": 0.03,
+      "sodium": 2,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 169228,
+      "description": "Eggplant, raw"
     }
   },
   {
@@ -646,10 +1086,21 @@
       "adet": 15
     },
     "nutrition": {
-      "kcal": 20,
-      "protein": 0.9,
-      "carb": 4.6,
-      "fat": 0.2
+      "kcal": 27,
+      "protein": 1.66,
+      "carb": 5.35,
+      "fat": 0.45,
+      "fiber": 3.4,
+      "sugar": 1.95,
+      "satFat": 0.05,
+      "sodium": 13,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 169394,
+      "description": "Pepper, banana, raw",
+      "note": "En yakın karşılık: banana pepper (tatlı uzun biber)"
     },
     "aliases": [
       "yeşil biber"
@@ -664,10 +1115,20 @@
       "adet": 120
     },
     "nutrition": {
-      "kcal": 31,
-      "protein": 1,
-      "carb": 6,
-      "fat": 0.3
+      "kcal": 26,
+      "protein": 0.99,
+      "carb": 6.03,
+      "fat": 0.3,
+      "fiber": 2.1,
+      "sugar": 4.2,
+      "satFat": 0.06,
+      "sodium": 4,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170108,
+      "description": "Peppers, sweet, red, raw"
     },
     "aliases": [
       "kırmızı biber"
@@ -683,9 +1144,19 @@
     },
     "nutrition": {
       "kcal": 23,
-      "protein": 2.9,
-      "carb": 3.6,
-      "fat": 0.4
+      "protein": 2.86,
+      "carb": 3.63,
+      "fat": 0.39,
+      "fiber": 2.2,
+      "sugar": 0.42,
+      "satFat": 0.06,
+      "sodium": 79,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 168462,
+      "description": "Spinach, raw"
     }
   },
   {
@@ -698,9 +1169,19 @@
     },
     "nutrition": {
       "kcal": 22,
-      "protein": 3.1,
-      "carb": 3.3,
-      "fat": 0.3
+      "protein": 3.09,
+      "carb": 3.26,
+      "fat": 0.34,
+      "fiber": 1,
+      "sugar": 1.98,
+      "satFat": 0.05,
+      "sodium": 5,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 169251,
+      "description": "Mushrooms, white, raw"
     }
   },
   {
@@ -713,9 +1194,19 @@
     },
     "nutrition": {
       "kcal": 36,
-      "protein": 3,
-      "carb": 6.3,
-      "fat": 0.8
+      "protein": 2.97,
+      "carb": 6.33,
+      "fat": 0.79,
+      "fiber": 3.3,
+      "sugar": 0.85,
+      "satFat": 0.13,
+      "sodium": 56,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170416,
+      "description": "Parsley, fresh"
     }
   },
   {
@@ -728,9 +1219,18 @@
     },
     "nutrition": {
       "kcal": 43,
-      "protein": 3.5,
-      "carb": 7,
-      "fat": 1.1
+      "protein": 3.46,
+      "carb": 7.02,
+      "fat": 1.12,
+      "fiber": 2.1,
+      "satFat": 0.06,
+      "sodium": 61,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 172233,
+      "description": "Dill weed, fresh"
     }
   },
   {
@@ -742,10 +1242,19 @@
       "demet": 30
     },
     "nutrition": {
-      "kcal": 70,
-      "protein": 3.8,
-      "carb": 15,
-      "fat": 0.9
+      "kcal": 44,
+      "protein": 3.29,
+      "carb": 8.41,
+      "fat": 0.73,
+      "fiber": 6.8,
+      "satFat": 0.19,
+      "sodium": 30,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 173475,
+      "description": "Spearmint, fresh"
     }
   },
   {
@@ -759,8 +1268,18 @@
     "nutrition": {
       "kcal": 29,
       "protein": 1.1,
-      "carb": 9.3,
-      "fat": 0.3
+      "carb": 9.32,
+      "fat": 0.3,
+      "fiber": 2.8,
+      "sugar": 2.5,
+      "satFat": 0.04,
+      "sodium": 2,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 167746,
+      "description": "Lemons, raw, without peel"
     }
   },
   {
@@ -771,9 +1290,19 @@
     "density": 1.03,
     "nutrition": {
       "kcal": 22,
-      "protein": 0.4,
+      "protein": 0.35,
       "carb": 6.9,
-      "fat": 0.2
+      "fat": 0.24,
+      "fiber": 0.3,
+      "sugar": 2.52,
+      "satFat": 0.04,
+      "sodium": 1,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 167747,
+      "description": "Lemon juice, raw"
     }
   },
   {
@@ -786,9 +1315,19 @@
     },
     "nutrition": {
       "kcal": 52,
-      "protein": 0.3,
-      "carb": 14,
-      "fat": 0.2
+      "protein": 0.26,
+      "carb": 13.8,
+      "fat": 0.17,
+      "fiber": 2.4,
+      "sugar": 10.4,
+      "satFat": 0.03,
+      "sodium": 1,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 171688,
+      "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)"
     }
   },
   {
@@ -801,9 +1340,19 @@
     },
     "nutrition": {
       "kcal": 89,
-      "protein": 1.1,
-      "carb": 23,
-      "fat": 0.3
+      "protein": 1.09,
+      "carb": 22.8,
+      "fat": 0.33,
+      "fiber": 2.6,
+      "sugar": 12.2,
+      "satFat": 0.11,
+      "sodium": 1,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 173944,
+      "description": "Bananas, raw"
     }
   },
   {
@@ -816,9 +1365,19 @@
     },
     "nutrition": {
       "kcal": 32,
-      "protein": 0.7,
-      "carb": 7.7,
-      "fat": 0.3
+      "protein": 0.67,
+      "carb": 7.68,
+      "fat": 0.3,
+      "fiber": 2,
+      "sugar": 4.89,
+      "satFat": 0.02,
+      "sodium": 1,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 167762,
+      "description": "Strawberries, raw"
     }
   },
   {
@@ -829,9 +1388,19 @@
     "density": 0.6,
     "nutrition": {
       "kcal": 299,
-      "protein": 3,
-      "carb": 79,
-      "fat": 0.5
+      "protein": 3.3,
+      "carb": 79.3,
+      "fat": 0.25,
+      "fiber": 4.5,
+      "sugar": 65.2,
+      "satFat": 0.09,
+      "sodium": 26,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 168165,
+      "description": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"
     }
   },
   {
@@ -842,9 +1411,18 @@
     "density": 0.85,
     "nutrition": {
       "kcal": 358,
-      "protein": 24,
-      "carb": 60,
-      "fat": 1.5
+      "protein": 23.9,
+      "carb": 63.1,
+      "fat": 2.17,
+      "fiber": 10.8,
+      "satFat": 0.38,
+      "sodium": 7,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 174284,
+      "description": "Lentils, pink or red, raw"
     }
   },
   {
@@ -855,9 +1433,19 @@
     "density": 0.85,
     "nutrition": {
       "kcal": 352,
-      "protein": 25,
-      "carb": 60,
-      "fat": 1
+      "protein": 24.6,
+      "carb": 63.4,
+      "fat": 1.06,
+      "fiber": 10.7,
+      "sugar": 2.03,
+      "satFat": 0.15,
+      "sodium": 6,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 172420,
+      "description": "Lentils, raw"
     }
   },
   {
@@ -867,10 +1455,20 @@
     "defaultUnit": "su-bardagi",
     "density": 0.8,
     "nutrition": {
-      "kcal": 364,
-      "protein": 19,
-      "carb": 61,
-      "fat": 6
+      "kcal": 378,
+      "protein": 20.5,
+      "carb": 63,
+      "fat": 6.04,
+      "fiber": 12.2,
+      "sugar": 10.7,
+      "satFat": 0.6,
+      "sodium": 24,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 173756,
+      "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
     }
   },
   {
@@ -881,9 +1479,19 @@
     "density": 0.8,
     "nutrition": {
       "kcal": 333,
-      "protein": 23,
-      "carb": 60,
-      "fat": 0.8
+      "protein": 23.4,
+      "carb": 60.3,
+      "fat": 0.85,
+      "fiber": 15.2,
+      "sugar": 2.11,
+      "satFat": 0.22,
+      "sodium": 16,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 175202,
+      "description": "Beans, white, mature seeds, raw"
     }
   },
   {
@@ -898,7 +1506,17 @@
       "kcal": 120,
       "protein": 22.5,
       "carb": 0,
-      "fat": 2.6
+      "fat": 2.62,
+      "fiber": 0,
+      "sugar": 0,
+      "satFat": 0.56,
+      "sodium": 45,
+      "cholesterol": 73
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 171077,
+      "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw"
     }
   },
   {
@@ -910,10 +1528,21 @@
       "adet": 200
     },
     "nutrition": {
-      "kcal": 177,
-      "protein": 17,
-      "carb": 0,
-      "fat": 12
+      "kcal": 214,
+      "protein": 16.4,
+      "carb": 0.17,
+      "fat": 16,
+      "fiber": 0,
+      "sugar": 0,
+      "satFat": 4.37,
+      "sodium": 84,
+      "cholesterol": 93
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 172378,
+      "description": "Chicken, broilers or fryers, leg, meat and skin, raw",
+      "note": "Derili but"
     }
   },
   {
@@ -922,10 +1551,21 @@
     "category": "Et & Tavuk",
     "defaultUnit": "g",
     "nutrition": {
-      "kcal": 250,
-      "protein": 17,
+      "kcal": 254,
+      "protein": 17.2,
       "carb": 0,
-      "fat": 20
+      "fat": 20,
+      "fiber": 0,
+      "sugar": 0,
+      "satFat": 7.58,
+      "sodium": 66,
+      "cholesterol": 71
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 174036,
+      "description": "Beef, ground, 80% lean meat / 20% fat, raw",
+      "note": "%20 yağlı kıyma"
     },
     "aliases": [
       "kıyma"
@@ -937,10 +1577,20 @@
     "category": "Et & Tavuk",
     "defaultUnit": "g",
     "nutrition": {
-      "kcal": 158,
-      "protein": 20,
-      "carb": 0,
-      "fat": 8
+      "kcal": 128,
+      "protein": 21.8,
+      "carb": 0.16,
+      "fat": 4.48,
+      "fiber": 0,
+      "sugar": 0,
+      "satFat": 1.86,
+      "sodium": 80,
+      "cholesterol": 64
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 171206,
+      "description": "Beef, chuck for stew, separable lean and fat, all grades, raw"
     }
   },
   {
@@ -949,10 +1599,19 @@
     "category": "Et & Tavuk",
     "defaultUnit": "g",
     "nutrition": {
-      "kcal": 282,
-      "protein": 16.6,
+      "kcal": 267,
+      "protein": 16.9,
       "carb": 0,
-      "fat": 23
+      "fat": 21.6,
+      "fiber": 0,
+      "satFat": 9.47,
+      "sodium": 58,
+      "cholesterol": 72
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 172479,
+      "description": "Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4\" fat, choice, raw"
     }
   },
   {
@@ -962,9 +1621,20 @@
     "defaultUnit": "g",
     "nutrition": {
       "kcal": 208,
-      "protein": 20,
+      "protein": 20.4,
       "carb": 0,
-      "fat": 13
+      "fat": 13.4,
+      "fiber": 0,
+      "sugar": 0,
+      "satFat": 3.05,
+      "sodium": 59,
+      "cholesterol": 55
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 175167,
+      "description": "Fish, salmon, Atlantic, farmed, raw",
+      "note": "Çiftlik somonu"
     }
   },
   {
@@ -974,9 +1644,19 @@
     "defaultUnit": "g",
     "nutrition": {
       "kcal": 131,
-      "protein": 20,
+      "protein": 20.4,
       "carb": 0,
-      "fat": 4.8
+      "fat": 4.84,
+      "fiber": 0,
+      "sugar": 0,
+      "satFat": 1.28,
+      "sodium": 104,
+      "cholesterol": 60
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 174182,
+      "description": "Fish, anchovy, european, raw"
     }
   },
   {
@@ -986,9 +1666,17 @@
     "defaultUnit": "g",
     "nutrition": {
       "kcal": 85,
-      "protein": 20,
+      "protein": 20.1,
       "carb": 0,
-      "fat": 0.5
+      "fat": 0.51,
+      "satFat": 0.1,
+      "sodium": 119,
+      "cholesterol": 161
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 175179,
+      "description": "Crustaceans, shrimp, raw"
     }
   },
   {
@@ -999,9 +1687,19 @@
     "density": 0.45,
     "nutrition": {
       "kcal": 654,
-      "protein": 15,
-      "carb": 14,
-      "fat": 65
+      "protein": 15.2,
+      "carb": 13.7,
+      "fat": 65.2,
+      "fiber": 6.7,
+      "sugar": 2.61,
+      "satFat": 6.13,
+      "sodium": 2,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170187,
+      "description": "Nuts, walnuts, english"
     },
     "aliases": [
       "ceviz"
@@ -1016,8 +1714,18 @@
     "nutrition": {
       "kcal": 628,
       "protein": 15,
-      "carb": 17,
-      "fat": 61
+      "carb": 16.7,
+      "fat": 60.8,
+      "fiber": 9.7,
+      "sugar": 4.34,
+      "satFat": 4.46,
+      "sodium": 0,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170581,
+      "description": "Nuts, hazelnuts or filberts"
     }
   },
   {
@@ -1028,9 +1736,19 @@
     "density": 0.6,
     "nutrition": {
       "kcal": 579,
-      "protein": 21,
-      "carb": 22,
-      "fat": 50
+      "protein": 21.2,
+      "carb": 21.6,
+      "fat": 49.9,
+      "fiber": 12.5,
+      "sugar": 4.35,
+      "satFat": 3.8,
+      "sodium": 1,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170567,
+      "description": "Nuts, almonds"
     }
   },
   {
@@ -1040,10 +1758,20 @@
     "defaultUnit": "yemek-kasigi",
     "density": 0.55,
     "nutrition": {
-      "kcal": 562,
-      "protein": 20,
-      "carb": 28,
-      "fat": 45
+      "kcal": 560,
+      "protein": 20.2,
+      "carb": 27.2,
+      "fat": 45.3,
+      "fiber": 10.6,
+      "sugar": 7.66,
+      "satFat": 5.91,
+      "sodium": 1,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170184,
+      "description": "Nuts, pistachio nuts, raw"
     }
   },
   {
@@ -1054,9 +1782,19 @@
     "density": 0.6,
     "nutrition": {
       "kcal": 573,
-      "protein": 18,
-      "carb": 23,
-      "fat": 50
+      "protein": 17.7,
+      "carb": 23.4,
+      "fat": 49.7,
+      "fiber": 11.8,
+      "sugar": 0.3,
+      "satFat": 6.96,
+      "sodium": 11,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170150,
+      "description": "Seeds, sesame seeds, whole, dried"
     }
   },
   {
@@ -1066,10 +1804,19 @@
     "defaultUnit": "yemek-kasigi",
     "density": 1.1,
     "nutrition": {
-      "kcal": 595,
-      "protein": 17,
-      "carb": 21,
-      "fat": 54
+      "kcal": 570,
+      "protein": 17.8,
+      "carb": 26.2,
+      "fat": 48,
+      "fiber": 9.3,
+      "satFat": 6.72,
+      "sodium": 74,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 169410,
+      "description": "Seeds, sesame butter, tahini, from raw and stone ground kernels"
     }
   },
   {
@@ -1080,9 +1827,19 @@
     "density": 0.35,
     "nutrition": {
       "kcal": 660,
-      "protein": 6.9,
-      "carb": 24,
-      "fat": 65
+      "protein": 6.88,
+      "carb": 23.6,
+      "fat": 64.5,
+      "fiber": 16.3,
+      "sugar": 7.35,
+      "satFat": 57.2,
+      "sodium": 37,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170170,
+      "description": "Nuts, coconut meat, dried (desiccated), not sweetened"
     }
   },
   {
@@ -1093,9 +1850,20 @@
     "density": 1.1,
     "nutrition": {
       "kcal": 82,
-      "protein": 4.3,
-      "carb": 19,
-      "fat": 0.5
+      "protein": 4.32,
+      "carb": 18.9,
+      "fat": 0.47,
+      "fiber": 4.1,
+      "sugar": 12.2,
+      "satFat": 0.1,
+      "sodium": 59,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170459,
+      "description": "Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)",
+      "note": "Tuz eklenmemiş salça; tuzlu salçada sodyum daha yüksektir"
     }
   },
   {
@@ -1109,6 +1877,10 @@
       "protein": 2,
       "carb": 13,
       "fat": 1
+    },
+    "nutritionSource": {
+      "db": "tahmini",
+      "note": "USDA veri tabanında birebir karşılığı yok; yaklaşık değer"
     }
   },
   {
@@ -1122,6 +1894,10 @@
       "protein": 0,
       "carb": 65,
       "fat": 0
+    },
+    "nutritionSource": {
+      "db": "tahmini",
+      "note": "USDA veri tabanında birebir karşılığı yok; yaklaşık değer"
     }
   },
   {
@@ -1134,7 +1910,17 @@
       "kcal": 18,
       "protein": 0,
       "carb": 0.04,
-      "fat": 0
+      "fat": 0,
+      "fiber": 0,
+      "sugar": 0.04,
+      "satFat": 0,
+      "sodium": 2,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 172237,
+      "description": "Vinegar, distilled"
     }
   },
   {
@@ -1145,9 +1931,19 @@
     "density": 1.15,
     "nutrition": {
       "kcal": 53,
-      "protein": 8,
-      "carb": 5,
-      "fat": 0.6
+      "protein": 8.14,
+      "carb": 4.93,
+      "fat": 0.57,
+      "fiber": 0.8,
+      "sugar": 0.4,
+      "satFat": 0.07,
+      "sodium": 5490,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 174277,
+      "description": "Soy sauce made from soy and wheat (shoyu)"
     }
   },
   {
@@ -1157,10 +1953,20 @@
     "defaultUnit": "yemek-kasigi",
     "density": 1.05,
     "nutrition": {
-      "kcal": 66,
-      "protein": 4,
-      "carb": 6,
-      "fat": 3.3
+      "kcal": 60,
+      "protein": 3.74,
+      "carb": 5.83,
+      "fat": 3.34,
+      "fiber": 4,
+      "sugar": 0.92,
+      "satFat": 0.21,
+      "sodium": 1100,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 172234,
+      "description": "Mustard, prepared, yellow"
     }
   },
   {
@@ -1171,9 +1977,19 @@
     "density": 0.95,
     "nutrition": {
       "kcal": 680,
-      "protein": 1,
-      "carb": 0.6,
-      "fat": 75
+      "protein": 0.96,
+      "carb": 0.57,
+      "fat": 74.8,
+      "fiber": 0,
+      "sugar": 0.57,
+      "satFat": 11.7,
+      "sodium": 635,
+      "cholesterol": 42
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 171009,
+      "description": "Salad dressing, mayonnaise, regular"
     }
   },
   {
@@ -1183,10 +1999,20 @@
     "defaultUnit": "yemek-kasigi",
     "density": 1.15,
     "nutrition": {
-      "kcal": 112,
-      "protein": 1.7,
-      "carb": 26,
-      "fat": 0.1
+      "kcal": 101,
+      "protein": 1.04,
+      "carb": 27.4,
+      "fat": 0.1,
+      "fiber": 0.3,
+      "sugar": 21.3,
+      "satFat": 0.01,
+      "sodium": 907,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 168556,
+      "description": "Catsup"
     }
   },
   {
@@ -1202,7 +2028,17 @@
       "kcal": 0,
       "protein": 0,
       "carb": 0,
-      "fat": 0
+      "fat": 0,
+      "fiber": 0,
+      "sugar": 0,
+      "satFat": 0,
+      "sodium": 38800,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 173468,
+      "description": "Salt, table"
     }
   },
   {
@@ -1218,7 +2054,17 @@
       "kcal": 251,
       "protein": 10.4,
       "carb": 64,
-      "fat": 3.3
+      "fat": 3.26,
+      "fiber": 25.3,
+      "sugar": 0.64,
+      "satFat": 1.39,
+      "sodium": 20,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170931,
+      "description": "Spices, pepper, black"
     }
   },
   {
@@ -1231,10 +2077,21 @@
       "tutam": 0.3
     },
     "nutrition": {
-      "kcal": 282,
+      "kcal": 318,
       "protein": 12,
-      "carb": 50,
-      "fat": 14
+      "carb": 56.6,
+      "fat": 17.3,
+      "fiber": 27.2,
+      "sugar": 10.3,
+      "satFat": 3.26,
+      "sodium": 30,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170932,
+      "description": "Spices, pepper, red or cayenne",
+      "note": "En yakın karşılık: kırmızı/kayen biber"
     }
   },
   {
@@ -1245,9 +2102,20 @@
     "density": 0.46,
     "nutrition": {
       "kcal": 282,
-      "protein": 14,
+      "protein": 14.1,
       "carb": 54,
-      "fat": 13
+      "fat": 12.9,
+      "fiber": 34.9,
+      "sugar": 10.3,
+      "satFat": 2.14,
+      "sodium": 68,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 171329,
+      "description": "Spices, paprika",
+      "note": "Paprika"
     }
   },
   {
@@ -1261,9 +2129,19 @@
     },
     "nutrition": {
       "kcal": 375,
-      "protein": 18,
-      "carb": 44,
-      "fat": 22
+      "protein": 17.8,
+      "carb": 44.2,
+      "fat": 22.3,
+      "fiber": 10.5,
+      "sugar": 2.25,
+      "satFat": 1.54,
+      "sodium": 168,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170923,
+      "description": "Spices, cumin seed"
     }
   },
   {
@@ -1277,9 +2155,18 @@
     },
     "nutrition": {
       "kcal": 285,
-      "protein": 20,
+      "protein": 19.9,
       "carb": 52,
-      "fat": 6
+      "fat": 6.03,
+      "fiber": 29.8,
+      "satFat": 1.58,
+      "sodium": 344,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 172239,
+      "description": "Spearmint, dried"
     }
   },
   {
@@ -1293,9 +2180,19 @@
     },
     "nutrition": {
       "kcal": 276,
-      "protein": 9,
-      "carb": 64,
-      "fat": 7
+      "protein": 9.11,
+      "carb": 63.9,
+      "fat": 7.43,
+      "fiber": 37,
+      "sugar": 1.71,
+      "satFat": 2.73,
+      "sodium": 55,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170938,
+      "description": "Spices, thyme, dried"
     }
   },
   {
@@ -1306,9 +2203,19 @@
     "density": 0.5,
     "nutrition": {
       "kcal": 247,
-      "protein": 4,
-      "carb": 81,
-      "fat": 1.2
+      "protein": 3.99,
+      "carb": 80.6,
+      "fat": 1.24,
+      "fiber": 53.1,
+      "sugar": 2.17,
+      "satFat": 0.35,
+      "sodium": 10,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 171320,
+      "description": "Spices, cinnamon, ground"
     }
   },
   {
@@ -1321,9 +2228,18 @@
     },
     "nutrition": {
       "kcal": 313,
-      "protein": 7.6,
+      "protein": 7.61,
       "carb": 75,
-      "fat": 8.4
+      "fat": 8.36,
+      "fiber": 26.3,
+      "satFat": 2.28,
+      "sodium": 23,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170917,
+      "description": "Spices, bay leaf"
     }
   },
   {
@@ -1336,7 +2252,17 @@
       "kcal": 0,
       "protein": 0,
       "carb": 0,
-      "fat": 0
+      "fat": 0,
+      "fiber": 0,
+      "sugar": 0,
+      "satFat": 0,
+      "sodium": 3,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 175103,
+      "description": "Beverages, water, tap, municipal"
     }
   },
   {
@@ -1349,7 +2275,17 @@
       "kcal": 0,
       "protein": 0,
       "carb": 0,
-      "fat": 0
+      "fat": 0,
+      "fiber": 0,
+      "sugar": 0,
+      "satFat": 0,
+      "sodium": 3,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 175103,
+      "description": "Beverages, water, tap, municipal"
     }
   },
   {
@@ -1359,10 +2295,21 @@
     "defaultUnit": "su-bardagi",
     "density": 1,
     "nutrition": {
-      "kcal": 6,
-      "protein": 0.9,
-      "carb": 0.3,
-      "fat": 0.2
+      "kcal": 36,
+      "protein": 2.52,
+      "carb": 3.53,
+      "fat": 1.2,
+      "fiber": 0,
+      "sugar": 1.58,
+      "satFat": 0.32,
+      "sodium": 143,
+      "cholesterol": 3
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 172884,
+      "description": "Soup, stock, chicken, home-prepared",
+      "note": "Ev yapımı tavuk suyu"
     },
     "aliases": [
       "tavuk suyu"
@@ -1372,19 +2319,69 @@
     "id": "tavuk-pirzola-kemiksiz",
     "name": "Tavuk Pirzola - Kemiksiz",
     "category": "Et & Tavuk",
-    "defaultUnit": "g"
+    "defaultUnit": "g",
+    "nutrition": {
+      "kcal": 121,
+      "protein": 19.7,
+      "carb": 0,
+      "fat": 4.12,
+      "fiber": 0,
+      "sugar": 0,
+      "satFat": 1.1,
+      "sodium": 95,
+      "cholesterol": 94
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 173627,
+      "description": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
+      "note": "Derisiz kemiksiz but eti"
+    }
   },
   {
     "id": "soda",
     "name": "Soda",
     "category": "Sıvı",
-    "defaultUnit": "ml"
+    "defaultUnit": "ml",
+    "density": 1,
+    "nutrition": {
+      "kcal": 0,
+      "protein": 0,
+      "carb": 0,
+      "fat": 0,
+      "fiber": 0,
+      "sugar": 0,
+      "satFat": 0,
+      "sodium": 21,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 174842,
+      "description": "Beverages, carbonated, club soda",
+      "note": "Sade soda; maden sularında sodyum markaya göre değişir"
+    }
   },
   {
     "id": "sushi-pirinci",
     "name": "Sushi Pirinci",
     "category": "Bakliyat",
-    "defaultUnit": "g"
+    "defaultUnit": "g",
+    "nutrition": {
+      "kcal": 358,
+      "protein": 6.5,
+      "carb": 79.2,
+      "fat": 0.52,
+      "satFat": 0.14,
+      "sodium": 1,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 168931,
+      "description": "Rice, white, short-grain, raw, unenriched",
+      "note": "Kısa taneli beyaz pirinç"
+    }
   },
   {
     "id": "yengec-surimi",
@@ -1393,6 +2390,22 @@
     "defaultUnit": "adet",
     "unitWeights": {
       "adet": 25
+    },
+    "nutrition": {
+      "kcal": 95,
+      "protein": 7.62,
+      "carb": 15,
+      "fat": 0.46,
+      "fiber": 0.5,
+      "sugar": 6.25,
+      "satFat": 0.22,
+      "sodium": 529,
+      "cholesterol": 20
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 174203,
+      "description": "Crustaceans, crab, alaska king, imitation, made from surimi"
     }
   },
   {
@@ -1402,24 +2415,79 @@
     "defaultUnit": "adet",
     "unitWeights": {
       "adet": 200
+    },
+    "nutrition": {
+      "kcal": 160,
+      "protein": 2,
+      "carb": 8.53,
+      "fat": 14.7,
+      "fiber": 6.7,
+      "sugar": 0.66,
+      "satFat": 2.13,
+      "sodium": 7,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 171705,
+      "description": "Avocados, raw, all commercial varieties"
     }
   },
   {
     "id": "tobiko",
     "name": "Tobiko",
     "category": "Balık & Deniz Ürünleri",
-    "defaultUnit": "yemek-kasigi"
+    "defaultUnit": "yemek-kasigi",
+    "density": 0.95,
+    "nutrition": {
+      "kcal": 143,
+      "protein": 22.3,
+      "carb": 1.5,
+      "fat": 6.42,
+      "fiber": 0,
+      "sugar": 0,
+      "satFat": 1.46,
+      "sodium": 91,
+      "cholesterol": 374
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 175132,
+      "description": "Fish, roe, mixed species, raw",
+      "note": "En yakın karşılık: balık yumurtası (karışık türler)"
+    }
   },
   {
     "id": "nori-yosun",
     "name": "Nori (Yosun)",
     "category": "Balık & Deniz Ürünleri",
-    "defaultUnit": "adet"
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 3
+    }
   },
   {
     "id": "pirinc-sirkesi",
     "name": "Pirinç Sirkesi",
     "category": "Sıvı",
-    "defaultUnit": "ml"
+    "defaultUnit": "ml",
+    "density": 1.01,
+    "nutrition": {
+      "kcal": 18,
+      "protein": 0,
+      "carb": 0.04,
+      "fat": 0,
+      "fiber": 0,
+      "sugar": 0.04,
+      "satFat": 0,
+      "sodium": 2,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 172237,
+      "description": "Vinegar, distilled",
+      "note": "En yakın karşılık: sade sirke (tatlandırılmamış)"
+    }
   }
 ]

@@ -75,7 +75,11 @@ export function TabularView({ recipe, catalog, unitMode = 'orijinal', selected, 
                           <span title="Onay bekleyen kişisel malzeme" className="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-amber-500" />
                         )}
                       </div>
-                      {line.note && <div className="mt-0.5 text-xs text-stone-500">{line.note}</div>}
+                      {(line.note || line.eatenPct !== undefined) && (
+                        <div className="mt-0.5 text-xs text-stone-500">
+                          {[line.note, line.eatenPct !== undefined ? `%${line.eatenPct}'i yemeğe geçer` : null].filter(Boolean).join(' · ')}
+                        </div>
+                      )}
                     </td>
                   )
                 }

@@ -13,7 +13,7 @@ const done = (ok, message) => {
 }
 
 const pick = (obj, keys) => Object.fromEntries(keys.filter((k) => obj[k] !== undefined).map((k) => [k, obj[k]]))
-const ING_KEYS = ['id', 'name', 'category', 'defaultUnit', 'density', 'unitWeights', 'nutrition', 'aliases']
+const ING_KEYS = ['id', 'name', 'category', 'defaultUnit', 'density', 'unitWeights', 'nutrition', 'nutritionSource', 'aliases']
 const TECH_KEYS = ['id', 'name', 'kind', 'params', 'description']
 const RECIPE_KEYS = ['id', 'title', 'description', 'servings', 'category', 'cuisine', 'region', 'tags', 'prepMin', 'cookMin', 'ingredients', 'steps', 'createdAt', 'updatedAt']
 

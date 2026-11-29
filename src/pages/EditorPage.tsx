@@ -197,7 +197,10 @@ function InfoForm({ draft, setDraft }: Omit<EditorProps, 'catalog'>) {
       <Field label="Pişirme (dk)" className="sm:col-span-1">
         <Input inputMode="numeric" value={draft.cookMin ?? ''} onChange={(e) => set({ cookMin: num(e.target.value) })} />
       </Field>
-      <Field label="Etiketler" hint="Virgülle ayırın" className="sm:col-span-2">
+      <Field label="Pişmiş ağırlık (g)" hint="İsteğe bağlı; 100 g yemekteki besin değeri için" className="sm:col-span-2">
+        <Input inputMode="numeric" value={draft.cookedWeightG ?? ''} onChange={(e) => set({ cookedWeightG: num(e.target.value) || undefined })} placeholder="ör. 1200" />
+      </Field>
+      <Field label="Etiketler" hint="Virgülle ayırın" className="sm:col-span-6">
         <Input
           value={tags}
           onChange={(e) => {

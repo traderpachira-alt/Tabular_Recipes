@@ -21,12 +21,13 @@ import {
 import { slugify } from '../../shared/schema.js'
 import { toast, useCatalog, usePublicData, useUser } from '../lib/store'
 import { readGist, recipeFile, suggestionUrl, writeGistFiles } from '../lib/github'
-import { computeCost, computeNutrition, formatMoney, scaleRecipe } from '../lib/calc'
+import { computeCost, formatMoney, scaleRecipe } from '../lib/calc'
 import { cuisineLabel, formatDuration } from '../lib/describe'
 import { isComplete } from '../lib/tree'
 import type { Recipe, UnitMode } from '../lib/types'
 import { KindLegend, TabularView } from '../components/TabularView'
 import { ExportDialog } from '../components/ExportDialog'
+import { NutritionPanel } from '../components/NutritionPanel'
 import { UnsentPanel, useCanApprove, useUnsent } from '../components/UnsentPanel'
 import { Badge, Button, Card, EmptyState, NumberStepper, Segmented, Spinner } from '../components/ui'
 
@@ -80,7 +81,6 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
   useEffect(() => setServings(recipe.servings), [recipe.id, recipe.servings])
 
   const scaled = useMemo(() => scaleRecipe(recipe, servings), [recipe, servings])
-  const nutrition = useMemo(() => computeNutrition(scaled, catalog), [scaled, catalog])
   const cost = useMemo(() => computeCost(scaled, catalog, prices), [scaled, catalog, prices])
   const complete = isComplete(recipe)
   const loc = useLocation()
@@ -269,33 +269,7 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
       )}
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 print:hidden">
-        <Card className="p-5">
-          <h2 className="mb-4 flex items-center gap-2 font-semibold"><Flame size={17} className="text-brand-600" /> Besin değerleri <span className="text-sm font-normal text-stone-500">(1 porsiyon, yaklaşık)</span></h2>
-          <div className="mb-4 flex items-baseline gap-2">
-            <span className="text-4xl font-bold tabular-nums">{Math.round(nutrition.perServing.kcal)}</span>
-            <span className="text-stone-500">kcal</span>
-          </div>
-          <div className="space-y-3">
-            {([
-              ['Protein', nutrition.perServing.protein, 'bg-emerald-500'],
-              ['Karbonhidrat', nutrition.perServing.carb, 'bg-amber-500'],
-              ['Yağ', nutrition.perServing.fat, 'bg-sky-500'],
-            ] as const).map(([label, v, color]) => {
-              const sum = nutrition.perServing.protein + nutrition.perServing.carb + nutrition.perServing.fat || 1
-              return (
-                <div key={label}>
-                  <div className="mb-1 flex justify-between text-sm"><span>{label}</span><span className="font-semibold tabular-nums">{v.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} g</span></div>
-                  <div className="h-2 overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800">
-                    <div className={`h-full rounded-full ${color}`} style={{ width: `${(v / sum) * 100}%` }} />
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-          {nutrition.missing.length > 0 && (
-            <p className="mt-4 text-xs text-stone-500">Hesaba katılamayanlar: {nutrition.missing.join(', ')}</p>
-          )}
-        </Card>
+        <NutritionPanel recipe={scaled} catalog={catalog} />
 
         <Card className="p-5">
           <h2 className="mb-4 flex items-center gap-2 font-semibold"><Wallet size={17} className="text-brand-600" /> Maliyet</h2>

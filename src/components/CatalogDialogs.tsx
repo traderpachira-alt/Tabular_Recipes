@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
-import { INGREDIENT_CATEGORIES, TECHNIQUE_KINDS, UNITS, normalizeTr, slugify, validateIngredient, validateTechnique } from '../../shared/schema.js'
+import { INGREDIENT_CATEGORIES, NUTRIENTS, TECHNIQUE_KINDS, UNITS, normalizeTr, slugify, validateIngredient, validateTechnique } from '../../shared/schema.js'
+import type { NutrientKey } from '../lib/calc'
 import { UNIT_GROUPS } from '../lib/units'
 import { toast, useCatalog, useUser } from '../lib/store'
 import type { Ingredient, Technique, TechniqueKind, TechniqueParam } from '../lib/types'
 import { Button, Field, Input, Modal, Select, Spinner, Textarea } from './ui'
 
+const NUTRIENT_KEYS = Object.keys(NUTRIENTS) as NutrientKey[]
+const emptyNutrition = Object.fromEntries(NUTRIENT_KEYS.map((k) => [k, ''])) as Record<NutrientKey, string>
 const num = (v: string) => (v.trim() === '' ? undefined : Number(v.replace(',', '.')))
 const str = (v: number | undefined) => (v === undefined || v === null ? '' : String(v).replace('.', ','))
 
@@ -43,7 +46,8 @@ export function IngredientFormDialog({
   const [density, setDensity] = useState('')
   const [pieceWeight, setPieceWeight] = useState('')
   const [aliases, setAliases] = useState('')
-  const [n, setN] = useState({ kcal: '', protein: '', carb: '', fat: '' })
+  const [n, setN] = useState<Record<NutrientKey, string>>(emptyNutrition)
+  const [nutritionEdited, setNutritionEdited] = useState(false)
   const [errors, setErrors] = useState<string[]>([])
   const [busy, setBusy] = useState<number | null>(null)
 
@@ -57,7 +61,8 @@ export function IngredientFormDialog({
     setPieceWeight(str(initial?.unitWeights?.[unit] ?? Object.values(initial?.unitWeights ?? {})[0]))
     setAliases((initial?.aliases ?? []).join(', '))
     const nu = initial?.nutrition
-    setN({ kcal: str(nu?.kcal), protein: str(nu?.protein), carb: str(nu?.carb), fat: str(nu?.fat) })
+    setN(Object.fromEntries(NUTRIENT_KEYS.map((k) => [k, str(nu?.[k])])) as Record<NutrientKey, string>)
+    setNutritionEdited(false)
     setErrors([])
     setBusy(null)
   }, [open, initial])
@@ -66,7 +71,10 @@ export function IngredientFormDialog({
 
   const build = (): Ingredient | null => {
     const id = mode === 'edit' && initial?.id ? initial.id : slugify(name)
-    const nutrition = { kcal: num(n.kcal), protein: num(n.protein), carb: num(n.carb), fat: num(n.fat) }
+    const nutrition = Object.fromEntries(NUTRIENT_KEYS.flatMap((k) => (num(n[k]) !== undefined ? [[k, num(n[k])]] : [])))
+    const hasNutrition = Object.keys(nutrition).length > 0
+    // Değerler değiştirildiyse kaynak "kullanıcı girdisi" olur; değiştirilmediyse mevcut kaynak korunur
+    const nutritionSource = !hasNutrition ? undefined : nutritionEdited || !initial?.nutritionSource ? { db: 'kullanici' as const } : initial.nutritionSource
     const aliasList = aliases.split(',').map((a) => a.trim()).filter(Boolean)
     const item: Ingredient = {
       id,
@@ -75,7 +83,7 @@ export function IngredientFormDialog({
       defaultUnit,
       ...(num(density) ? { density: num(density) } : {}),
       ...(isCount && num(pieceWeight) ? { unitWeights: { [defaultUnit]: num(pieceWeight)! } } : {}),
-      ...(Object.values(nutrition).some((v) => v !== undefined) ? { nutrition } : {}),
+      ...(hasNutrition ? { nutrition, nutritionSource } : {}),
       ...(aliasList.length ? { aliases: aliasList } : {}),
     }
     const errs = validateIngredient(item)
@@ -152,18 +160,26 @@ export function IngredientFormDialog({
         </div>
         <fieldset>
           <legend className="mb-1.5 text-sm font-medium text-stone-700 dark:text-stone-300">Besin değerleri (100 g için, isteğe bağlı)</legend>
-          <div className="grid grid-cols-4 gap-2">
-            {(['kcal', 'protein', 'carb', 'fat'] as const).map((k) => (
-              <Input
-                key={k}
-                inputMode="decimal"
-                value={n[k]}
-                onChange={(e) => setN({ ...n, [k]: e.target.value })}
-                placeholder={{ kcal: 'kcal', protein: 'Protein', carb: 'Karb.', fat: 'Yağ' }[k]}
-                aria-label={{ kcal: 'kcal', protein: 'Protein', carb: 'Karbonhidrat', fat: 'Yağ' }[k]}
-              />
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-3">
+            {NUTRIENT_KEYS.map((k) => (
+              <label key={k} className="block">
+                <span className="mb-0.5 block text-xs text-stone-500">
+                  {NUTRIENTS[k].label} ({NUTRIENTS[k].unit})
+                </span>
+                <Input
+                  inputMode="decimal"
+                  value={n[k]}
+                  onChange={(e) => {
+                    setN({ ...n, [k]: e.target.value })
+                    setNutritionEdited(true)
+                  }}
+                />
+              </label>
             ))}
           </div>
+          {initial?.nutritionSource?.db === 'usda-fdc' && !nutritionEdited && (
+            <p className="mt-1.5 text-xs text-stone-500">Kaynak: USDA FoodData Central #{initial.nutritionSource.fdcId}</p>
+          )}
         </fieldset>
         <Field label="Diğer adları (isteğe bağlı)" hint="Virgülle ayırın; aramada bulunmasını sağlar">
           <Input value={aliases} onChange={(e) => setAliases(e.target.value)} placeholder="ör. kinva" />

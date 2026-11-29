@@ -53,6 +53,22 @@ export function kindGroup(kind) {
 }
 const LEGACY_KINDS = ['hazirlik', 'pisirme', 'birlestirme', 'bekletme']
 
+/**
+ * Besin alanları (100 g başına). Enerji kcal, sodyum ve kolesterol mg, diğerleri g.
+ * ri: Türk Gıda Kodeksi / AB referans alım değerleri (yetişkin, günlük); lif için yaygın öneri.
+ */
+export const NUTRIENTS = {
+  kcal: { label: 'Enerji', unit: 'kcal', max: 1000, ri: 2000 },
+  fat: { label: 'Yağ', unit: 'g', max: 100, ri: 70 },
+  satFat: { label: 'Doymuş yağ', unit: 'g', max: 100, ri: 20, parent: 'fat' },
+  carb: { label: 'Karbonhidrat', unit: 'g', max: 100, ri: 260 },
+  sugar: { label: 'Şeker', unit: 'g', max: 100, ri: 90, parent: 'carb' },
+  fiber: { label: 'Lif', unit: 'g', max: 100, ri: 25 },
+  protein: { label: 'Protein', unit: 'g', max: 100, ri: 50 },
+  sodium: { label: 'Sodyum', unit: 'mg', max: 40000 },
+  cholesterol: { label: 'Kolesterol', unit: 'mg', max: 4000, ri: 300 },
+}
+
 export const TECHNIQUE_PARAMS = ['temp', 'duration', 'heat']
 export const HEAT_LEVELS = { kisik: 'kısık ateş', orta: 'orta ateş', yuksek: 'yüksek ateş' }
 
@@ -148,9 +164,15 @@ export function validateIngredient(item) {
   if (item.nutrition !== undefined) {
     if (!isObj(item.nutrition)) e.push('nutrition nesne olmalı')
     else
-      for (const k of ['kcal', 'protein', 'carb', 'fat']) {
-        if (!optNum(item.nutrition[k], 0, 1000)) e.push(`nutrition.${k} 0–1000 arasında olmalı`)
+      for (const [k, def] of Object.entries(NUTRIENTS)) {
+        if (!optNum(item.nutrition[k], 0, def.max)) e.push(`nutrition.${k} 0–${def.max} arasında olmalı`)
       }
+  }
+  if (item.nutritionSource !== undefined) {
+    const s = item.nutritionSource
+    if (!isObj(s) || !['usda-fdc', 'tahmini', 'kullanici'].includes(s.db)) e.push('nutritionSource.db geçersiz')
+    else if (s.db === 'usda-fdc' && !(Number.isInteger(s.fdcId) && s.fdcId > 0)) e.push('nutritionSource.fdcId geçersiz')
+    if (isObj(s) && !optStr(s.note, 200)) e.push('nutritionSource.note en fazla 200 karakter')
   }
   if (item.aliases !== undefined && (!Array.isArray(item.aliases) || !item.aliases.every((a) => isStr(a, 80))))
     e.push('aliases metin dizisi olmalı')
@@ -210,6 +232,7 @@ export function validateRecipe(r, catalog) {
   if (r.tags !== undefined && (!Array.isArray(r.tags) || r.tags.length > 20 || !r.tags.every((t) => isStr(t, 40))))
     e.push('Etiketler en fazla 20 adet ve 40 karakter olmalı')
   if (!optNum(r.prepMin, 0, 10000) || !optNum(r.cookMin, 0, 10000)) e.push('Süreler 0–10000 dk olmalı')
+  if (!optNum(r.cookedWeightG, 1, 100000)) e.push('Pişmiş ağırlık 1–100000 g olmalı')
   if (!Array.isArray(r.ingredients) || r.ingredients.length === 0) e.push('En az bir malzeme gerekli')
   if (!Array.isArray(r.steps)) e.push('steps dizi olmalı')
   if (e.length) return e
@@ -227,6 +250,7 @@ export function validateRecipe(r, catalog) {
     if (!(line.amount === null || line.amount === undefined || (isNum(line.amount) && line.amount >= 0 && line.amount < 1e6)))
       e.push(`Geçersiz miktar: ${line.amount}`)
     if (!optStr(line.note, 120)) e.push('Malzeme notu en fazla 120 karakter')
+    if (!optNum(line.eatenPct, 0, 100)) e.push('Yenen kısım %0–100 olmalı')
   }
   for (const s of r.steps) {
     if (!isObj(s) || !ID_RE.test(s.id ?? '')) { e.push('Geçersiz adım'); continue }

@@ -1,0 +1,2982 @@
+{
+ "167746": {
+  "dataType": "SR Legacy",
+  "description": "Lemons, raw, without peel",
+  "nutrients": {
+   "carb": 9.32,
+   "cholesterol": 0.0,
+   "fat": 0.3,
+   "fiber": 2.8,
+   "kcal": 29.0,
+   "protein": 1.1,
+   "satFat": 0.039,
+   "sodium": 2.0,
+   "sugar": 2.5
+  },
+  "portions": [
+   [
+    "1.0 cup, sections",
+    212.0
+   ],
+   [
+    "1.0 fruit (2-3/8\" dia)",
+    84.0
+   ],
+   [
+    "1.0 fruit (2-1/8\" dia)",
+    58.0
+   ],
+   [
+    "1.0 NLEA serving",
+    58.0
+   ],
+   [
+    "1.0 wedge or slice (1/8 of one 2-1/8\" dia lemon)",
+    7.0
+   ]
+  ]
+ },
+ "167747": {
+  "dataType": "SR Legacy",
+  "description": "Lemon juice, raw",
+  "nutrients": {
+   "carb": 6.9,
+   "cholesterol": 0.0,
+   "fat": 0.24,
+   "fiber": 0.3,
+   "kcal": 22.0,
+   "protein": 0.35,
+   "satFat": 0.04,
+   "sodium": 1.0,
+   "sugar": 2.52
+  },
+  "portions": [
+   [
+    "1.0 wedge yields",
+    5.9
+   ],
+   [
+    "1.0 lemon yields",
+    48.0
+   ],
+   [
+    "1.0 cup",
+    244.0
+   ],
+   [
+    "1.0 fl oz",
+    30.5
+   ]
+  ]
+ },
+ "167762": {
+  "dataType": "SR Legacy",
+  "description": "Strawberries, raw",
+  "nutrients": {
+   "carb": 7.68,
+   "cholesterol": 0.0,
+   "fat": 0.3,
+   "fiber": 2.0,
+   "kcal": 32.0,
+   "protein": 0.67,
+   "satFat": 0.015,
+   "sodium": 1.0,
+   "sugar": 4.89
+  },
+  "portions": [
+   [
+    "1.0 cup, pureed",
+    232.0
+   ],
+   [
+    "1.0 large (1-3/8\" dia)",
+    18.0
+   ],
+   [
+    "1.0 cup, sliced",
+    166.0
+   ],
+   [
+    "1.0 pint as purchased, yields",
+    357.0
+   ],
+   [
+    "1.0 cup, halves",
+    152.0
+   ],
+   [
+    "1.0 medium (1-1/4\" dia)",
+    12.0
+   ],
+   [
+    "1.0 extra large (1-5/8\" dia)",
+    27.0
+   ],
+   [
+    "1.0 NLEA serving",
+    147.0
+   ],
+   [
+    "1.0 cup, whole",
+    144.0
+   ],
+   [
+    "1.0 small (1\" dia)",
+    7.0
+   ]
+  ]
+ },
+ "168165": {
+  "dataType": "SR Legacy",
+  "description": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",
+  "nutrients": {
+   "carb": 79.3,
+   "cholesterol": 0.0,
+   "fat": 0.25,
+   "fiber": 4.5,
+   "kcal": 299,
+   "protein": 3.3,
+   "satFat": 0.094,
+   "sodium": 26.0,
+   "sugar": 65.2
+  },
+  "portions": [
+   [
+    "1.0 oz (60 raisins)",
+    28.35
+   ],
+   [
+    "1.0 miniature box (.5 oz)",
+    14.0
+   ],
+   [
+    "1.0 small box (1.5 oz)",
+    43.0
+   ],
+   [
+    "50.0 raisins",
+    26.0
+   ],
+   [
+    "1.0 cup (not packed)",
+    145.0
+   ],
+   [
+    "1.0 cup, packed",
+    165.0
+   ]
+  ]
+ },
+ "168409": {
+  "dataType": "SR Legacy",
+  "description": "Cucumber, with peel, raw",
+  "nutrients": {
+   "carb": 3.63,
+   "cholesterol": 0.0,
+   "fat": 0.11,
+   "fiber": 0.5,
+   "kcal": 15.0,
+   "protein": 0.65,
+   "satFat": 0.037,
+   "sodium": 2.0,
+   "sugar": 1.67
+  },
+  "portions": [
+   [
+    "1.0 cucumber (8-1/4\")",
+    301.0
+   ],
+   [
+    "0.5 cup slices",
+    52.0
+   ]
+  ]
+ },
+ "168462": {
+  "dataType": "SR Legacy",
+  "description": "Spinach, raw",
+  "nutrients": {
+   "carb": 3.63,
+   "cholesterol": 0.0,
+   "fat": 0.39,
+   "fiber": 2.2,
+   "kcal": 23.0,
+   "protein": 2.86,
+   "satFat": 0.063,
+   "sodium": 79.0,
+   "sugar": 0.42
+  },
+  "portions": [
+   [
+    "1.0 bunch",
+    340.0
+   ],
+   [
+    "1.0 leaf",
+    10.0
+   ],
+   [
+    "1.0 cup",
+    30.0
+   ],
+   [
+    "1.0 package (10 oz)",
+    284.0
+   ]
+  ]
+ },
+ "168556": {
+  "dataType": "SR Legacy",
+  "description": "Catsup",
+  "nutrients": {
+   "carb": 27.4,
+   "cholesterol": 0.0,
+   "fat": 0.1,
+   "fiber": 0.3,
+   "kcal": 101,
+   "protein": 1.04,
+   "satFat": 0.014,
+   "sodium": 907,
+   "sugar": 21.3
+  },
+  "portions": [
+   [
+    "1.0 packet",
+    9.0
+   ],
+   [
+    "1.0 tbsp",
+    17.0
+   ],
+   [
+    "1.0 cup",
+    240.0
+   ]
+  ]
+ },
+ "168820": {
+  "dataType": "SR Legacy",
+  "description": "Molasses",
+  "nutrients": {
+   "carb": 74.7,
+   "cholesterol": 0.0,
+   "fat": 0.1,
+   "fiber": 0.0,
+   "kcal": 290,
+   "protein": 0.0,
+   "satFat": 0.018,
+   "sodium": 37.0,
+   "sugar": 74.7
+  },
+  "portions": [
+   [
+    "1.0 serving 1 tbsp",
+    20.0
+   ],
+   [
+    "1.0 cup",
+    337.0
+   ]
+  ]
+ },
+ "168833": {
+  "dataType": "SR Legacy",
+  "description": "Sugars, brown",
+  "nutrients": {
+   "carb": 98.1,
+   "cholesterol": 0.0,
+   "fat": 0.0,
+   "fiber": 0.0,
+   "kcal": 380,
+   "protein": 0.12,
+   "satFat": 0.0,
+   "sodium": 28.0,
+   "sugar": 97.0
+  },
+  "portions": [
+   [
+    "1.0 cup packed",
+    220.0
+   ],
+   [
+    "1.0 tsp packed",
+    4.6
+   ],
+   [
+    "1.0 cup unpacked",
+    145.0
+   ],
+   [
+    "1.0 tsp unpacked",
+    3.0
+   ],
+   [
+    "1.0 tsp brownulated",
+    3.2
+   ]
+  ]
+ },
+ "168877": {
+  "dataType": "SR Legacy",
+  "description": "Rice, white, long-grain, regular, raw, enriched",
+  "nutrients": {
+   "carb": 80.0,
+   "cholesterol": 0.0,
+   "fat": 0.66,
+   "fiber": 1.3,
+   "kcal": 365,
+   "protein": 7.13,
+   "satFat": 0.18,
+   "sodium": 5.0,
+   "sugar": 0.12
+  },
+  "portions": [
+   [
+    "1.0 cup",
+    185.0
+   ]
+  ]
+ },
+ "168893": {
+  "dataType": "SR Legacy",
+  "description": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)",
+  "nutrients": {
+   "carb": 72.0,
+   "cholesterol": 0.0,
+   "fat": 2.5,
+   "fiber": 10.7,
+   "kcal": 340,
+   "protein": 13.2,
+   "satFat": 0.43,
+   "sodium": 2.0,
+   "sugar": 0.41
+  },
+  "portions": [
+   [
+    "1.0 cup",
+    120.0
+   ]
+  ]
+ },
+ "168931": {
+  "dataType": "SR Legacy",
+  "description": "Rice, white, short-grain, raw, unenriched",
+  "nutrients": {
+   "carb": 79.2,
+   "cholesterol": 0.0,
+   "fat": 0.52,
+   "kcal": 358,
+   "protein": 6.5,
+   "satFat": 0.14,
+   "sodium": 1.0
+  },
+  "portions": [
+   [
+    "1.0 cup",
+    200.0
+   ]
+  ]
+ },
+ "168936": {
+  "dataType": "SR Legacy",
+  "description": "Wheat flour, white, all-purpose, enriched, unbleached",
+  "nutrients": {
+   "carb": 76.3,
+   "cholesterol": 0.0,
+   "fat": 0.98,
+   "fiber": 2.7,
+   "kcal": 364,
+   "protein": 10.3,
+   "satFat": 0.155,
+   "sodium": 2.0,
+   "sugar": 0.27
+  },
+  "portions": [
+   [
+    "1.0 cup",
+    125.0
+   ]
+  ]
+ },
+ "169228": {
+  "dataType": "SR Legacy",
+  "description": "Eggplant, raw",
+  "nutrients": {
+   "carb": 5.88,
+   "cholesterol": 0.0,
+   "fat": 0.18,
+   "fiber": 3.0,
+   "kcal": 25.0,
+   "protein": 0.98,
+   "satFat": 0.034,
+   "sodium": 2.0,
+   "sugar": 3.53
+  },
+  "portions": [
+   [
+    "1.0 eggplant, unpeeled (approx 1-1/4 lb)",
+    548.0
+   ],
+   [
+    "1.0 eggplant, peeled (yield from 1-1/4 lb)",
+    458.0
+   ],
+   [
+    "1.0 cup, cubes",
+    82.0
+   ]
+  ]
+ },
+ "169230": {
+  "dataType": "SR Legacy",
+  "description": "Garlic, raw",
+  "nutrients": {
+   "carb": 33.1,
+   "cholesterol": 0.0,
+   "fat": 0.5,
+   "fiber": 2.1,
+   "kcal": 149,
+   "protein": 6.36,
+   "satFat": 0.089,
+   "sodium": 17.0,
+   "sugar": 1.0
+  },
+  "portions": [
+   [
+    "1.0 tsp",
+    2.8
+   ],
+   [
+    "1.0 clove",
+    3.0
+   ],
+   [
+    "3.0 cloves",
+    9.0
+   ],
+   [
+    "1.0 cup",
+    136.0
+   ]
+  ]
+ },
+ "169251": {
+  "dataType": "SR Legacy",
+  "description": "Mushrooms, white, raw",
+  "nutrients": {
+   "carb": 3.26,
+   "cholesterol": 0.0,
+   "fat": 0.34,
+   "fiber": 1.0,
+   "kcal": 22.0,
+   "protein": 3.09,
+   "satFat": 0.05,
+   "sodium": 5.0,
+   "sugar": 1.98
+  },
+  "portions": [
+   [
+    "1.0 small",
+    10.0
+   ],
+   [
+    "1.0 cup, pieces or slices",
+    70.0
+   ],
+   [
+    "1.0 slice",
+    6.0
+   ],
+   [
+    "1.0 cup, whole",
+    96.0
+   ],
+   [
+    "1.0 medium",
+    18.0
+   ],
+   [
+    "1.0 large",
+    23.0
+   ],
+   [
+    "0.5 cup pieces",
+    35.0
+   ]
+  ]
+ },
+ "169291": {
+  "dataType": "SR Legacy",
+  "description": "Squash, summer, zucchini, includes skin, raw",
+  "nutrients": {
+   "carb": 3.11,
+   "cholesterol": 0.0,
+   "fat": 0.32,
+   "fiber": 1.0,
+   "kcal": 17.0,
+   "protein": 1.21,
+   "satFat": 0.084,
+   "sodium": 8.0,
+   "sugar": 2.5
+  },
+  "portions": [
+   [
+    "1.0 large",
+    323.0
+   ],
+   [
+    "1.0 medium",
+    196.0
+   ],
+   [
+    "1.0 slice",
+    9.9
+   ],
+   [
+    "1.0 small",
+    118.0
+   ],
+   [
+    "1.0 cup, chopped",
+    124.0
+   ],
+   [
+    "1.0 cup, sliced",
+    113.0
+   ]
+  ]
+ },
+ "169394": {
+  "dataType": "SR Legacy",
+  "description": "Pepper, banana, raw",
+  "nutrients": {
+   "carb": 5.35,
+   "cholesterol": 0.0,
+   "fat": 0.45,
+   "fiber": 3.4,
+   "kcal": 27.0,
+   "protein": 1.66,
+   "satFat": 0.048,
+   "sodium": 13.0,
+   "sugar": 1.95
+  },
+  "portions": [
+   [
+    "1.0 cup",
+    124.0
+   ],
+   [
+    "1.0 medium (4-1/2\" long)",
+    46.0
+   ],
+   [
+    "1.0 large (5\" long)",
+    75.0
+   ],
+   [
+    "1.0 small (4\" long)",
+    33.0
+   ]
+  ]
+ },
+ "169410": {
+  "dataType": "SR Legacy",
+  "description": "Seeds, sesame butter, tahini, from raw and stone ground kernels",
+  "nutrients": {
+   "carb": 26.2,
+   "cholesterol": 0.0,
+   "fat": 48.0,
+   "fiber": 9.3,
+   "kcal": 570,
+   "protein": 17.8,
+   "satFat": 6.72,
+   "sodium": 74.0
+  },
+  "portions": [
+   [
+    "1.0 oz",
+    28.35
+   ],
+   [
+    "1.0 tbsp",
+    15.0
+   ]
+  ]
+ },
+ "169593": {
+  "dataType": "SR Legacy",
+  "description": "Cocoa, dry powder, unsweetened",
+  "nutrients": {
+   "carb": 57.9,
+   "cholesterol": 0.0,
+   "fat": 13.7,
+   "fiber": 37.0,
+   "kcal": 228,
+   "protein": 19.6,
+   "satFat": 8.07,
+   "sodium": 21.0,
+   "sugar": 1.75
+  },
+  "portions": [
+   [
+    "1.0 tbsp",
+    5.4
+   ],
+   [
+    "1.0 cup",
+    86.0
+   ]
+  ]
+ },
+ "169640": {
+  "dataType": "SR Legacy",
+  "description": "Honey",
+  "nutrients": {
+   "carb": 82.4,
+   "cholesterol": 0.0,
+   "fat": 0.0,
+   "fiber": 0.2,
+   "kcal": 304,
+   "protein": 0.3,
+   "satFat": 0.0,
+   "sodium": 4.0,
+   "sugar": 82.1
+  },
+  "portions": [
+   [
+    "1.0 cup",
+    339.0
+   ],
+   [
+    "1.0 tbsp",
+    21.0
+   ],
+   [
+    "1.0 packet (0.5 oz)",
+    14.0
+   ]
+  ]
+ },
+ "169655": {
+  "dataType": "SR Legacy",
+  "description": "Sugars, granulated",
+  "nutrients": {
+   "carb": 100,
+   "cholesterol": 0.0,
+   "fat": 0.0,
+   "fiber": 0.0,
+   "kcal": 387,
+   "protein": 0.0,
+   "satFat": 0.0,
+   "sodium": 1.0,
+   "sugar": 99.8
+  },
+  "portions": [
+   [
+    "1.0 cup",
+    200.0
+   ],
+   [
+    "1.0 serving 1 cube",
+    2.3
+   ],
+   [
+    "1.0 tsp",
+    4.2
+   ],
+   [
+    "1.0 serving packet",
+    2.8
+   ]
+  ]
+ },
+ "169656": {
+  "dataType": "SR Legacy",
+  "description": "Sugars, powdered",
+  "nutrients": {
+   "carb": 99.8,
+   "cholesterol": 0.0,
+   "fat": 0.0,
+   "fiber": 0.0,
+   "kcal": 389,
+   "protein": 0.0,
+   "satFat": 0.0,
+   "sodium": 2.0,
+   "sugar": 97.8
+  },
+  "portions": [
+   [
+    "1.0 cup sifted",
+    100.0
+   ],
+   [
+    "1.0 tsp",
+    2.5
+   ],
+   [
+    "1.0 tbsp unsifted",
+    8.0
+   ],
+   [
+    "1.0 cup unsifted",
+    120.0
+   ]
+  ]
+ },
+ "169698": {
+  "dataType": "SR Legacy",
+  "description": "Cornstarch",
+  "nutrients": {
+   "carb": 91.3,
+   "cholesterol": 0.0,
+   "fat": 0.05,
+   "fiber": 0.9,
+   "kcal": 381,
+   "protein": 0.26,
+   "satFat": 0.009,
+   "sodium": 9.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "1.0 cup",
+    128.0
+   ]
+  ]
+ },
+ "169715": {
+  "dataType": "SR Legacy",
+  "description": "Semolina, enriched",
+  "nutrients": {
+   "carb": 72.8,
+   "cholesterol": 0.0,
+   "fat": 1.05,
+   "fiber": 3.9,
+   "kcal": 360,
+   "protein": 12.7,
+   "satFat": 0.15,
+   "sodium": 1.0
+  },
+  "portions": [
+   [
+    "1.0 cup",
+    167.0
+   ]
+  ]
+ },
+ "169736": {
+  "dataType": "SR Legacy",
+  "description": "Pasta, dry, enriched",
+  "nutrients": {
+   "carb": 74.7,
+   "cholesterol": 0.0,
+   "fat": 1.51,
+   "fiber": 3.2,
+   "kcal": 371,
+   "protein": 13.0,
+   "satFat": 0.277,
+   "sodium": 6.0,
+   "sugar": 2.67
+  },
+  "portions": [
+   [
+    "1.0 cup shells",
+    64.0
+   ],
+   [
+    "2.0 oz",
+    57.0
+   ],
+   [
+    "1.0 cup rotini",
+    96.0
+   ],
+   [
+    "1.0 cup elbows",
+    122.0
+   ],
+   [
+    "1.0 cup spaghetti",
+    91.0
+   ],
+   [
+    "1.0 cup penne",
+    95.0
+   ],
+   [
+    "1.0 cup farfalle",
+    81.0
+   ],
+   [
+    "1.0 cup lasagna",
+    90.0
+   ]
+  ]
+ },
+ "170000": {
+  "dataType": "SR Legacy",
+  "description": "Onions, raw",
+  "nutrients": {
+   "carb": 9.34,
+   "cholesterol": 0.0,
+   "fat": 0.1,
+   "fiber": 1.7,
+   "kcal": 40.0,
+   "protein": 1.1,
+   "satFat": 0.042,
+   "sodium": 4.0,
+   "sugar": 4.24
+  },
+  "portions": [
+   [
+    "1.0 cup, chopped",
+    160.0
+   ],
+   [
+    "1.0 slice, medium (1/8\" thick)",
+    14.0
+   ],
+   [
+    "1.0 medium (2-1/2\" dia)",
+    110.0
+   ],
+   [
+    "1.0 large",
+    150.0
+   ],
+   [
+    "10.0 rings",
+    60.0
+   ],
+   [
+    "1.0 tbsp chopped",
+    10.0
+   ],
+   [
+    "1.0 cup, sliced",
+    115.0
+   ],
+   [
+    "1.0 slice, thin",
+    9.0
+   ],
+   [
+    "1.0 small",
+    70.0
+   ],
+   [
+    "1.0 slice, large (1/4\" thick)",
+    38.0
+   ]
+  ]
+ },
+ "170005": {
+  "dataType": "SR Legacy",
+  "description": "Onions, spring or scallions (includes tops and bulb), raw",
+  "nutrients": {
+   "carb": 7.34,
+   "cholesterol": 0.0,
+   "fat": 0.19,
+   "fiber": 2.6,
+   "kcal": 32.0,
+   "protein": 1.83,
+   "satFat": 0.032,
+   "sodium": 16.0,
+   "sugar": 2.33
+  },
+  "portions": [
+   [
+    "1.0 small (3\" long)",
+    5.0
+   ],
+   [
+    "1.0 tbsp chopped",
+    6.0
+   ],
+   [
+    "1.0 cup, chopped",
+    100.0
+   ],
+   [
+    "1.0 medium (4-1/8\" long)",
+    15.0
+   ],
+   [
+    "1.0 large",
+    25.0
+   ]
+  ]
+ },
+ "170026": {
+  "dataType": "SR Legacy",
+  "description": "Potatoes, flesh and skin, raw",
+  "nutrients": {
+   "carb": 17.5,
+   "cholesterol": 0.0,
+   "fat": 0.09,
+   "fiber": 2.1,
+   "kcal": 77.0,
+   "protein": 2.05,
+   "satFat": 0.025,
+   "sodium": 6.0,
+   "sugar": 0.82
+  },
+  "portions": [
+   [
+    "1.0 Potato small (1-3/4\" to 2-1/2\" dia)",
+    170.0
+   ],
+   [
+    "0.5 cup, diced",
+    75.0
+   ],
+   [
+    "1.0 Potato large (3\" to 4-1/4\" dia)",
+    369.0
+   ],
+   [
+    "1.0 Potato medium (2-1/4\" to 3-1/4\" dia)",
+    213.0
+   ]
+  ]
+ },
+ "170108": {
+  "dataType": "SR Legacy",
+  "description": "Peppers, sweet, red, raw",
+  "nutrients": {
+   "carb": 6.03,
+   "cholesterol": 0.0,
+   "fat": 0.3,
+   "fiber": 2.1,
+   "kcal": 26.0,
+   "protein": 0.99,
+   "satFat": 0.059,
+   "sodium": 4.0,
+   "sugar": 4.2
+  },
+  "portions": [
+   [
+    "1.0 large (2-1/4 per pound, approx 3-3/4\" long, 3\" dia.)",
+    164.0
+   ],
+   [
+    "1.0 tablespoon",
+    9.3
+   ],
+   [
+    "1.0 cup, sliced",
+    92.0
+   ],
+   [
+    "1.0 cup, chopped",
+    149.0
+   ],
+   [
+    "1.0 ring (3\" dia., 1/4\" thick)",
+    10.0
+   ],
+   [
+    "1.0 medium (approx 2-3/4\" long, 2-1/2 dia.)",
+    119.0
+   ],
+   [
+    "1.0 small",
+    74.0
+   ]
+  ]
+ },
+ "170150": {
+  "dataType": "SR Legacy",
+  "description": "Seeds, sesame seeds, whole, dried",
+  "nutrients": {
+   "carb": 23.4,
+   "cholesterol": 0.0,
+   "fat": 49.7,
+   "fiber": 11.8,
+   "kcal": 573,
+   "protein": 17.7,
+   "satFat": 6.96,
+   "sodium": 11.0,
+   "sugar": 0.3
+  },
+  "portions": [
+   [
+    "1.0 cup",
+    144.0
+   ],
+   [
+    "1.0 tbsp",
+    9.0
+   ]
+  ]
+ },
+ "170170": {
+  "dataType": "SR Legacy",
+  "description": "Nuts, coconut meat, dried (desiccated), not sweetened",
+  "nutrients": {
+   "carb": 23.6,
+   "cholesterol": 0.0,
+   "fat": 64.5,
+   "fiber": 16.3,
+   "kcal": 660,
+   "protein": 6.88,
+   "satFat": 57.2,
+   "sodium": 37.0,
+   "sugar": 7.35
+  },
+  "portions": [
+   [
+    "1.0 oz",
+    28.35
+   ]
+  ]
+ },
+ "170184": {
+  "dataType": "SR Legacy",
+  "description": "Nuts, pistachio nuts, raw",
+  "nutrients": {
+   "carb": 27.2,
+   "cholesterol": 0.0,
+   "fat": 45.3,
+   "fiber": 10.6,
+   "kcal": 560,
+   "protein": 20.2,
+   "satFat": 5.91,
+   "sodium": 1.0,
+   "sugar": 7.66
+  },
+  "portions": [
+   [
+    "1.0 oz (49 kernels)",
+    28.35
+   ],
+   [
+    "1.0 cup",
+    123.0
+   ],
+   [
+    "1.0 kernel",
+    0.7
+   ]
+  ]
+ },
+ "170187": {
+  "dataType": "SR Legacy",
+  "description": "Nuts, walnuts, english",
+  "nutrients": {
+   "carb": 13.7,
+   "cholesterol": 0.0,
+   "fat": 65.2,
+   "fiber": 6.7,
+   "kcal": 654,
+   "protein": 15.2,
+   "satFat": 6.13,
+   "sodium": 2.0,
+   "sugar": 2.61
+  },
+  "portions": [
+   [
+    "1.0 cup, ground",
+    80.0
+   ],
+   [
+    "1.0 cup, chopped",
+    117.0
+   ],
+   [
+    "1.0 cup, in shell, edible yield (7 nuts)",
+    28.0
+   ],
+   [
+    "1.0 cup pieces or chips",
+    120.0
+   ],
+   [
+    "1.0 cup shelled (50 halves)",
+    100.0
+   ],
+   [
+    "1.0 oz (14 halves)",
+    28.35
+   ]
+  ]
+ },
+ "170273": {
+  "dataType": "SR Legacy",
+  "description": "Chocolate, dark, 70-85% cacao solids",
+  "nutrients": {
+   "carb": 45.9,
+   "cholesterol": 3.0,
+   "fat": 42.6,
+   "fiber": 10.9,
+   "kcal": 598,
+   "protein": 7.79,
+   "satFat": 24.5,
+   "sodium": 20.0,
+   "sugar": 24.0
+  },
+  "portions": [
+   [
+    "1.0 oz",
+    28.35
+   ],
+   [
+    "1.0 bar",
+    101.0
+   ]
+  ]
+ },
+ "170393": {
+  "dataType": "SR Legacy",
+  "description": "Carrots, raw",
+  "nutrients": {
+   "carb": 9.58,
+   "cholesterol": 0.0,
+   "fat": 0.24,
+   "fiber": 2.8,
+   "kcal": 41.0,
+   "protein": 0.93,
+   "satFat": 0.032,
+   "sodium": 69.0,
+   "sugar": 4.74
+  },
+  "portions": [
+   [
+    "1.0 cup grated",
+    110.0
+   ],
+   [
+    "1.0 slice",
+    3.0
+   ],
+   [
+    "1.0 strip large (3\" long)",
+    7.0
+   ],
+   [
+    "1.0 small (5-1/2\" long)",
+    50.0
+   ],
+   [
+    "1.0 medium",
+    61.0
+   ],
+   [
+    "1.0 large (7-1/4\" to 8-/1/2\" long)",
+    72.0
+   ],
+   [
+    "1.0 cup chopped",
+    128.0
+   ],
+   [
+    "1.0 strip medium",
+    4.0
+   ],
+   [
+    "1.0 cup strips or slices",
+    122.0
+   ]
+  ]
+ },
+ "170416": {
+  "dataType": "SR Legacy",
+  "description": "Parsley, fresh",
+  "nutrients": {
+   "carb": 6.33,
+   "cholesterol": 0.0,
+   "fat": 0.79,
+   "fiber": 3.3,
+   "kcal": 36.0,
+   "protein": 2.97,
+   "satFat": 0.132,
+   "sodium": 56.0,
+   "sugar": 0.85
+  },
+  "portions": [
+   [
+    "1.0 cup chopped",
+    60.0
+   ],
+   [
+    "1.0 tbsp",
+    3.8
+   ],
+   [
+    "10.0 sprigs",
+    10.0
+   ]
+  ]
+ },
+ "170457": {
+  "dataType": "SR Legacy",
+  "description": "Tomatoes, red, ripe, raw, year round average",
+  "nutrients": {
+   "carb": 3.89,
+   "cholesterol": 0.0,
+   "fat": 0.2,
+   "fiber": 1.2,
+   "kcal": 18.0,
+   "protein": 0.88,
+   "satFat": 0.028,
+   "sodium": 5.0,
+   "sugar": 2.63
+  },
+  "portions": [
+   [
+    "1.0 medium whole (2-3/5\" dia)",
+    123.0
+   ],
+   [
+    "1.0 slice, medium (1/4\" thick)",
+    20.0
+   ],
+   [
+    "1.0 large whole (3\" dia)",
+    182.0
+   ],
+   [
+    "1.0 cherry",
+    17.0
+   ],
+   [
+    "1.0 Italian tomato",
+    62.0
+   ],
+   [
+    "1.0 slice, thin/small",
+    15.0
+   ],
+   [
+    "1.0 cup, chopped or sliced",
+    180.0
+   ],
+   [
+    "1.0 small whole (2-2/5\" dia)",
+    91.0
+   ],
+   [
+    "1.0 slice, thick/large (1/2\" thick)",
+    27.0
+   ],
+   [
+    "1.0 cup cherry tomatoes",
+    149.0
+   ],
+   [
+    "1.0 wedge (1/4 of medium tomato)",
+    31.0
+   ],
+   [
+    "1.0 NLEA serving",
+    148.0
+   ],
+   [
+    "1.0 plum tomato",
+    62.0
+   ]
+  ]
+ },
+ "170459": {
+  "dataType": "SR Legacy",
+  "description": "Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)",
+  "nutrients": {
+   "carb": 18.9,
+   "cholesterol": 0.0,
+   "fat": 0.47,
+   "fiber": 4.1,
+   "kcal": 82.0,
+   "protein": 4.32,
+   "satFat": 0.1,
+   "sodium": 59.0,
+   "sugar": 12.2
+  },
+  "portions": [
+   [
+    "1.0 can (6 oz)",
+    170.0
+   ],
+   [
+    "1.0 tbsp",
+    16.0
+   ],
+   [
+    "0.25 cup",
+    66.0
+   ],
+   [
+    "1.0 cup",
+    262.0
+   ]
+  ]
+ },
+ "170567": {
+  "dataType": "SR Legacy",
+  "description": "Nuts, almonds",
+  "nutrients": {
+   "carb": 21.6,
+   "cholesterol": 0.0,
+   "fat": 49.9,
+   "fiber": 12.5,
+   "kcal": 579,
+   "protein": 21.2,
+   "satFat": 3.8,
+   "sodium": 1.0,
+   "sugar": 4.35
+  },
+  "portions": [
+   [
+    "1.0 oz (23 whole kernels)",
+    28.35
+   ],
+   [
+    "1.0 almond",
+    1.2
+   ],
+   [
+    "1.0 cup, whole",
+    143.0
+   ],
+   [
+    "1.0 cup, slivered",
+    108.0
+   ],
+   [
+    "1.0 cup, ground",
+    95.0
+   ],
+   [
+    "1.0 cup, sliced",
+    92.0
+   ]
+  ]
+ },
+ "170581": {
+  "dataType": "SR Legacy",
+  "description": "Nuts, hazelnuts or filberts",
+  "nutrients": {
+   "carb": 16.7,
+   "cholesterol": 0.0,
+   "fat": 60.8,
+   "fiber": 9.7,
+   "kcal": 628,
+   "protein": 15.0,
+   "satFat": 4.46,
+   "sodium": 0.0,
+   "sugar": 4.34
+  },
+  "portions": [
+   [
+    "1.0 cup, chopped",
+    115.0
+   ],
+   [
+    "10.0 nuts",
+    14.0
+   ],
+   [
+    "1.0 cup, whole",
+    135.0
+   ],
+   [
+    "1.0 cup, ground",
+    75.0
+   ],
+   [
+    "1.0 oz (21 whole kernels)",
+    28.35
+   ]
+  ]
+ },
+ "170688": {
+  "dataType": "SR Legacy",
+  "description": "Bulgur, dry",
+  "nutrients": {
+   "carb": 75.9,
+   "cholesterol": 0.0,
+   "fat": 1.33,
+   "fiber": 12.5,
+   "kcal": 342,
+   "protein": 12.3,
+   "satFat": 0.232,
+   "sodium": 17.0,
+   "sugar": 0.41
+  },
+  "portions": [
+   [
+    "1.0 cup",
+    140.0
+   ]
+  ]
+ },
+ "170850": {
+  "dataType": "SR Legacy",
+  "description": "Cheese, provolone",
+  "nutrients": {
+   "carb": 2.14,
+   "cholesterol": 69.0,
+   "fat": 26.6,
+   "fiber": 0.0,
+   "kcal": 351,
+   "protein": 25.6,
+   "satFat": 17.1,
+   "sodium": 727,
+   "sugar": 0.56
+  },
+  "portions": [
+   [
+    "1.0 cup, diced",
+    132.0
+   ],
+   [
+    "1.0 oz",
+    28.35
+   ],
+   [
+    "1.0 package (6 oz)",
+    170.0
+   ],
+   [
+    "1.0 cubic inch",
+    17.0
+   ],
+   [
+    "1.0 slice (1 oz)",
+    28.0
+   ]
+  ]
+ },
+ "170859": {
+  "dataType": "SR Legacy",
+  "description": "Cream, fluid, heavy whipping",
+  "nutrients": {
+   "carb": 2.84,
+   "cholesterol": 113,
+   "fat": 36.1,
+   "fiber": 0.0,
+   "kcal": 340,
+   "protein": 2.84,
+   "satFat": 23.0,
+   "sodium": 27.0,
+   "sugar": 2.92
+  },
+  "portions": [
+   [
+    "1.0 cup, whipped",
+    120.0
+   ],
+   [
+    "1.0 cup, fluid (yields 2 cups whipped)",
+    238.0
+   ],
+   [
+    "1.0 tbsp",
+    15.0
+   ],
+   [
+    "1.0 fl oz",
+    29.8
+   ]
+  ]
+ },
+ "170917": {
+  "dataType": "SR Legacy",
+  "description": "Spices, bay leaf",
+  "nutrients": {
+   "carb": 75.0,
+   "cholesterol": 0.0,
+   "fat": 8.36,
+   "fiber": 26.3,
+   "kcal": 313,
+   "protein": 7.61,
+   "satFat": 2.28,
+   "sodium": 23.0
+  },
+  "portions": [
+   [
+    "1.0 tbsp, crumbled",
+    1.8
+   ],
+   [
+    "1.0 tsp, crumbled",
+    0.6
+   ]
+  ]
+ },
+ "170923": {
+  "dataType": "SR Legacy",
+  "description": "Spices, cumin seed",
+  "nutrients": {
+   "carb": 44.2,
+   "cholesterol": 0.0,
+   "fat": 22.3,
+   "fiber": 10.5,
+   "kcal": 375,
+   "protein": 17.8,
+   "satFat": 1.54,
+   "sodium": 168,
+   "sugar": 2.25
+  },
+  "portions": [
+   [
+    "1.0 tsp, whole",
+    2.1
+   ],
+   [
+    "1.0 tbsp, whole",
+    6.0
+   ]
+  ]
+ },
+ "170931": {
+  "dataType": "SR Legacy",
+  "description": "Spices, pepper, black",
+  "nutrients": {
+   "carb": 64.0,
+   "cholesterol": 0.0,
+   "fat": 3.26,
+   "fiber": 25.3,
+   "kcal": 251,
+   "protein": 10.4,
+   "satFat": 1.39,
+   "sodium": 20.0,
+   "sugar": 0.64
+  },
+  "portions": [
+   [
+    "1.0 tbsp, ground",
+    6.9
+   ],
+   [
+    "1.0 dash",
+    0.1
+   ],
+   [
+    "1.0 tsp, ground",
+    2.3
+   ],
+   [
+    "1.0 tsp, whole",
+    2.9
+   ]
+  ]
+ },
+ "170932": {
+  "dataType": "SR Legacy",
+  "description": "Spices, pepper, red or cayenne",
+  "nutrients": {
+   "carb": 56.6,
+   "cholesterol": 0.0,
+   "fat": 17.3,
+   "fiber": 27.2,
+   "kcal": 318,
+   "protein": 12.0,
+   "satFat": 3.26,
+   "sodium": 30.0,
+   "sugar": 10.3
+  },
+  "portions": [
+   [
+    "1.0 tbsp",
+    5.3
+   ],
+   [
+    "1.0 tsp",
+    1.8
+   ]
+  ]
+ },
+ "170938": {
+  "dataType": "SR Legacy",
+  "description": "Spices, thyme, dried",
+  "nutrients": {
+   "carb": 63.9,
+   "cholesterol": 0.0,
+   "fat": 7.43,
+   "fiber": 37.0,
+   "kcal": 276,
+   "protein": 9.11,
+   "satFat": 2.73,
+   "sodium": 55.0,
+   "sugar": 1.71
+  },
+  "portions": [
+   [
+    "1.0 tsp, leaves",
+    1.0
+   ],
+   [
+    "1.0 tbsp, ground",
+    4.3
+   ],
+   [
+    "1.0 tbsp, leaves",
+    2.7
+   ],
+   [
+    "1.0 tsp, ground",
+    1.4
+   ]
+  ]
+ },
+ "171009": {
+  "dataType": "SR Legacy",
+  "description": "Salad dressing, mayonnaise, regular",
+  "nutrients": {
+   "carb": 0.57,
+   "cholesterol": 42.0,
+   "fat": 74.8,
+   "fiber": 0.0,
+   "kcal": 680,
+   "protein": 0.96,
+   "satFat": 11.7,
+   "sodium": 635,
+   "sugar": 0.57
+  },
+  "portions": [
+   [
+    "1.0 tbsp",
+    13.8
+   ],
+   [
+    "1.0 cup",
+    220.0
+   ],
+   [
+    "1.0 packet",
+    10.0
+   ]
+  ]
+ },
+ "171025": {
+  "dataType": "SR Legacy",
+  "description": "Oil, sunflower, linoleic, (approx. 65%)",
+  "nutrients": {
+   "carb": 0.0,
+   "cholesterol": 0.0,
+   "fat": 100,
+   "fiber": 0.0,
+   "kcal": 884,
+   "protein": 0.0,
+   "satFat": 10.3,
+   "sodium": 0.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "1.0 tbsp",
+    13.6
+   ],
+   [
+    "1.0 cup",
+    218.0
+   ],
+   [
+    "1.0 tsp",
+    4.5
+   ]
+  ]
+ },
+ "171077": {
+  "dataType": "SR Legacy",
+  "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+  "nutrients": {
+   "carb": 0.0,
+   "cholesterol": 73.0,
+   "fat": 2.62,
+   "fiber": 0.0,
+   "kcal": 120,
+   "protein": 22.5,
+   "satFat": 0.563,
+   "sodium": 45.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "4.0 oz",
+    113.0
+   ],
+   [
+    "1.0 package",
+    926.0
+   ],
+   [
+    "1.0 piece",
+    272.0
+   ]
+  ]
+ },
+ "171206": {
+  "dataType": "SR Legacy",
+  "description": "Beef, chuck for stew, separable lean and fat, all grades, raw",
+  "nutrients": {
+   "carb": 0.16,
+   "cholesterol": 64.0,
+   "fat": 4.48,
+   "fiber": 0.0,
+   "kcal": 128,
+   "protein": 21.8,
+   "satFat": 1.86,
+   "sodium": 80.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "4.0 oz",
+    113.0
+   ]
+  ]
+ },
+ "171265": {
+  "dataType": "SR Legacy",
+  "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+  "nutrients": {
+   "carb": 4.8,
+   "cholesterol": 10.0,
+   "fat": 3.25,
+   "fiber": 0.0,
+   "kcal": 61.0,
+   "protein": 3.15,
+   "satFat": 1.86,
+   "sodium": 43.0,
+   "sugar": 5.05
+  },
+  "portions": [
+   [
+    "1.0 fl oz",
+    30.5
+   ],
+   [
+    "1.0 cup",
+    244.0
+   ],
+   [
+    "1.0 tbsp",
+    15.0
+   ],
+   [
+    "1.0 quart",
+    976.0
+   ]
+  ]
+ },
+ "171284": {
+  "dataType": "SR Legacy",
+  "description": "Yogurt, plain, whole milk",
+  "nutrients": {
+   "carb": 4.66,
+   "cholesterol": 13.0,
+   "fat": 3.25,
+   "fiber": 0.0,
+   "kcal": 61.0,
+   "protein": 3.47,
+   "satFat": 2.1,
+   "sodium": 46.0,
+   "sugar": 4.66
+  },
+  "portions": [
+   [
+    "1.0 container (8 oz)",
+    227.0
+   ],
+   [
+    "1.0 container (6 oz)",
+    170.0
+   ],
+   [
+    "0.5 container (4 oz)",
+    113.0
+   ],
+   [
+    "1.0 cup (8 fl oz)",
+    245.0
+   ]
+  ]
+ },
+ "171287": {
+  "dataType": "SR Legacy",
+  "description": "Egg, whole, raw, fresh",
+  "nutrients": {
+   "carb": 0.72,
+   "cholesterol": 372,
+   "fat": 9.51,
+   "fiber": 0.0,
+   "kcal": 143,
+   "protein": 12.6,
+   "satFat": 3.13,
+   "sodium": 142,
+   "sugar": 0.37
+  },
+  "portions": [
+   [
+    "1.0 cup (4.86 large eggs)",
+    243.0
+   ],
+   [
+    "1.0 medium",
+    44.0
+   ],
+   [
+    "1.0 extra large",
+    56.0
+   ],
+   [
+    "1.0 small",
+    38.0
+   ],
+   [
+    "1.0 jumbo",
+    63.0
+   ],
+   [
+    "1.0 large",
+    50.0
+   ]
+  ]
+ },
+ "171304": {
+  "dataType": "SR Legacy",
+  "description": "Yogurt, Greek, plain, whole milk",
+  "nutrients": {
+   "carb": 3.98,
+   "cholesterol": 13.0,
+   "fat": 5.0,
+   "fiber": 0.0,
+   "kcal": 97.0,
+   "protein": 9.0,
+   "satFat": 2.4,
+   "sodium": 35.0,
+   "sugar": 4.0
+  },
+  "portions": []
+ },
+ "171320": {
+  "dataType": "SR Legacy",
+  "description": "Spices, cinnamon, ground",
+  "nutrients": {
+   "carb": 80.6,
+   "cholesterol": 0.0,
+   "fat": 1.24,
+   "fiber": 53.1,
+   "kcal": 247,
+   "protein": 3.99,
+   "satFat": 0.345,
+   "sodium": 10.0,
+   "sugar": 2.17
+  },
+  "portions": [
+   [
+    "1.0 tsp",
+    2.6
+   ],
+   [
+    "1.0 tbsp",
+    7.8
+   ]
+  ]
+ },
+ "171329": {
+  "dataType": "SR Legacy",
+  "description": "Spices, paprika",
+  "nutrients": {
+   "carb": 54.0,
+   "cholesterol": 0.0,
+   "fat": 12.9,
+   "fiber": 34.9,
+   "kcal": 282,
+   "protein": 14.1,
+   "satFat": 2.14,
+   "sodium": 68.0,
+   "sugar": 10.3
+  },
+  "portions": [
+   [
+    "1.0 tbsp",
+    6.8
+   ],
+   [
+    "1.0 tsp",
+    2.3
+   ]
+  ]
+ },
+ "171413": {
+  "dataType": "SR Legacy",
+  "description": "Oil, olive, salad or cooking",
+  "nutrients": {
+   "carb": 0.0,
+   "cholesterol": 0.0,
+   "fat": 100,
+   "fiber": 0.0,
+   "kcal": 884,
+   "protein": 0.0,
+   "satFat": 13.8,
+   "sodium": 2.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "1.0 tablespoon",
+    13.5
+   ],
+   [
+    "1.0 tsp",
+    4.5
+   ],
+   [
+    "1.0 cup",
+    216.0
+   ]
+  ]
+ },
+ "171688": {
+  "dataType": "SR Legacy",
+  "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+  "nutrients": {
+   "carb": 13.8,
+   "cholesterol": 0.0,
+   "fat": 0.17,
+   "fiber": 2.4,
+   "kcal": 52.0,
+   "protein": 0.26,
+   "satFat": 0.028,
+   "sodium": 1.0,
+   "sugar": 10.4
+  },
+  "portions": [
+   [
+    "1.0 cup slices",
+    109.0
+   ],
+   [
+    "1.0 medium (3\" dia)",
+    182.0
+   ],
+   [
+    "1.0 small (2-3/4\" dia)",
+    149.0
+   ],
+   [
+    "1.0 NLEA serving",
+    242.0
+   ],
+   [
+    "1.0 cup, quartered or chopped",
+    125.0
+   ],
+   [
+    "1.0 extra small (2-1/2\" dia)",
+    101.0
+   ],
+   [
+    "1.0 large (3-1/4\" dia)",
+    223.0
+   ]
+  ]
+ },
+ "171705": {
+  "dataType": "SR Legacy",
+  "description": "Avocados, raw, all commercial varieties",
+  "nutrients": {
+   "carb": 8.53,
+   "cholesterol": 0.0,
+   "fat": 14.7,
+   "fiber": 6.7,
+   "kcal": 160,
+   "protein": 2.0,
+   "satFat": 2.13,
+   "sodium": 7.0,
+   "sugar": 0.66
+  },
+  "portions": [
+   [
+    "1.0 cup, pureed",
+    230.0
+   ],
+   [
+    "1.0 cup, cubes",
+    150.0
+   ],
+   [
+    "1.0 cup, sliced",
+    146.0
+   ],
+   [
+    "1.0 NLEA Serving",
+    50.0
+   ],
+   [
+    "1.0 avocado, NS as to Florida or California",
+    201.0
+   ]
+  ]
+ },
+ "172179": {
+  "dataType": "SR Legacy",
+  "description": "Cheese, cottage, creamed, large or small curd",
+  "nutrients": {
+   "carb": 3.38,
+   "cholesterol": 17.0,
+   "fat": 4.3,
+   "fiber": 0.0,
+   "kcal": 98.0,
+   "protein": 11.1,
+   "satFat": 1.72,
+   "sodium": 315,
+   "sugar": 2.67
+  },
+  "portions": [
+   [
+    "4.0 oz",
+    113.0
+   ],
+   [
+    "1.0 cup, large curd (not packed)",
+    210.0
+   ],
+   [
+    "1.0 cup, small curd (not packed)",
+    225.0
+   ]
+  ]
+ },
+ "172233": {
+  "dataType": "SR Legacy",
+  "description": "Dill weed, fresh",
+  "nutrients": {
+   "carb": 7.02,
+   "cholesterol": 0.0,
+   "fat": 1.12,
+   "fiber": 2.1,
+   "kcal": 43.0,
+   "protein": 3.46,
+   "satFat": 0.06,
+   "sodium": 61.0
+  },
+  "portions": [
+   [
+    "5.0 sprigs",
+    1.0
+   ],
+   [
+    "1.0 cup sprigs",
+    8.9
+   ]
+  ]
+ },
+ "172234": {
+  "dataType": "SR Legacy",
+  "description": "Mustard, prepared, yellow",
+  "nutrients": {
+   "carb": 5.83,
+   "cholesterol": 0.0,
+   "fat": 3.34,
+   "fiber": 4.0,
+   "kcal": 60.0,
+   "protein": 3.74,
+   "satFat": 0.214,
+   "sodium": 1100.0,
+   "sugar": 0.92
+  },
+  "portions": [
+   [
+    "1.0 cup",
+    249.0
+   ],
+   [
+    "1.0 tsp or 1 packet",
+    5.0
+   ]
+  ]
+ },
+ "172237": {
+  "dataType": "SR Legacy",
+  "description": "Vinegar, distilled",
+  "nutrients": {
+   "carb": 0.04,
+   "cholesterol": 0.0,
+   "fat": 0.0,
+   "fiber": 0.0,
+   "kcal": 18.0,
+   "protein": 0.0,
+   "satFat": 0.0,
+   "sodium": 2.0,
+   "sugar": 0.04
+  },
+  "portions": [
+   [
+    "1.0 tbsp",
+    14.9
+   ],
+   [
+    "1.0 tsp",
+    5.0
+   ],
+   [
+    "1.0 cup",
+    238.0
+   ]
+  ]
+ },
+ "172239": {
+  "dataType": "SR Legacy",
+  "description": "Spearmint, dried",
+  "nutrients": {
+   "carb": 52.0,
+   "cholesterol": 0.0,
+   "fat": 6.03,
+   "fiber": 29.8,
+   "kcal": 285,
+   "protein": 19.9,
+   "satFat": 1.58,
+   "sodium": 344
+  },
+  "portions": [
+   [
+    "1.0 tsp",
+    0.5
+   ],
+   [
+    "1.0 tbsp",
+    1.6
+   ]
+  ]
+ },
+ "172378": {
+  "dataType": "SR Legacy",
+  "description": "Chicken, broilers or fryers, leg, meat and skin, raw",
+  "nutrients": {
+   "carb": 0.17,
+   "cholesterol": 93.0,
+   "fat": 16.0,
+   "fiber": 0.0,
+   "kcal": 214,
+   "protein": 16.4,
+   "satFat": 4.37,
+   "sodium": 84.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "1.0 leg, with skin (Sum of drumstick+thigh+back)",
+    344.0
+   ],
+   [
+    "1.0 back with skin",
+    49.0
+   ],
+   [
+    "1.0 drumstick with skin",
+    111.0
+   ],
+   [
+    "4.0 oz",
+    113.0
+   ],
+   [
+    "1.0 thigh with skin",
+    185.0
+   ]
+  ]
+ },
+ "172420": {
+  "dataType": "SR Legacy",
+  "description": "Lentils, raw",
+  "nutrients": {
+   "carb": 63.4,
+   "cholesterol": 0.0,
+   "fat": 1.06,
+   "fiber": 10.7,
+   "kcal": 352,
+   "protein": 24.6,
+   "satFat": 0.154,
+   "sodium": 6.0,
+   "sugar": 2.03
+  },
+  "portions": [
+   [
+    "1.0 tablespoon",
+    12.0
+   ],
+   [
+    "1.0 cup",
+    192.0
+   ]
+  ]
+ },
+ "172479": {
+  "dataType": "SR Legacy",
+  "description": "Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4\" fat, choice, raw",
+  "nutrients": {
+   "carb": 0.0,
+   "cholesterol": 72.0,
+   "fat": 21.6,
+   "fiber": 0.0,
+   "kcal": 267,
+   "protein": 16.9,
+   "satFat": 9.47,
+   "sodium": 58.0
+  },
+  "portions": [
+   [
+    "1.0 lb",
+    453.6
+   ],
+   [
+    "1.0 oz",
+    28.35
+   ]
+  ]
+ },
+ "172791": {
+  "dataType": "SR Legacy",
+  "description": "Phyllo dough",
+  "nutrients": {
+   "carb": 52.6,
+   "cholesterol": 0.0,
+   "fat": 6.0,
+   "fiber": 1.9,
+   "kcal": 299,
+   "protein": 7.1,
+   "satFat": 1.47,
+   "sodium": 483,
+   "sugar": 0.18
+  },
+  "portions": [
+   [
+    "1.0 sheet dough",
+    19.0
+   ],
+   [
+    "1.0 oz",
+    28.35
+   ]
+  ]
+ },
+ "172803": {
+  "dataType": "SR Legacy",
+  "description": "Leavening agents, baking powder, double-acting, sodium aluminum sulfate",
+  "nutrients": {
+   "carb": 27.7,
+   "cholesterol": 0.0,
+   "fat": 0.0,
+   "fiber": 0.2,
+   "kcal": 53.0,
+   "protein": 0.0,
+   "satFat": 0.0,
+   "sodium": 10600.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "0.5 tsp",
+    2.3
+   ],
+   [
+    "1.0 tsp",
+    4.6
+   ]
+  ]
+ },
+ "172884": {
+  "dataType": "SR Legacy",
+  "description": "Soup, stock, chicken, home-prepared",
+  "nutrients": {
+   "carb": 3.53,
+   "cholesterol": 3.0,
+   "fat": 1.2,
+   "fiber": 0.0,
+   "kcal": 36.0,
+   "protein": 2.52,
+   "satFat": 0.321,
+   "sodium": 143,
+   "sugar": 1.58
+  },
+  "portions": [
+   [
+    "1.0 cup",
+    240.0
+   ]
+  ]
+ },
+ "172989": {
+  "dataType": "SR Legacy",
+  "description": "Cereals, QUAKER, Quick Oats, Dry",
+  "nutrients": {
+   "carb": 68.2,
+   "cholesterol": 0.0,
+   "fat": 6.87,
+   "fiber": 9.4,
+   "kcal": 371,
+   "protein": 13.7,
+   "satFat": 1.11,
+   "sodium": 3.0,
+   "sugar": 1.42
+  },
+  "portions": [
+   [
+    "0.5 cup",
+    40.0
+   ]
+  ]
+ },
+ "173420": {
+  "dataType": "SR Legacy",
+  "description": "Cheese, feta",
+  "nutrients": {
+   "carb": 3.88,
+   "cholesterol": 89.0,
+   "fat": 21.5,
+   "fiber": 0.0,
+   "kcal": 265,
+   "protein": 14.2,
+   "satFat": 13.3,
+   "sodium": 1140.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "1.0 cup, crumbled",
+    150.0
+   ],
+   [
+    "1.0 oz",
+    28.35
+   ],
+   [
+    "1.0 cubic inch",
+    17.0
+   ],
+   [
+    "1.0 wedge (1.33 oz)",
+    38.0
+   ]
+  ]
+ },
+ "173430": {
+  "dataType": "SR Legacy",
+  "description": "Butter, without salt",
+  "nutrients": {
+   "carb": 0.06,
+   "cholesterol": 215,
+   "fat": 81.1,
+   "fiber": 0.0,
+   "kcal": 717,
+   "protein": 0.85,
+   "satFat": 50.5,
+   "sodium": 11.0,
+   "sugar": 0.06
+  },
+  "portions": [
+   [
+    "1.0 pat (1\" sq, 1/3\" high)",
+    5.0
+   ],
+   [
+    "1.0 tbsp",
+    14.2
+   ],
+   [
+    "1.0 stick",
+    113.0
+   ],
+   [
+    "1.0 cup",
+    227.0
+   ]
+  ]
+ },
+ "173468": {
+  "dataType": "SR Legacy",
+  "description": "Salt, table",
+  "nutrients": {
+   "carb": 0.0,
+   "cholesterol": 0.0,
+   "fat": 0.0,
+   "fiber": 0.0,
+   "kcal": 0.0,
+   "protein": 0.0,
+   "satFat": 0.0,
+   "sodium": 38800.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "1.0 cup",
+    292.0
+   ],
+   [
+    "1.0 tsp",
+    6.0
+   ],
+   [
+    "1.0 tbsp",
+    18.0
+   ],
+   [
+    "1.0 dash",
+    0.4
+   ]
+  ]
+ },
+ "173475": {
+  "dataType": "SR Legacy",
+  "description": "Spearmint, fresh",
+  "nutrients": {
+   "carb": 8.41,
+   "cholesterol": 0.0,
+   "fat": 0.73,
+   "fiber": 6.8,
+   "kcal": 44.0,
+   "protein": 3.29,
+   "satFat": 0.191,
+   "sodium": 30.0
+  },
+  "portions": [
+   [
+    "2.0 tbsp",
+    11.4
+   ],
+   [
+    "2.0 leaves",
+    0.3
+   ]
+  ]
+ },
+ "173627": {
+  "dataType": "SR Legacy",
+  "description": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
+  "nutrients": {
+   "carb": 0.0,
+   "cholesterol": 94.0,
+   "fat": 4.12,
+   "fiber": 0.0,
+   "kcal": 121,
+   "protein": 19.7,
+   "satFat": 1.1,
+   "sodium": 95.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "4.0 oz",
+    113.0
+   ],
+   [
+    "1.0 thigh without skin",
+    149.0
+   ]
+  ]
+ },
+ "173756": {
+  "dataType": "SR Legacy",
+  "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+  "nutrients": {
+   "carb": 63.0,
+   "cholesterol": 0.0,
+   "fat": 6.04,
+   "fiber": 12.2,
+   "kcal": 378,
+   "protein": 20.5,
+   "satFat": 0.603,
+   "sodium": 24.0,
+   "sugar": 10.7
+  },
+  "portions": [
+   [
+    "1.0 tbsp",
+    12.5
+   ],
+   [
+    "1.0 cup",
+    200.0
+   ]
+  ]
+ },
+ "173944": {
+  "dataType": "SR Legacy",
+  "description": "Bananas, raw",
+  "nutrients": {
+   "carb": 22.8,
+   "cholesterol": 0.0,
+   "fat": 0.33,
+   "fiber": 2.6,
+   "kcal": 89.0,
+   "protein": 1.09,
+   "satFat": 0.112,
+   "sodium": 1.0,
+   "sugar": 12.2
+  },
+  "portions": [
+   [
+    "1.0 NLEA serving",
+    126.0
+   ],
+   [
+    "1.0 extra large (9\" or longer)",
+    152.0
+   ],
+   [
+    "1.0 large (8\" to 8-7/8\" long)",
+    136.0
+   ],
+   [
+    "1.0 cup, sliced",
+    150.0
+   ],
+   [
+    "1.0 small (6\" to 6-7/8\" long)",
+    101.0
+   ],
+   [
+    "1.0 extra small (less than 6\" long)",
+    81.0
+   ],
+   [
+    "1.0 medium (7\" to 7-7/8\" long)",
+    118.0
+   ],
+   [
+    "1.0 cup, mashed",
+    225.0
+   ]
+  ]
+ },
+ "174036": {
+  "dataType": "SR Legacy",
+  "description": "Beef, ground, 80% lean meat / 20% fat, raw",
+  "nutrients": {
+   "carb": 0.0,
+   "cholesterol": 71.0,
+   "fat": 20.0,
+   "fiber": 0.0,
+   "kcal": 254,
+   "protein": 17.2,
+   "satFat": 7.58,
+   "sodium": 66.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "4.0 oz",
+    113.0
+   ]
+  ]
+ },
+ "174182": {
+  "dataType": "SR Legacy",
+  "description": "Fish, anchovy, european, raw",
+  "nutrients": {
+   "carb": 0.0,
+   "cholesterol": 60.0,
+   "fat": 4.84,
+   "fiber": 0.0,
+   "kcal": 131,
+   "protein": 20.4,
+   "satFat": 1.28,
+   "sodium": 104,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "3.0 oz",
+    85.0
+   ]
+  ]
+ },
+ "174203": {
+  "dataType": "SR Legacy",
+  "description": "Crustaceans, crab, alaska king, imitation, made from surimi",
+  "nutrients": {
+   "carb": 15.0,
+   "cholesterol": 20.0,
+   "fat": 0.46,
+   "fiber": 0.5,
+   "kcal": 95.0,
+   "protein": 7.62,
+   "satFat": 0.216,
+   "sodium": 529,
+   "sugar": 6.25
+  },
+  "portions": [
+   [
+    "3.0 oz",
+    85.0
+   ]
+  ]
+ },
+ "174277": {
+  "dataType": "SR Legacy",
+  "description": "Soy sauce made from soy and wheat (shoyu)",
+  "nutrients": {
+   "carb": 4.93,
+   "cholesterol": 0.0,
+   "fat": 0.57,
+   "fiber": 0.8,
+   "kcal": 53.0,
+   "protein": 8.14,
+   "satFat": 0.073,
+   "sodium": 5490.0,
+   "sugar": 0.4
+  },
+  "portions": [
+   [
+    "1.0 individual packet",
+    8.9
+   ],
+   [
+    "1.0 tbsp",
+    16.0
+   ],
+   [
+    "1.0 tsp",
+    5.3
+   ],
+   [
+    "1.0 cup",
+    255.0
+   ]
+  ]
+ },
+ "174284": {
+  "dataType": "SR Legacy",
+  "description": "Lentils, pink or red, raw",
+  "nutrients": {
+   "carb": 63.1,
+   "cholesterol": 0.0,
+   "fat": 2.17,
+   "fiber": 10.8,
+   "kcal": 358,
+   "protein": 23.9,
+   "satFat": 0.379,
+   "sodium": 7.0
+  },
+  "portions": [
+   [
+    "1.0 cup",
+    192.0
+   ]
+  ]
+ },
+ "174842": {
+  "dataType": "SR Legacy",
+  "description": "Beverages, carbonated, club soda",
+  "nutrients": {
+   "carb": 0.0,
+   "cholesterol": 0.0,
+   "fat": 0.0,
+   "fiber": 0.0,
+   "kcal": 0.0,
+   "protein": 0.0,
+   "satFat": 0.0,
+   "sodium": 21.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "1.0 can or bottle (12 fl oz)",
+    355.0
+   ],
+   [
+    "1.0 fl oz",
+    29.6
+   ],
+   [
+    "1.0 can or bottle (16 fl oz)",
+    474.0
+   ]
+  ]
+ },
+ "174924": {
+  "dataType": "SR Legacy",
+  "description": "Bread, white, commercially prepared (includes soft bread crumbs)",
+  "nutrients": {
+   "carb": 49.4,
+   "cholesterol": 0.0,
+   "fat": 3.33,
+   "fiber": 2.7,
+   "kcal": 266,
+   "protein": 8.85,
+   "satFat": 0.698,
+   "sodium": 490,
+   "sugar": 5.67
+  },
+  "portions": [
+   [
+    "1.0 slice",
+    29.0
+   ],
+   [
+    "1.0 slice crust not eaten",
+    12.0
+   ],
+   [
+    "1.0 cup, cubes",
+    35.0
+   ],
+   [
+    "1.0 cup, crumbs",
+    45.0
+   ],
+   [
+    "1.0 slice, thin",
+    20.0
+   ],
+   [
+    "1.0 slice, very thin",
+    15.0
+   ],
+   [
+    "1.0 slice",
+    25.0
+   ],
+   [
+    "1.0 slice, large",
+    30.0
+   ],
+   [
+    "1.0 slice thin, crust not eaten",
+    9.0
+   ],
+   [
+    "1.0 oz",
+    28.35
+   ]
+  ]
+ },
+ "174928": {
+  "dataType": "SR Legacy",
+  "description": "Bread, crumbs, dry, grated, plain",
+  "nutrients": {
+   "carb": 72.0,
+   "cholesterol": 0.0,
+   "fat": 5.3,
+   "fiber": 4.5,
+   "kcal": 395,
+   "protein": 13.4,
+   "satFat": 1.2,
+   "sodium": 732,
+   "sugar": 6.2
+  },
+  "portions": [
+   [
+    "1.0 cup",
+    108.0
+   ],
+   [
+    "1.0 oz",
+    28.35
+   ]
+  ]
+ },
+ "175040": {
+  "dataType": "SR Legacy",
+  "description": "Leavening agents, baking soda",
+  "nutrients": {
+   "carb": 0.0,
+   "cholesterol": 0.0,
+   "fat": 0.0,
+   "fiber": 0.0,
+   "kcal": 0.0,
+   "protein": 0.0,
+   "satFat": 0.0,
+   "sodium": 27400.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "0.5 tsp",
+    2.3
+   ],
+   [
+    "1.0 tsp",
+    4.6
+   ]
+  ]
+ },
+ "175042": {
+  "dataType": "SR Legacy",
+  "description": "Leavening agents, yeast, baker's, compressed",
+  "nutrients": {
+   "carb": 18.1,
+   "cholesterol": 0.0,
+   "fat": 1.9,
+   "fiber": 8.1,
+   "kcal": 105,
+   "protein": 8.4,
+   "satFat": 0.243,
+   "sodium": 30.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "1.0 cake (0.6 oz)",
+    17.0
+   ]
+  ]
+ },
+ "175043": {
+  "dataType": "SR Legacy",
+  "description": "Leavening agents, yeast, baker's, active dry",
+  "nutrients": {
+   "carb": 41.2,
+   "cholesterol": 0.0,
+   "fat": 7.61,
+   "fiber": 26.9,
+   "kcal": 325,
+   "protein": 40.4,
+   "satFat": 1.0,
+   "sodium": 51.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "1.0 tbsp",
+    12.0
+   ],
+   [
+    "1.0 tsp",
+    4.0
+   ],
+   [
+    "1.0 packet",
+    7.2
+   ]
+  ]
+ },
+ "175103": {
+  "dataType": "SR Legacy",
+  "description": "Beverages, water, tap, municipal",
+  "nutrients": {
+   "carb": 0.0,
+   "cholesterol": 0.0,
+   "fat": 0.0,
+   "fiber": 0.0,
+   "kcal": 0.0,
+   "protein": 0.0,
+   "satFat": 0.0,
+   "sodium": 3.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "1.0 bottle 8 fl oz",
+    237.0
+   ],
+   [
+    "3.0 ice cube (3/4 fl oz)",
+    64.0
+   ],
+   [
+    "1.0 liter",
+    1000.0
+   ],
+   [
+    "1.0 fl oz",
+    29.6
+   ]
+  ]
+ },
+ "175132": {
+  "dataType": "SR Legacy",
+  "description": "Fish, roe, mixed species, raw",
+  "nutrients": {
+   "carb": 1.5,
+   "cholesterol": 374,
+   "fat": 6.42,
+   "fiber": 0.0,
+   "kcal": 143,
+   "protein": 22.3,
+   "satFat": 1.46,
+   "sodium": 91.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "1.0 tbsp",
+    14.0
+   ],
+   [
+    "1.0 oz",
+    28.35
+   ],
+   [
+    "3.0 oz",
+    85.0
+   ],
+   [
+    "1.0 can (8 oz), solids and liquid",
+    227.0
+   ]
+  ]
+ },
+ "175167": {
+  "dataType": "SR Legacy",
+  "description": "Fish, salmon, Atlantic, farmed, raw",
+  "nutrients": {
+   "carb": 0.0,
+   "cholesterol": 55.0,
+   "fat": 13.4,
+   "fiber": 0.0,
+   "kcal": 208,
+   "protein": 20.4,
+   "satFat": 3.05,
+   "sodium": 59.0,
+   "sugar": 0.0
+  },
+  "portions": [
+   [
+    "3.0 oz",
+    85.0
+   ],
+   [
+    "0.5 fillet",
+    198.0
+   ]
+  ]
+ },
+ "175179": {
+  "dataType": "SR Legacy",
+  "description": "Crustaceans, shrimp, raw",
+  "nutrients": {
+   "carb": 0.0,
+   "cholesterol": 161,
+   "fat": 0.51,
+   "kcal": 85.0,
+   "protein": 20.1,
+   "satFat": 0.101,
+   "sodium": 119
+  },
+  "portions": [
+   [
+    "3.0 oz",
+    85.0
+   ]
+  ]
+ },
+ "175202": {
+  "dataType": "SR Legacy",
+  "description": "Beans, white, mature seeds, raw",
+  "nutrients": {
+   "carb": 60.3,
+   "cholesterol": 0.0,
+   "fat": 0.85,
+   "fiber": 15.2,
+   "kcal": 333,
+   "protein": 23.4,
+   "satFat": 0.219,
+   "sodium": 16.0,
+   "sugar": 2.11
+  },
+  "portions": [
+   [
+    "1.0 tbsp",
+    12.6
+   ],
+   [
+    "1.0 cup",
+    202.0
+   ]
+  ]
+ }
+}

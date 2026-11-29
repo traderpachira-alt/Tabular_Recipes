@@ -22,6 +22,17 @@ const techniques = check('Teknik', readData('techniques'), validateTechnique)
 const recipes = readData('recipes')
 check('Tarif', recipes, (r) => validateRecipe(r, { ingredients, techniques }))
 
+// Uyarılar: besin hesabını eksik bırakan malzemeler (hata değil)
+const { UNITS } = await import('../shared/schema.js')
+const warnings = []
+for (const i of readData('ingredients')) {
+  if (!i.nutrition) warnings.push(`${i.name}: besin değeri yok`)
+  const t = UNITS[i.defaultUnit]?.type
+  if (t === 'volume' && !i.density) warnings.push(`${i.name}: hacimle ölçülüyor ama yoğunluğu yok`)
+  if (t === 'count' && !i.unitWeights?.[i.defaultUnit] && !UNITS[i.defaultUnit].defaultGrams) warnings.push(`${i.name}: 1 ${UNITS[i.defaultUnit].label} ağırlığı yok`)
+}
+if (warnings.length) console.warn(`Uyarı (${warnings.length}):\n  ` + warnings.join('\n  '))
+
 if (errors.length) {
   console.error(errors.join('\n'))
   process.exit(1)

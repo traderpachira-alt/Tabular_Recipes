@@ -146,7 +146,7 @@ export function Layout() {
         <Outlet />
       </main>
       <footer className="mx-auto hidden max-w-6xl px-4 pb-10 pt-4 text-xs text-stone-400 md:block print:hidden">
-        Tabular Tarifler · Besin değerleri yaklaşıktır.
+        Tabular Tarifler · Besin değerleri yaklaşıktır; kaynak: <a className="underline" href="https://fdc.nal.usda.gov/" target="_blank" rel="noreferrer">USDA FoodData Central</a> (CC0).
       </footer>
       {!inEditor && <BottomNav />}
       <SuggestFallbackModal />

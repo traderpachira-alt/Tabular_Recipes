@@ -82,6 +82,8 @@ export function IngredientLineForm({
   const [amount, setAmount] = useState(amountToText(initial?.amount))
   const [unit, setUnit] = useState(initial?.unit ?? 'g')
   const [note, setNote] = useState(initial?.note ?? '')
+  const [eaten, setEaten] = useState(initial?.eatenPct !== undefined ? String(initial.eatenPct) : '')
+  const [showEaten, setShowEaten] = useState(initial?.eatenPct !== undefined)
   const [creating, setCreating] = useState<string | null>(null)
   const items = useMemo(() => ingredientItems(catalog), [catalog])
   const parsed = parseAmount(amount)
@@ -95,11 +97,20 @@ export function IngredientLineForm({
 
   const submit = () => {
     if (!ingredientId || invalid) return
-    onSubmit({ ingredientId, amount: parsed, unit, ...(note.trim() ? { note: note.trim() } : {}) })
+    const pct = Number(eaten.replace(',', '.'))
+    onSubmit({
+      ingredientId,
+      amount: parsed,
+      unit,
+      ...(note.trim() ? { note: note.trim() } : {}),
+      ...(showEaten && eaten.trim() && pct >= 0 && pct < 100 ? { eatenPct: Math.round(pct) } : {}),
+    })
     if (!initial) {
       setIngredientId(null)
       setAmount('')
       setNote('')
+      setEaten('')
+      setShowEaten(false)
     }
   }
 
@@ -138,6 +149,30 @@ export function IngredientLineForm({
         placeholder="Not (ör. oda sıcaklığında)"
         maxLength={120}
       />
+      {showEaten ? (
+        <div className={cx('col-span-2 flex items-center gap-2 text-sm', layout === 'row' && 'sm:order-last sm:col-span-5')}>
+          <span className="text-stone-600 dark:text-stone-400">Yemeğe geçen kısım</span>
+          <span className="text-stone-400">%</span>
+          <Input
+            className="w-20"
+            inputMode="numeric"
+            value={eaten}
+            onChange={(e) => setEaten(e.target.value)}
+            placeholder="15"
+            aria-label="Yemeğe geçen kısım yüzdesi"
+          />
+          <span className="flex-1 text-xs text-stone-500">Besin hesabında kullanılır (ör. kızartma yağının ~%10–15'i). Maliyet tamamı üzerinden.</span>
+          <button type="button" className="text-xs text-stone-400 hover:text-red-600" onClick={() => { setShowEaten(false); setEaten('') }}>kaldır</button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setShowEaten(true)}
+          className={cx('col-span-2 justify-self-start text-xs font-medium text-stone-500 hover:text-brand-700', layout === 'row' && 'sm:order-last sm:col-span-5')}
+        >
+          + Tamamı yenmiyor mu? (ör. kızartma yağı)
+        </button>
+      )}
       <div className={cx('col-span-2 flex justify-end gap-2', layout === 'row' && 'sm:col-span-1')}>
         {onCancel && <Button variant="ghost" onClick={onCancel}>Vazgeç</Button>}
         <Button className={!initial ? 'max-sm:flex-1' : ''} onClick={submit} disabled={!ingredientId || invalid} icon={!initial ? <Plus size={16} /> : undefined}>

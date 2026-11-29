@@ -4,12 +4,25 @@ export type TechniqueParam = 'temp' | 'duration' | 'heat'
 export type HeatLevel = 'kisik' | 'orta' | 'yuksek'
 export type ItemStatus = 'approved' | 'pending'
 
+/** 100 g başına. Enerji kcal; sodyum ve kolesterol mg; diğerleri g. */
 export interface Nutrition {
-  /** 100 g başına */
   kcal?: number
   protein?: number
   carb?: number
   fat?: number
+  fiber?: number
+  sugar?: number
+  satFat?: number
+  sodium?: number
+  cholesterol?: number
+}
+
+export interface NutritionSource {
+  /** usda-fdc: USDA FoodData Central; tahmini: kaynaksız yaklaşık değer; kullanici: öneren kişinin girdiği */
+  db: 'usda-fdc' | 'tahmini' | 'kullanici'
+  fdcId?: number
+  description?: string
+  note?: string
 }
 
 export interface Ingredient {
@@ -22,6 +35,7 @@ export interface Ingredient {
   /** adet, diş, dilim… başına gram */
   unitWeights?: Record<string, number>
   nutrition?: Nutrition
+  nutritionSource?: NutritionSource
   aliases?: string[]
   status?: ItemStatus
 }
@@ -42,6 +56,8 @@ export interface RecipeIngredient {
   amount: number | null
   unit: string
   note?: string
+  /** Yenen kısım (%). ör. kızartma yağının ~%15'i yemeğe geçer. Boşsa %100. Maliyete etki etmez. */
+  eatenPct?: number
 }
 
 /** Tek bir işlem: arşivdeki bir teknik (techniqueId) ya da serbest yazılmış işlem (label) + ayarları */
@@ -78,6 +94,8 @@ export interface Recipe {
   tags?: string[]
   prepMin?: number
   cookMin?: number
+  /** Pişmiş yemeğin toplam ağırlığı (g); verilirse "100 g yemekte" değerleri hesaplanır */
+  cookedWeightG?: number
   ingredients: RecipeIngredient[]
   steps: RecipeStep[]
   author?: string

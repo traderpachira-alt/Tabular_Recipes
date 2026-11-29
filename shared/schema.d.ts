@@ -11,6 +11,8 @@ export declare const UNITS: Record<string, UnitDef>
 export declare const INGREDIENT_CATEGORIES: string[]
 export declare const TECHNIQUE_KINDS: Record<string, { label: string }>
 export declare const TECHNIQUE_PARAMS: string[]
+export interface NutrientDef { label: string; unit: string; max: number; ri?: number; parent?: string }
+export declare const NUTRIENTS: Record<'kcal' | 'fat' | 'satFat' | 'carb' | 'sugar' | 'fiber' | 'protein' | 'sodium' | 'cholesterol', NutrientDef>
 export declare function kindGroup(kind: string | undefined | null): 'hazirlik' | 'pisirme'
 export declare const HEAT_LEVELS: Record<string, string>
 export declare const RECIPE_CATEGORIES: string[]

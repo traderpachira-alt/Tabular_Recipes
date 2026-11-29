@@ -110,6 +110,7 @@ export default function CatalogPage() {
                   {i.category} · {UNITS[i.defaultUnit]?.label}
                   {i.nutrition?.kcal !== undefined && ` · ${i.nutrition.kcal} kcal/100 g`}
                 </div>
+                <div className="mt-1"><SourceBadge ing={i} /></div>
               </div>
               {i.status === 'pending' && (
                 <div className="flex shrink-0 gap-1">
@@ -130,6 +131,7 @@ export default function CatalogPage() {
                   <th className="px-4 py-3">Varsayılan birim</th>
                   <th className="px-4 py-3 text-right">kcal / 100 g</th>
                   <th className="px-4 py-3 text-right">P / K / Y</th>
+                  <th className="px-4 py-3">Kaynak</th>
                   <th className="px-4 py-3" />
                 </tr>
               </thead>
@@ -142,10 +144,11 @@ export default function CatalogPage() {
                     </td>
                     <td className="px-4 py-2.5 text-stone-600 dark:text-stone-400">{i.category}</td>
                     <td className="px-4 py-2.5 text-stone-600 dark:text-stone-400">{UNITS[i.defaultUnit]?.label}</td>
-                    <td className="px-4 py-2.5 text-right tabular-nums">{i.nutrition?.kcal ?? '—'}</td>
+                    <td className="px-4 py-2.5 text-right tabular-nums">{i.nutrition?.kcal?.toLocaleString('tr-TR', { maximumFractionDigits: 0 }) ?? '—'}</td>
                     <td className="px-4 py-2.5 text-right tabular-nums text-stone-500">
-                      {i.nutrition ? `${i.nutrition.protein ?? 0} / ${i.nutrition.carb ?? 0} / ${i.nutrition.fat ?? 0}` : '—'}
+                      {i.nutrition ? [i.nutrition.protein, i.nutrition.carb, i.nutrition.fat].map((v) => (v ?? 0).toLocaleString('tr-TR', { maximumFractionDigits: 1 })).join(' / ') : '—'}
                     </td>
+                    <td className="px-4 py-2.5"><SourceBadge ing={i} /></td>
                     <td className="px-4 py-2.5 text-right">
                       {i.status === 'pending' && (
                         <div className="flex items-center justify-end gap-1">
@@ -193,4 +196,23 @@ export default function CatalogPage() {
       <NewIngredientDialog open={newIng} initialName={tab === 'malzeme' ? q : ''} onClose={() => setNewIng(false)} />
     </div>
   )
+}
+
+/** Besin değerinin kaynağı: USDA kaydına bağlantı, tahmini ya da kullanıcı girdisi */
+function SourceBadge({ ing }: { ing: Ingredient }) {
+  const s = ing.nutritionSource
+  if (!ing.nutrition) return <Badge tone="red">besin değeri yok</Badge>
+  if (s?.db === 'usda-fdc')
+    return (
+      <a
+        href={`https://fdc.nal.usda.gov/food-details/${s.fdcId}/nutrients`}
+        target="_blank"
+        rel="noreferrer"
+        title={`${s.description ?? ''}${s.note ? ` — ${s.note}` : ''}`}
+      >
+        <Badge tone="green">USDA{s.note ? ' ≈' : ''}</Badge>
+      </a>
+    )
+  if (s?.db === 'kullanici') return <Badge tone="blue">kullanıcı</Badge>
+  return <Badge tone="amber" className="whitespace-nowrap">tahmini</Badge>
 }
