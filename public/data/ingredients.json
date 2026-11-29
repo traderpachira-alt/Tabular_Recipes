@@ -2463,6 +2463,16 @@
     "defaultUnit": "adet",
     "unitWeights": {
       "adet": 3
+    },
+    "nutrition": {
+      "kcal": 350,
+      "fat": 3,
+      "carb": 40,
+      "fiber": 10,
+      "protein": 35
+    },
+    "nutritionSource": {
+      "db": "kullanici"
     }
   },
   {
