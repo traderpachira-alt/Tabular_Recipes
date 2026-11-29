@@ -1385,5 +1385,14 @@
     "name": "Sushi Pirinci",
     "category": "Bakliyat",
     "defaultUnit": "g"
+  },
+  {
+    "id": "yengec-surimi",
+    "name": "Yengeç Surimi",
+    "category": "Balık & Deniz Ürünleri",
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 25
+    }
   }
 ]
