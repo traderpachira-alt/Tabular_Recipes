@@ -1394,5 +1394,14 @@
     "unitWeights": {
       "adet": 25
     }
+  },
+  {
+    "id": "avokado",
+    "name": "Avokado",
+    "category": "Sebze",
+    "defaultUnit": "adet",
+    "unitWeights": {
+      "adet": 200
+    }
   }
 ]
