@@ -1379,5 +1379,11 @@
     "name": "Soda",
     "category": "Sıvı",
     "defaultUnit": "ml"
+  },
+  {
+    "id": "sushi-pirinci",
+    "name": "Sushi Pirinci",
+    "category": "Bakliyat",
+    "defaultUnit": "g"
   }
 ]
