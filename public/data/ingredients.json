@@ -1415,5 +1415,11 @@
     "name": "Nori (Yosun)",
     "category": "Balık & Deniz Ürünleri",
     "defaultUnit": "adet"
+  },
+  {
+    "id": "pirinc-sirkesi",
+    "name": "Pirinç Sirkesi",
+    "category": "Sıvı",
+    "defaultUnit": "ml"
   }
 ]
