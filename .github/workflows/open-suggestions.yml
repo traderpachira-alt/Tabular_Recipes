@@ -1,0 +1,28 @@
+name: Toplu tarif önerisi
+
+# Elle çalıştırılır: scripts/seed/ altındaki dosyadaki tarifleri Yönetim'e öneri olarak gönderir.
+# Arşive yazmaz; her tarif ayrıca onaylanmalıdır.
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'scripts/seed/ altındaki JSON dosyası'
+        required: true
+        default: 'scripts/seed/klasik-tarifler.json'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/open-suggestions.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SEED_FILE: ${{ inputs.file }}
