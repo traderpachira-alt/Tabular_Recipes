@@ -194,6 +194,17 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
             {!!recipe.cookMin && <span className="inline-flex items-center gap-1.5"><Flame size={15} /> Pişirme {formatDuration(recipe.cookMin)}</span>}
             {recipe.author && <span className="inline-flex items-center gap-1.5"><UserRound size={15} /> {recipe.author}</span>}
           </div>
+          {recipe.attribution && (
+            <p className="mt-2 text-xs text-stone-500">
+              Uyarlandığı kaynak:{' '}
+              {recipe.attribution.url ? (
+                <a href={recipe.attribution.url} target="_blank" rel="noreferrer" className="underline">{recipe.attribution.text}</a>
+              ) : (
+                recipe.attribution.text
+              )}
+              {recipe.attribution.license && <> · Lisans: {recipe.attribution.license}</>}
+            </p>
+          )}
         </div>
         <div className="flex flex-wrap gap-2 print:hidden">
           {recipe.steps.length > 0 && (

@@ -133,12 +133,15 @@ export interface Issue {
   number: number
   title: string
   body: string | null
+  state?: string
   html_url: string
   created_at: string
   user: { login: string; avatar_url: string }
   labels: { name: string }[]
   pull_request?: unknown
 }
+
+export const getIssue = (n: number, token?: string | null) => gh<Issue>(`/repos/${REPO}/issues/${n}`, token)
 
 export async function listSuggestionIssues(token?: string | null): Promise<Issue[]> {
   const list = await gh<Issue[]>(`/repos/${REPO}/issues?state=open&per_page=100`, token)

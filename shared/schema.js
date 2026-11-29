@@ -250,6 +250,14 @@ export function validateRecipe(r, catalog) {
     e.push('Etiketler en fazla 20 adet ve 40 karakter olmalı')
   if (!optNum(r.prepMin, 0, 10000) || !optNum(r.cookMin, 0, 10000)) e.push('Süreler 0–10000 dk olmalı')
   if (!optNum(r.cookedWeightG, 1, 100000)) e.push('Pişmiş ağırlık 1–100000 g olmalı')
+  if (r.attribution !== undefined) {
+    const a = r.attribution
+    if (!isObj(a) || !isStr(a.text, 300)) e.push('Kaynak bilgisi (attribution.text) gerekli, en fazla 300 karakter')
+    else {
+      if (a.url !== undefined && !(typeof a.url === 'string' && /^https:\/\/[^\s]{3,500}$/.test(a.url))) e.push('Kaynak bağlantısı https:// ile başlamalı')
+      if (!optStr(a.license, 60)) e.push('Lisans adı en fazla 60 karakter')
+    }
+  }
   if (!Array.isArray(r.ingredients) || r.ingredients.length === 0) e.push('En az bir malzeme gerekli')
   if (!Array.isArray(r.steps)) e.push('steps dizi olmalı')
   if (e.length) return e

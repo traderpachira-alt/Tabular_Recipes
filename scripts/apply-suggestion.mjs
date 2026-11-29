@@ -15,7 +15,7 @@ const done = (ok, message) => {
 const pick = (obj, keys) => Object.fromEntries(keys.filter((k) => obj[k] !== undefined).map((k) => [k, obj[k]]))
 const ING_KEYS = ['id', 'name', 'category', 'defaultUnit', 'density', 'unitWeights', 'nutrition', 'nutritionSource', 'aliases']
 const TECH_KEYS = ['id', 'name', 'kind', 'params', 'description']
-const RECIPE_KEYS = ['id', 'title', 'description', 'servings', 'category', 'cuisine', 'region', 'tags', 'prepMin', 'cookMin', 'ingredients', 'steps', 'createdAt', 'updatedAt']
+const RECIPE_KEYS = ['id', 'title', 'description', 'servings', 'category', 'cuisine', 'region', 'tags', 'prepMin', 'cookMin', 'cookedWeightG', 'attribution', 'ingredients', 'steps', 'createdAt', 'updatedAt']
 
 /** Yeni kaydı listeye ekler. Aynı adda kayıt varsa onun id'sini döner (eklemeden). */
 function addItem(list, raw, keys, validate, label) {
@@ -93,8 +93,17 @@ async function main() {
     if (owner && owner !== issue.user.login) throw new Error(`Gist sahibi (${owner}) ile öneren kişi (${issue.user.login}) farklı.`)
     if (raw.updatedAt !== payload.updatedAt)
       throw new Error('Tarif, öneri gönderildikten sonra değiştirilmiş. Lütfen güncel hâliyle yeniden önerin.')
+    publishRecipe(raw, { author: issue.user.login, source: { gistId: payload.gistId, issue: issue.number } })
+  }
 
-    // Tarifte kullanılan, henüz onaylanmamış kişisel kayıtlar da tarifle birlikte onaylanır.
+  if (payload.type === 'recipe-inline') {
+    // Tarifin kendisi issue içinde (ör. hazırlanmış galeri tarifleri); yazar bilgisi tarifte verilir
+    const raw = payload.recipe
+    publishRecipe(raw, { author: typeof raw?.author === 'string' && raw.author.trim() ? raw.author.trim().slice(0, 60) : issue.user.login, source: { issue: issue.number } })
+  }
+
+  function publishRecipe(raw, { author, source }) {
+    // Tarifte kullanılan, henüz arşivde olmayan kayıtlar da tarifle birlikte onaylanır (aynı onay şartlarıyla).
     const ingMap = new Map()
     const techMap = new Map()
     const added = []
@@ -117,8 +126,8 @@ async function main() {
       ...(s.techniqueId !== undefined ? { techniqueId: mapT(s.techniqueId) } : {}),
       ...(Array.isArray(s.then) ? { then: s.then.map((a) => (a?.techniqueId !== undefined ? { ...a, techniqueId: mapT(a.techniqueId) } : a)) } : {}),
     }))
-    recipe.author = issue.user.login
-    recipe.source = { gistId: payload.gistId, issue: issue.number }
+    recipe.author = author
+    recipe.source = source
 
     const catalog = { ingredients: new Set(ingredients.map((i) => i.id)), techniques: new Set(techniques.map((t) => t.id)) }
     const errs = validateRecipe(recipe, catalog)

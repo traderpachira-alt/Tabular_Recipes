@@ -94,6 +94,8 @@ export interface Recipe {
   tags?: string[]
   prepMin?: number
   cookMin?: number
+  /** Uyarlandığı kaynak ve lisans, ör. { text: "Wikibooks Cookbook katkıcıları", url, license: "CC BY-SA 4.0" } */
+  attribution?: { text: string; url?: string; license?: string }
   /** Pişmiş yemeğin toplam ağırlığı (g); verilirse "100 g yemekte" değerleri hesaplanır */
   cookedWeightG?: number
   ingredients: RecipeIngredient[]

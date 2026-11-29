@@ -5,14 +5,16 @@ export const SUGGESTION_MARKER = '<!-- tabular-recipes:suggestion v1 -->'
 export const APPROVE_LABEL = 'onaylandı'
 export const TITLE_PREFIX = '[Öneri]'
 
-const TYPE_LABELS = { ingredient: 'Malzeme', 'ingredient-edit': 'Malzeme düzeltme', technique: 'Teknik', recipe: 'Tarif' }
+const TYPE_LABELS = { ingredient: 'Malzeme', 'ingredient-edit': 'Malzeme düzeltme', technique: 'Teknik', recipe: 'Tarif', 'recipe-inline': 'Tarif' }
 
 /** @param {{type:'ingredient'|'technique', item:any} | {type:'recipe', gistId:string, recipeId:string, updatedAt:string, title:string}} payload */
 export function buildIssue(payload) {
-  const name = payload.type === 'recipe' ? payload.title : payload.item.name
+  const name = payload.type === 'recipe' ? payload.title : payload.type === 'recipe-inline' ? payload.recipe.title : payload.item.name
   const title = `${TITLE_PREFIX} ${TYPE_LABELS[payload.type]}: ${name}`
   const intro =
-    payload.type === 'recipe'
+    payload.type === 'recipe-inline'
+      ? `Galeride yayınlanması için hazırlanmış tarif önerisi${payload.recipe.attribution ? ` (kaynak: ${payload.recipe.attribution.text})` : ''}. Yönetim sayfasından önizleyip düzenleyebilir ve onaylayabilirsiniz.`
+      : payload.type === 'recipe'
       ? `Galeride yayınlanması için tarif önerisi. Tarif, öneren kişinin Gist'inden okunur: https://gist.github.com/${payload.gistId}`
       : payload.type === 'ingredient-edit'
         ? `Ortak arşivdeki "${payload.item.id}" malzemesinin bilgilerini güncelleme önerisi.`
@@ -41,6 +43,7 @@ export function parseIssueBody(body) {
     if (!p || typeof p !== 'object') return null
     if ((p.type === 'ingredient' || p.type === 'ingredient-edit' || p.type === 'technique') && p.item && typeof p.item === 'object') return p
     if (p.type === 'recipe' && /^[0-9a-f]{20,40}$/i.test(p.gistId ?? '') && typeof p.recipeId === 'string') return p
+    if (p.type === 'recipe-inline' && p.recipe && typeof p.recipe === 'object' && typeof p.recipe.title === 'string') return p
     return null
   } catch {
     return null

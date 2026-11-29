@@ -24,7 +24,7 @@ import { actionName, lineQuantity, nodeSummary, stepDetails, ingredientName } fr
 import type { Catalog, Recipe } from '../lib/types'
 import { IngredientLineForm, StepForm } from '../components/EditorForms'
 import { KindLegend, TabularView } from '../components/TabularView'
-import { Badge, Button, Card, EmptyState, Field, Input, NumberStepper, Segmented, Select, Textarea, cx } from '../components/ui'
+import { Badge, Button, Card, EmptyState, Field, Input, NumberStepper, Segmented, Select, Spinner, Textarea, cx } from '../components/ui'
 
 const DRAFT_KEY = 'tabular-recipes:draft'
 
@@ -44,18 +44,29 @@ function loadDraft(): Recipe | null {
 
 type Mode = 'sihirbaz' | 'tablo'
 
-export default function EditorPage() {
+/** Editör, kişisel tarif yerine dışarıdan gelen bir tarifi (ör. yönetimdeki tarif önerisi) düzenlerken */
+export interface ExternalEdit {
+  recipe: Recipe
+  title: string
+  saveLabel: string
+  onSave: (r: Recipe) => Promise<void>
+}
+
+export default function EditorPage({ external }: { external?: ExternalEdit } = {}) {
   const { id } = useParams()
   const navigate = useNavigate()
-  const existing = useUser((s) => (id ? s.recipes[id] : undefined))
+  const personal = useUser((s) => (id ? s.recipes[id] : undefined))
+  const existing = external?.recipe ?? personal
   const saveRecipe = useUser((s) => s.saveRecipe)
+  const customIngredients = useUser((s) => s.customIngredients)
+  const [saving, setSaving] = useState(false)
   const [draft, setDraft] = useState<Recipe>(() => existing ?? loadDraft() ?? emptyRecipe())
   const [mode, setMode] = useState<Mode>(() => (existing ? 'tablo' : 'sihirbaz'))
   const catalog = useCatalog(draft)
 
   useEffect(() => {
-    if (!id) localStorage.setItem(DRAFT_KEY, JSON.stringify(draft))
-  }, [draft, id])
+    if (!id && !external) localStorage.setItem(DRAFT_KEY, JSON.stringify(draft))
+  }, [draft, id, external])
 
   const errors = useMemo(() => {
     const sets = { ingredients: new Set(catalog.ingredients.keys()), techniques: new Set(catalog.techniques.keys()) }
@@ -63,11 +74,24 @@ export default function EditorPage() {
   }, [draft, catalog])
   const complete = isComplete(draft)
 
-  if (id && !existing)
+  if (id && !existing && !external)
     return <EmptyState icon={<ClipboardList />} title="Tarif bulunamadı">Bu tarif senin tariflerin arasında yok.</EmptyState>
 
-  const save = () => {
+  const save = async () => {
     if (errors.length) return toast('error', errors[0])
+    if (external) {
+      // Öneriyle gelen ve bu düzenlemede eklenen yeni malzemeler tarifle birlikte taşınır
+      const used = new Set(draft.ingredients.map((l) => l.ingredientId))
+      const customs = new Map([...(external.recipe.customIngredients ?? []), ...customIngredients].map((i) => [i.id, i]))
+      const embedded = [...customs.values()].filter((i) => used.has(i.id)).map(({ status: _s, ...i }) => i)
+      setSaving(true)
+      try {
+        await external.onSave({ ...draft, updatedAt: new Date().toISOString(), customIngredients: embedded.length ? embedded : undefined })
+      } finally {
+        setSaving(false)
+      }
+      return
+    }
     const rid = draft.id || `${slugify(draft.title) || 'tarif'}-${Math.random().toString(36).slice(2, 6)}`
     const saved = saveRecipe({ ...draft, id: rid })
     if (!id) localStorage.removeItem(DRAFT_KEY)
@@ -85,7 +109,7 @@ export default function EditorPage() {
     <div className="pb-28">
       <div className="mb-5 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{id ? 'Tarifi düzenle' : 'Yeni tarif'}</h1>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{external ? external.title : id ? 'Tarifi düzenle' : 'Yeni tarif'}</h1>
           <p className="mt-1 text-stone-500">
             {mode === 'sihirbaz'
               ? 'Tarifini alıştığın gibi, adım adım gir; tablo kendiliğinden oluşsun.'
@@ -126,15 +150,15 @@ export default function EditorPage() {
               </span>
             )}
           </div>
-          {!id && (
+          {!id && !external && (
             <span className="hidden sm:block">
               <Button variant="ghost" onClick={reset} icon={<Trash2 size={16} />}>
                 Taslağı sil
               </Button>
             </span>
           )}
-          <Button onClick={save} disabled={errors.length > 0} icon={<Save size={16} />}>
-            Kaydet
+          <Button onClick={save} disabled={errors.length > 0 || saving} icon={saving ? <Spinner /> : <Save size={16} />}>
+            {external?.saveLabel ?? 'Kaydet'}
           </Button>
         </div>
       </div>

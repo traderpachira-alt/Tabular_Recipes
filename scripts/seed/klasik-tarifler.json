@@ -1,0 +1,3369 @@
+[
+  {
+    "servings": 6,
+    "cuisine": "turk",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "mercimek-koftesi",
+    "title": "Mercimek Köftesi",
+    "category": "Salata & Meze",
+    "tags": [
+      "vejetaryen",
+      "misafir",
+      "soğuk"
+    ],
+    "prepMin": 20,
+    "cookMin": 20,
+    "description": "Kırmızı mercimek ve ince bulgurla, bol yeşillikli; marul yaprağıyla servis edilir.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "kirmizi-mercimek",
+        "amount": 1,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "sicak-su",
+        "amount": 3,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "bulgur",
+        "amount": 1,
+        "unit": "su-bardagi",
+        "note": "köftelik ince bulgur"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "zeytinyagi",
+        "amount": 1,
+        "unit": "cay-bardagi"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "domates-salcasi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "biber-salcasi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "kimyon",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "pul-biber",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i10",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i11",
+        "ingredientId": "taze-sogan",
+        "amount": 4,
+        "unit": "adet"
+      },
+      {
+        "id": "i12",
+        "ingredientId": "maydanoz",
+        "amount": 1,
+        "unit": "demet"
+      },
+      {
+        "id": "i13",
+        "ingredientId": "limon-suyu",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1"
+        ],
+        "techniqueId": "yika"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1",
+          "i2"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 15,
+        "note": "suyunu çekene kadar"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "s2",
+          "i3"
+        ],
+        "techniqueId": "ekle-ve-karistir",
+        "then": [
+          {
+            "techniqueId": "dinlendir",
+            "durationMin": 15,
+            "note": "kapağı kapalı"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "i5"
+        ],
+        "techniqueId": "ince-dogra"
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "i4",
+          "s4"
+        ],
+        "techniqueId": "kavur",
+        "heat": "orta",
+        "durationMin": 5
+      },
+      {
+        "id": "s6",
+        "inputs": [
+          "s5",
+          "i6",
+          "i7"
+        ],
+        "techniqueId": "ekle-ve-karistir"
+      },
+      {
+        "id": "s7",
+        "inputs": [
+          "i11",
+          "i12"
+        ],
+        "techniqueId": "ince-dogra"
+      },
+      {
+        "id": "s8",
+        "inputs": [
+          "s3",
+          "s6",
+          "s7",
+          "i8",
+          "i9",
+          "i10",
+          "i13"
+        ],
+        "techniqueId": "yogur",
+        "durationMin": 5
+      },
+      {
+        "id": "s9",
+        "inputs": [
+          "s8"
+        ],
+        "techniqueId": "sekil-ver",
+        "note": "avuç içinde sıkarak"
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "cuisine": "turk",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "ezogelin-corbasi",
+    "title": "Ezogelin Çorbası",
+    "category": "Çorba",
+    "tags": [
+      "klasik",
+      "vejetaryen",
+      "kış"
+    ],
+    "prepMin": 10,
+    "cookMin": 40,
+    "description": "Mercimek, bulgur ve pirinçle; naneli tereyağı gezdirilerek servis edilir.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "kirmizi-mercimek",
+        "amount": 1,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "bulgur",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "pirinc",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "tereyagi",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "domates-salcasi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "biber-salcasi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "sicak-su",
+        "amount": 7,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i10",
+        "ingredientId": "tereyagi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i11",
+        "ingredientId": "kuru-nane",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i12",
+        "ingredientId": "pul-biber",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2",
+          "i3"
+        ],
+        "techniqueId": "yika"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i4"
+        ],
+        "techniqueId": "ince-dogra"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i5",
+          "s2"
+        ],
+        "techniqueId": "kavur",
+        "heat": "orta",
+        "durationMin": 4
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s3",
+          "i6",
+          "i7"
+        ],
+        "techniqueId": "ekle-ve-karistir"
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "s4",
+          "s1",
+          "i8"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 35,
+        "note": "ara ara karıştırarak"
+      },
+      {
+        "id": "s6",
+        "inputs": [
+          "s5",
+          "i9"
+        ],
+        "techniqueId": "ekle-ve-karistir"
+      },
+      {
+        "id": "s7",
+        "inputs": [
+          "i10",
+          "i11",
+          "i12"
+        ],
+        "techniqueId": "erit",
+        "heat": "kisik",
+        "durationMin": 1,
+        "note": "nane ve pul biberi kızdır"
+      },
+      {
+        "id": "s8",
+        "inputs": [
+          "s6",
+          "s7"
+        ],
+        "techniqueId": "uzerine-gezdir"
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "cuisine": "turk",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "karniyarik",
+    "title": "Karnıyarık",
+    "category": "Ana Yemek",
+    "tags": [
+      "klasik",
+      "fırın"
+    ],
+    "prepMin": 25,
+    "cookMin": 45,
+    "description": "Kızartılmış patlıcanların içi kıymalı harçla doldurulup fırında pişirilir.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "patlican",
+        "amount": 4,
+        "unit": "adet"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "aycicek-yagi",
+        "amount": 1,
+        "unit": "su-bardagi",
+        "note": "kızartmalık",
+        "eatenPct": 25
+      },
+      {
+        "id": "i3",
+        "ingredientId": "dana-kiyma",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "sarimsak",
+        "amount": 2,
+        "unit": "dis"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "sivri-biber",
+        "amount": 4,
+        "unit": "adet"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "domates",
+        "amount": 2,
+        "unit": "adet"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "domates-salcasi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i10",
+        "ingredientId": "karabiber",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i11",
+        "ingredientId": "sicak-su",
+        "amount": 1,
+        "unit": "su-bardagi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1"
+        ],
+        "techniqueId": "soy",
+        "note": "alacalı"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1",
+          "i2"
+        ],
+        "techniqueId": "derin-yagda-kizart",
+        "tempC": 170,
+        "durationMin": 8,
+        "note": "her yüzü kızarana kadar"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i4",
+          "i5"
+        ],
+        "techniqueId": "ince-dogra"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "i3",
+          "s3"
+        ],
+        "techniqueId": "kavur",
+        "heat": "orta",
+        "durationMin": 8
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "i7"
+        ],
+        "techniqueId": "kup-dogra"
+      },
+      {
+        "id": "s6",
+        "inputs": [
+          "s4",
+          "s5",
+          "i9",
+          "i10"
+        ],
+        "techniqueId": "ekle-ve-karistir",
+        "then": [
+          {
+            "techniqueId": "kisik-ateste-pisir",
+            "durationMin": 5
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "inputs": [
+          "s2",
+          "s6"
+        ],
+        "techniqueId": "doldur",
+        "note": "patlıcanları ortadan yarıp harcı doldur"
+      },
+      {
+        "id": "s8",
+        "inputs": [
+          "i6"
+        ],
+        "techniqueId": "dogra",
+        "note": "uzunlamasına"
+      },
+      {
+        "id": "s9",
+        "inputs": [
+          "i8",
+          "i11"
+        ],
+        "techniqueId": "karistir",
+        "note": "salçalı su"
+      },
+      {
+        "id": "s10",
+        "inputs": [
+          "s7",
+          "s8",
+          "s9"
+        ],
+        "techniqueId": "firinda-pisir",
+        "tempC": 180,
+        "durationMin": 30,
+        "note": "biberleri üstüne diz, salçalı suyu gezdir"
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "cuisine": "turk",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "imam-bayildi",
+    "title": "İmam Bayıldı",
+    "category": "Zeytinyağlı",
+    "tags": [
+      "vejetaryen",
+      "zeytinyağlı",
+      "yaz"
+    ],
+    "prepMin": 25,
+    "cookMin": 40,
+    "description": "Zeytinyağında yumuşatılan patlıcanlar bol soğanlı, domatesli harçla pişirilir; ılık ya da soğuk yenir.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "patlican",
+        "amount": 4,
+        "unit": "adet"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "zeytinyagi",
+        "amount": 1,
+        "unit": "cay-bardagi",
+        "note": "patlıcanlar için",
+        "eatenPct": 40
+      },
+      {
+        "id": "i3",
+        "ingredientId": "zeytinyagi",
+        "amount": 0.5,
+        "unit": "cay-bardagi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "sogan",
+        "amount": 3,
+        "unit": "adet"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "sarimsak",
+        "amount": 6,
+        "unit": "dis"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "domates",
+        "amount": 3,
+        "unit": "adet"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "maydanoz",
+        "amount": 0.5,
+        "unit": "demet"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "toz-seker",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i10",
+        "ingredientId": "sicak-su",
+        "amount": 1,
+        "unit": "su-bardagi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1"
+        ],
+        "techniqueId": "soy",
+        "note": "alacalı"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1",
+          "i2"
+        ],
+        "techniqueId": "tavada-pisir",
+        "heat": "orta",
+        "durationMin": 10,
+        "note": "her yanı yumuşayana kadar"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i4"
+        ],
+        "techniqueId": "julyen-dogra"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "i5"
+        ],
+        "techniqueId": "dilimle"
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "i3",
+          "s3",
+          "s4"
+        ],
+        "techniqueId": "sotele",
+        "heat": "orta",
+        "durationMin": 8
+      },
+      {
+        "id": "s6",
+        "inputs": [
+          "i6"
+        ],
+        "techniqueId": "kup-dogra"
+      },
+      {
+        "id": "s7",
+        "inputs": [
+          "i7"
+        ],
+        "techniqueId": "ince-dogra"
+      },
+      {
+        "id": "s8",
+        "inputs": [
+          "s5",
+          "s6",
+          "s7",
+          "i8",
+          "i9"
+        ],
+        "techniqueId": "ekle-ve-karistir"
+      },
+      {
+        "id": "s9",
+        "inputs": [
+          "s2",
+          "s8"
+        ],
+        "techniqueId": "doldur",
+        "note": "patlıcanları yarıp harçla doldur"
+      },
+      {
+        "id": "s10",
+        "inputs": [
+          "s9",
+          "i10"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 30,
+        "then": [
+          {
+            "techniqueId": "sogut",
+            "note": "ılık ya da soğuk servis"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "cuisine": "turk",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "kuru-fasulye-tencere",
+    "title": "Kuru Fasulye",
+    "category": "Ana Yemek",
+    "tags": [
+      "klasik",
+      "bakliyat",
+      "kış"
+    ],
+    "prepMin": 15,
+    "cookMin": 80,
+    "description": "Bir gece ıslatılmış fasulye, tereyağı ve salçayla kısık ateşte ağır ağır pişer.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "kuru-fasulye",
+        "amount": 2,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "su",
+        "amount": 6,
+        "unit": "su-bardagi",
+        "note": "ıslatma suyu"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "tereyagi",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "domates-salcasi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "biber-salcasi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "sicak-su",
+        "amount": 5,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "pul-biber",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2"
+        ],
+        "techniqueId": "islat",
+        "durationMin": 720,
+        "note": "bir gece"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1"
+        ],
+        "techniqueId": "hasla",
+        "durationMin": 20,
+        "then": [
+          {
+            "techniqueId": "suz"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i3"
+        ],
+        "techniqueId": "ince-dogra"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "i4",
+          "s3"
+        ],
+        "techniqueId": "kavur",
+        "heat": "orta",
+        "durationMin": 5
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "s4",
+          "i5",
+          "i6"
+        ],
+        "techniqueId": "ekle-ve-karistir"
+      },
+      {
+        "id": "s6",
+        "inputs": [
+          "s5",
+          "s2",
+          "i7"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 60
+      },
+      {
+        "id": "s7",
+        "inputs": [
+          "s6",
+          "i8",
+          "i9"
+        ],
+        "techniqueId": "ekle-ve-karistir",
+        "then": [
+          {
+            "techniqueId": "dinlendir",
+            "durationMin": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "cuisine": "turk",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "tavuk-sote",
+    "title": "Tavuk Sote",
+    "category": "Ana Yemek",
+    "tags": [
+      "pratik",
+      "tavuk"
+    ],
+    "prepMin": 15,
+    "cookMin": 25,
+    "description": "Kuşbaşı tavuk göğsü, biber ve domatesle yüksek ateşte sotelenir.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "tavuk-gogsu",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "zeytinyagi",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "tereyagi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "sarimsak",
+        "amount": 2,
+        "unit": "dis"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "kapya-biber",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "sivri-biber",
+        "amount": 3,
+        "unit": "adet"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "domates",
+        "amount": 2,
+        "unit": "adet"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "domates-salcasi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i10",
+        "ingredientId": "kekik",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i11",
+        "ingredientId": "karabiber",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i12",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1"
+        ],
+        "techniqueId": "kup-dogra",
+        "note": "kuşbaşı"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1",
+          "i2",
+          "i3"
+        ],
+        "techniqueId": "sotele",
+        "heat": "yuksek",
+        "durationMin": 8,
+        "note": "suyunu salıp çekene kadar"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i4",
+          "i5"
+        ],
+        "techniqueId": "dogra"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "i6",
+          "i7"
+        ],
+        "techniqueId": "dogra"
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "i8"
+        ],
+        "techniqueId": "kup-dogra"
+      },
+      {
+        "id": "s6",
+        "inputs": [
+          "s2",
+          "s3",
+          "s4"
+        ],
+        "techniqueId": "sotele",
+        "heat": "orta",
+        "durationMin": 5
+      },
+      {
+        "id": "s7",
+        "inputs": [
+          "s6",
+          "s5",
+          "i9"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 10
+      },
+      {
+        "id": "s8",
+        "inputs": [
+          "s7",
+          "i10",
+          "i11",
+          "i12"
+        ],
+        "techniqueId": "ekle-ve-karistir"
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "cuisine": "turk",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "tereyagli-pirinc-pilavi",
+    "title": "Tereyağlı Pirinç Pilavı",
+    "category": "Ana Yemek",
+    "tags": [
+      "klasik",
+      "pilav"
+    ],
+    "prepMin": 35,
+    "cookMin": 30,
+    "description": "Islatılıp yıkanan pirinç tereyağında kavrulur, et suyuyla pişip demlenir; tane tane olur.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "pirinc",
+        "amount": 2,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "sicak-su",
+        "amount": 4,
+        "unit": "su-bardagi",
+        "note": "ıslatma suyu"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "tereyagi",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "et-suyu",
+        "amount": 3,
+        "unit": "su-bardagi",
+        "note": "sıcak"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2"
+        ],
+        "techniqueId": "islat",
+        "durationMin": 30,
+        "note": "ılık tuzlu suda"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1"
+        ],
+        "techniqueId": "yika",
+        "note": "suyu berraklaşana kadar",
+        "then": [
+          {
+            "techniqueId": "suz"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i3",
+          "s2"
+        ],
+        "techniqueId": "kavur",
+        "heat": "orta",
+        "durationMin": 5,
+        "note": "taneler şeffaflaşana kadar"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s3",
+          "i4",
+          "i5"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 15,
+        "note": "kapak kapalı, suyunu çekene kadar"
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "s4"
+        ],
+        "techniqueId": "demle",
+        "durationMin": 15,
+        "note": "kapağın altına kâğıt havlu koy"
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "cuisine": "turk",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "bulgur-pilavi",
+    "title": "Bulgur Pilavı",
+    "category": "Ana Yemek",
+    "tags": [
+      "klasik",
+      "pilav",
+      "vejetaryen"
+    ],
+    "prepMin": 10,
+    "cookMin": 30,
+    "description": "Domatesli, biberli, salçalı pilavlık bulgur.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "bulgur",
+        "amount": 2,
+        "unit": "su-bardagi",
+        "note": "pilavlık"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "sivri-biber",
+        "amount": 2,
+        "unit": "adet"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "domates",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "tereyagi",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "domates-salcasi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "et-suyu",
+        "amount": 3,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "karabiber",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i2",
+          "i3"
+        ],
+        "techniqueId": "ince-dogra"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i5",
+          "s1"
+        ],
+        "techniqueId": "kavur",
+        "heat": "orta",
+        "durationMin": 4
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i4"
+        ],
+        "techniqueId": "rendele"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s2",
+          "s3",
+          "i6"
+        ],
+        "techniqueId": "ekle-ve-karistir"
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "s4",
+          "i1"
+        ],
+        "techniqueId": "kavur",
+        "durationMin": 2
+      },
+      {
+        "id": "s6",
+        "inputs": [
+          "s5",
+          "i7",
+          "i8",
+          "i9"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 15
+      },
+      {
+        "id": "s7",
+        "inputs": [
+          "s6"
+        ],
+        "techniqueId": "demle",
+        "durationMin": 10
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "cuisine": "turk",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "zeytinyagli-taze-fasulye",
+    "title": "Zeytinyağlı Taze Fasulye",
+    "category": "Zeytinyağlı",
+    "tags": [
+      "vejetaryen",
+      "zeytinyağlı",
+      "yaz"
+    ],
+    "prepMin": 20,
+    "cookMin": 45,
+    "description": "Domates ve soğanla kendi suyunda pişen, soğuk servis edilen taze fasulye.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "taze-fasulye",
+        "amount": 750,
+        "unit": "g"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "sogan",
+        "amount": 2,
+        "unit": "adet"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "domates",
+        "amount": 3,
+        "unit": "adet"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "zeytinyagi",
+        "amount": 0.5,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "toz-seker",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "sicak-su",
+        "amount": 1,
+        "unit": "su-bardagi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1"
+        ],
+        "techniqueId": "ayikla",
+        "note": "uçlarını ve kılçıklarını al",
+        "then": [
+          {
+            "techniqueId": "dogra",
+            "note": "ortadan ikiye"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i2"
+        ],
+        "techniqueId": "dilimle",
+        "note": "yarım ay"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i4",
+          "s2"
+        ],
+        "techniqueId": "kavur",
+        "heat": "orta",
+        "durationMin": 5
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "i3"
+        ],
+        "techniqueId": "rendele"
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "s3",
+          "s1",
+          "s4",
+          "i5",
+          "i6",
+          "i7"
+        ],
+        "techniqueId": "ekle-ve-karistir"
+      },
+      {
+        "id": "s6",
+        "inputs": [
+          "s5"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 40,
+        "then": [
+          {
+            "techniqueId": "sogut",
+            "note": "soğuk servis"
+          }
+        ]
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "taze-fasulye",
+        "name": "Taze fasulye",
+        "category": "Sebze",
+        "defaultUnit": "g",
+        "nutrition": {
+          "kcal": 31,
+          "protein": 1.83,
+          "carb": 6.97,
+          "fat": 0.22,
+          "fiber": 2.7,
+          "sugar": 3.26,
+          "satFat": 0.05,
+          "sodium": 6,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 169961,
+          "description": "Beans, snap, green, raw"
+        }
+      }
+    ]
+  },
+  {
+    "servings": 6,
+    "cuisine": "turk",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "sutlac",
+    "title": "Sütlaç",
+    "category": "Tatlı",
+    "tags": [
+      "klasik",
+      "sütlü tatlı"
+    ],
+    "prepMin": 10,
+    "cookMin": 40,
+    "description": "Ocakta pişen, tarçınla servis edilen klasik pirinçli muhallebi.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "pirinc",
+        "amount": 0.5,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "su",
+        "amount": 2,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "sut",
+        "amount": 1,
+        "unit": "l"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "toz-seker",
+        "amount": 1,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "misir-nisastasi",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "sut",
+        "amount": 0.5,
+        "unit": "su-bardagi",
+        "note": "nişasta için soğuk"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "vanilin",
+        "amount": 1,
+        "unit": "paket"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "tarcin",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1"
+        ],
+        "techniqueId": "yika"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1",
+          "i2"
+        ],
+        "techniqueId": "hasla",
+        "durationMin": 15,
+        "note": "suyunu çekene kadar"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "s2",
+          "i3"
+        ],
+        "techniqueId": "kaynat",
+        "durationMin": 10
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "i5",
+          "i6"
+        ],
+        "techniqueId": "karistir",
+        "note": "topaksız"
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "s3",
+          "s4",
+          "i4"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 10,
+        "note": "sürekli karıştırarak koyulaşana kadar"
+      },
+      {
+        "id": "s6",
+        "inputs": [
+          "s5",
+          "i7"
+        ],
+        "techniqueId": "ekle-ve-karistir"
+      },
+      {
+        "id": "s7",
+        "inputs": [
+          "s6"
+        ],
+        "techniqueId": "kaliba-dok",
+        "note": "kâselere paylaştır",
+        "then": [
+          {
+            "techniqueId": "sogut",
+            "durationMin": 30
+          },
+          {
+            "techniqueId": "buzdolabinda-beklet",
+            "durationMin": 120
+          }
+        ]
+      },
+      {
+        "id": "s8",
+        "inputs": [
+          "s7",
+          "i8"
+        ],
+        "techniqueId": "uzerine-serp"
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "cuisine": "turk",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "coban-salatasi",
+    "title": "Çoban Salatası",
+    "category": "Salata & Meze",
+    "tags": [
+      "yaz",
+      "vejetaryen",
+      "pratik"
+    ],
+    "prepMin": 15,
+    "cookMin": 0,
+    "description": "Domates, salatalık, biber ve soğan; zeytinyağı ve limonla.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "domates",
+        "amount": 3,
+        "unit": "adet"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "salatalik",
+        "amount": 2,
+        "unit": "adet"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "sivri-biber",
+        "amount": 3,
+        "unit": "adet"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "maydanoz",
+        "amount": 0.5,
+        "unit": "demet"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "zeytinyagi",
+        "amount": 3,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "limon-suyu",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2",
+          "i3"
+        ],
+        "techniqueId": "kup-dogra"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i4",
+          "i5"
+        ],
+        "techniqueId": "ince-dogra"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i6",
+          "i7",
+          "i8"
+        ],
+        "techniqueId": "karistir",
+        "note": "sos"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "techniqueId": "karistir",
+        "note": "servisten hemen önce"
+      }
+    ]
+  },
+  {
+    "servings": 6,
+    "cuisine": "turk",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "kisir",
+    "title": "Kısır",
+    "category": "Salata & Meze",
+    "tags": [
+      "vejetaryen",
+      "çay saati"
+    ],
+    "prepMin": 30,
+    "cookMin": 0,
+    "description": "İnce bulgur, salça, nar ekşisi ve bol yeşillikle.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "bulgur",
+        "amount": 2,
+        "unit": "su-bardagi",
+        "note": "köftelik ince bulgur"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "sicak-su",
+        "amount": 1.5,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "domates-salcasi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "biber-salcasi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "zeytinyagi",
+        "amount": 1,
+        "unit": "cay-bardagi"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "taze-sogan",
+        "amount": 5,
+        "unit": "adet"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "maydanoz",
+        "amount": 1,
+        "unit": "demet"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "taze-nane",
+        "amount": 0.5,
+        "unit": "demet"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "nar-eksisi",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i10",
+        "ingredientId": "limon-suyu",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i11",
+        "ingredientId": "pul-biber",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i12",
+        "ingredientId": "kimyon",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i13",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2"
+        ],
+        "techniqueId": "islat",
+        "durationMin": 20,
+        "note": "üstünü kapatıp beklet"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1",
+          "i3",
+          "i4",
+          "i5"
+        ],
+        "techniqueId": "yogur",
+        "durationMin": 5
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i6",
+          "i7",
+          "i8"
+        ],
+        "techniqueId": "ince-dogra"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s2",
+          "s3",
+          "i9",
+          "i10",
+          "i11",
+          "i12",
+          "i13"
+        ],
+        "techniqueId": "karistir"
+      }
+    ]
+  },
+  {
+    "servings": 6,
+    "cuisine": "ortadogu",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "humus",
+    "title": "Humus",
+    "category": "Salata & Meze",
+    "tags": [
+      "vejetaryen",
+      "meze"
+    ],
+    "prepMin": 15,
+    "cookMin": 60,
+    "description": "Haşlanmış nohut, tahin, limon ve sarımsakla pürüzsüz ezme.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "nohut",
+        "amount": 1,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "su",
+        "amount": 4,
+        "unit": "su-bardagi",
+        "note": "ıslatma suyu"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "tahin",
+        "amount": 4,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "limon-suyu",
+        "amount": 3,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "sarimsak",
+        "amount": 2,
+        "unit": "dis"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "kimyon",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "su",
+        "amount": 4,
+        "unit": "yemek-kasigi",
+        "note": "buzlu"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "zeytinyagi",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i10",
+        "ingredientId": "toz-kirmizi-biber",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2"
+        ],
+        "techniqueId": "islat",
+        "durationMin": 720,
+        "note": "bir gece"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1"
+        ],
+        "techniqueId": "hasla",
+        "durationMin": 60,
+        "note": "iyice yumuşayana kadar",
+        "then": [
+          {
+            "techniqueId": "suz"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "s2",
+          "i3",
+          "i4",
+          "i5",
+          "i6",
+          "i7",
+          "i8"
+        ],
+        "techniqueId": "rondodan-gecir",
+        "note": "pürüzsüz olana kadar"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s3",
+          "i9",
+          "i10"
+        ],
+        "techniqueId": "uzerine-gezdir"
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "cuisine": "turk",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "yayla-corbasi",
+    "title": "Yayla Çorbası",
+    "category": "Çorba",
+    "tags": [
+      "klasik",
+      "vejetaryen"
+    ],
+    "prepMin": 10,
+    "cookMin": 30,
+    "description": "Yoğurtlu, pirinçli; terbiyesi ılıştırılarak kesilmeden pişirilir, naneli tereyağıyla.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "pirinc",
+        "amount": 0.5,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "sicak-su",
+        "amount": 5,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "yogurt",
+        "amount": 2,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "yumurta",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "bugday-unu",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "tereyagi",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "kuru-nane",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1"
+        ],
+        "techniqueId": "yika"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1",
+          "i2"
+        ],
+        "techniqueId": "hasla",
+        "durationMin": 15
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i3",
+          "i4",
+          "i5"
+        ],
+        "techniqueId": "cirp",
+        "note": "topaksız terbiye"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s2",
+          "s3",
+          "i6"
+        ],
+        "label": "Terbiyeyi ılıştırarak ekle",
+        "note": "sıcak sudan azar azar ekleyerek",
+        "then": [
+          {
+            "techniqueId": "kisik-ateste-pisir",
+            "durationMin": 10,
+            "note": "kaynayana kadar sürekli karıştır"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "i7",
+          "i8"
+        ],
+        "techniqueId": "erit",
+        "heat": "kisik",
+        "durationMin": 1
+      },
+      {
+        "id": "s6",
+        "inputs": [
+          "s4",
+          "s5"
+        ],
+        "techniqueId": "uzerine-gezdir"
+      }
+    ]
+  },
+  {
+    "servings": 2,
+    "cuisine": "italyan",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "spaghetti-aglio-e-olio",
+    "title": "Spaghetti Aglio e Olio",
+    "category": "Ana Yemek",
+    "tags": [
+      "pratik",
+      "makarna",
+      "vejetaryen"
+    ],
+    "prepMin": 5,
+    "cookMin": 15,
+    "description": "Sarımsaklı zeytinyağı, pul biber ve maydanozla; birkaç malzemeyle hızlı makarna.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "makarna",
+        "amount": 200,
+        "unit": "g",
+        "note": "spagetti"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "su",
+        "amount": 2,
+        "unit": "l"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "zeytinyagi",
+        "amount": 4,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "sarimsak",
+        "amount": 4,
+        "unit": "dis"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "pul-biber",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "maydanoz",
+        "amount": 0.5,
+        "unit": "demet"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2",
+          "i3"
+        ],
+        "techniqueId": "hasla",
+        "durationMin": 9,
+        "note": "diri kalacak kadar",
+        "then": [
+          {
+            "techniqueId": "suz",
+            "note": "bir kepçe suyunu ayır"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i5"
+        ],
+        "techniqueId": "dilimle",
+        "note": "ince"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i4",
+          "s2",
+          "i6"
+        ],
+        "techniqueId": "sotele",
+        "heat": "kisik",
+        "durationMin": 2,
+        "note": "sarımsak yanmadan"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "i7"
+        ],
+        "techniqueId": "ince-dogra"
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "s1",
+          "s3",
+          "s4"
+        ],
+        "techniqueId": "karistir",
+        "note": "tavada çevir, gerekirse makarna suyu ekle"
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "cuisine": "italyan",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "mantarli-risotto",
+    "title": "Mantarlı Risotto",
+    "category": "Ana Yemek",
+    "tags": [
+      "vejetaryen",
+      "pirinç"
+    ],
+    "prepMin": 15,
+    "cookMin": 30,
+    "description": "Et suyu kepçe kepçe eklenerek sürekli karıştırılan kremamsı İtalyan pirinç yemeği.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "risotto-pirinci",
+        "amount": 1.5,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "mantar",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "tereyagi",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "zeytinyagi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "et-suyu",
+        "amount": 5,
+        "unit": "su-bardagi",
+        "note": "sıcak"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "parmesan",
+        "amount": 50,
+        "unit": "g"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "tereyagi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i10",
+        "ingredientId": "karabiber",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i2"
+        ],
+        "techniqueId": "dilimle"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1",
+          "i5"
+        ],
+        "techniqueId": "sotele",
+        "heat": "yuksek",
+        "durationMin": 5
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i3"
+        ],
+        "techniqueId": "ince-dogra"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "i4",
+          "s3"
+        ],
+        "techniqueId": "sotele",
+        "heat": "orta",
+        "durationMin": 4
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "s4",
+          "i1"
+        ],
+        "techniqueId": "kavur",
+        "durationMin": 2,
+        "note": "taneler parlayana kadar"
+      },
+      {
+        "id": "s6",
+        "inputs": [
+          "s5",
+          "i6"
+        ],
+        "label": "Kepçe kepçe et suyu ekleyerek pişir",
+        "kind": "pisirme",
+        "durationMin": 18,
+        "note": "sürekli karıştır"
+      },
+      {
+        "id": "s7",
+        "inputs": [
+          "i7"
+        ],
+        "techniqueId": "rendele"
+      },
+      {
+        "id": "s8",
+        "inputs": [
+          "s6",
+          "s2",
+          "s7",
+          "i8",
+          "i9",
+          "i10"
+        ],
+        "techniqueId": "ekle-ve-karistir",
+        "then": [
+          {
+            "techniqueId": "dinlendir",
+            "durationMin": 2,
+            "note": "kremamsı kıvam"
+          }
+        ]
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "parmesan",
+        "name": "Parmesan peyniri",
+        "category": "Süt Ürünleri",
+        "defaultUnit": "g",
+        "nutrition": {
+          "kcal": 392,
+          "protein": 35.8,
+          "carb": 3.22,
+          "fat": 25,
+          "fiber": 0,
+          "sugar": 0.11,
+          "satFat": 14.8,
+          "sodium": 1180,
+          "cholesterol": 68
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 170848,
+          "description": "Cheese, parmesan, hard"
+        }
+      },
+      {
+        "id": "risotto-pirinci",
+        "name": "Risotto pirinci",
+        "category": "Tahıl & Un",
+        "defaultUnit": "su-bardagi",
+        "density": 0.82,
+        "aliases": [
+          "arborio"
+        ],
+        "nutrition": {
+          "kcal": 360,
+          "protein": 6.61,
+          "carb": 79.3,
+          "fat": 0.58,
+          "fiber": 1.4,
+          "satFat": 0.16,
+          "sodium": 1,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 168879,
+          "description": "Rice, white, medium-grain, raw, enriched",
+          "note": "En yakın karşılık: orta taneli beyaz pirinç"
+        }
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "cuisine": "meksika",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "guacamole",
+    "title": "Guacamole",
+    "category": "Sos",
+    "tags": [
+      "vegan",
+      "pratik",
+      "meze"
+    ],
+    "prepMin": 10,
+    "cookMin": 0,
+    "description": "Ezilmiş avokado, limon, soğan, domates ve kişnişle.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "avokado",
+        "amount": 2,
+        "unit": "adet"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "limon-suyu",
+        "amount": 2,
+        "unit": "yemek-kasigi",
+        "note": "misket limonu olabilir"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "sogan",
+        "amount": 0.5,
+        "unit": "adet"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "domates",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "taze-kisnis",
+        "amount": 0.25,
+        "unit": "demet"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "sivri-biber",
+        "amount": 1,
+        "unit": "adet",
+        "note": "acı"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "tuz",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1"
+        ],
+        "label": "Ortadan kes, çekirdeğini çıkar"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1",
+          "i2"
+        ],
+        "techniqueId": "ez",
+        "note": "çatalla, iri parçalı"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i3",
+          "i4",
+          "i5",
+          "i6"
+        ],
+        "techniqueId": "ince-dogra"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s2",
+          "s3",
+          "i7"
+        ],
+        "techniqueId": "karistir"
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "taze-kisnis",
+        "name": "Taze kişniş",
+        "category": "Baharat & Ot",
+        "defaultUnit": "demet",
+        "unitWeights": {
+          "demet": 50
+        },
+        "nutrition": {
+          "kcal": 23,
+          "protein": 2.13,
+          "carb": 3.67,
+          "fat": 0.52,
+          "fiber": 2.8,
+          "sugar": 0.87,
+          "satFat": 0.01,
+          "sodium": 46,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 169997,
+          "description": "Coriander (cilantro) leaves, raw"
+        }
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "cuisine": "amerikan",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "amerikan-pankek",
+    "title": "Amerikan Pankek",
+    "category": "Kahvaltılık",
+    "tags": [
+      "kahvaltı",
+      "tatlı"
+    ],
+    "prepMin": 10,
+    "cookMin": 15,
+    "description": "Kabarık, yumuşak tava pankekleri.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "bugday-unu",
+        "amount": 1.5,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "kabartma-tozu",
+        "amount": 1,
+        "unit": "paket"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "toz-seker",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tutam"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "sut",
+        "amount": 1.25,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "yumurta",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "tereyagi",
+        "amount": 3,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "tereyagi",
+        "amount": 1,
+        "unit": "tatli-kasigi",
+        "note": "tava için"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2",
+          "i3",
+          "i4"
+        ],
+        "techniqueId": "ele"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i7"
+        ],
+        "techniqueId": "erit",
+        "heat": "kisik"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i5",
+          "i6",
+          "s2"
+        ],
+        "techniqueId": "cirp"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s1",
+          "s3"
+        ],
+        "techniqueId": "katla",
+        "note": "birkaç topak kalabilir",
+        "then": [
+          {
+            "techniqueId": "dinlendir",
+            "durationMin": 5
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "s4",
+          "i8"
+        ],
+        "techniqueId": "tavada-pisir",
+        "heat": "orta",
+        "durationMin": 2,
+        "note": "kabarcıklar çıkınca çevir"
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "cuisine": "fransiz",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "ratatouille",
+    "title": "Ratatouille",
+    "category": "Ana Yemek",
+    "tags": [
+      "vegan",
+      "sebze",
+      "yaz"
+    ],
+    "prepMin": 20,
+    "cookMin": 45,
+    "description": "Patlıcan, kabak, biber ve domatesle Provence usulü sebze yemeği.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "patlican",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "kabak",
+        "amount": 2,
+        "unit": "adet"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "kapya-biber",
+        "amount": 2,
+        "unit": "adet"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "sarimsak",
+        "amount": 3,
+        "unit": "dis"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "domates",
+        "amount": 4,
+        "unit": "adet"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "zeytinyagi",
+        "amount": 4,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "kekik",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i10",
+        "ingredientId": "karabiber",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2",
+          "i3"
+        ],
+        "techniqueId": "kup-dogra"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1",
+          "i7"
+        ],
+        "techniqueId": "sotele",
+        "heat": "orta",
+        "durationMin": 8,
+        "note": "parti parti"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i4",
+          "i5"
+        ],
+        "techniqueId": "dogra"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "i6"
+        ],
+        "techniqueId": "kup-dogra"
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "s2",
+          "s3",
+          "s4",
+          "i8",
+          "i9",
+          "i10"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 35,
+        "note": "kapak kapalı"
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "cuisine": "japon",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "teriyaki-tavuk",
+    "title": "Teriyaki Tavuk",
+    "category": "Ana Yemek",
+    "tags": [
+      "tavuk",
+      "pratik"
+    ],
+    "prepMin": 15,
+    "cookMin": 15,
+    "description": "Soya sosu, bal, sarımsak ve zencefilli parlak sosla tavada pişen tavuk.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "tavuk-pirzola-kemiksiz",
+        "amount": 600,
+        "unit": "g"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "soya-sosu",
+        "amount": 4,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "bal",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "sarimsak",
+        "amount": 2,
+        "unit": "dis"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "zencefil",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "misir-nisastasi",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "su",
+        "amount": 4,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "aycicek-yagi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "susam",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i10",
+        "ingredientId": "taze-sogan",
+        "amount": 2,
+        "unit": "adet"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i4",
+          "i5"
+        ],
+        "techniqueId": "rendele"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i2",
+          "i3",
+          "s1",
+          "i6",
+          "i7"
+        ],
+        "techniqueId": "karistir",
+        "note": "sos"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i1"
+        ],
+        "techniqueId": "dogra",
+        "note": "iri parçalar"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s3",
+          "i8"
+        ],
+        "techniqueId": "tavada-pisir",
+        "heat": "yuksek",
+        "durationMin": 6,
+        "note": "kızarana kadar"
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "s4",
+          "s2"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 5,
+        "note": "sos koyulaşıp parlayana kadar"
+      },
+      {
+        "id": "s6",
+        "inputs": [
+          "i10"
+        ],
+        "techniqueId": "ince-dogra"
+      },
+      {
+        "id": "s7",
+        "inputs": [
+          "s5",
+          "s6",
+          "i9"
+        ],
+        "techniqueId": "uzerine-serp"
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "zencefil",
+        "name": "Zencefil (taze)",
+        "category": "Baharat & Ot",
+        "defaultUnit": "g",
+        "nutrition": {
+          "kcal": 80,
+          "protein": 1.82,
+          "carb": 17.8,
+          "fat": 0.75,
+          "fiber": 2,
+          "sugar": 1.7,
+          "satFat": 0.2,
+          "sodium": 13,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 169231,
+          "description": "Ginger root, raw"
+        }
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "cuisine": "hint",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "dal",
+    "title": "Dal (Hint Usulü Mercimek)",
+    "category": "Ana Yemek",
+    "tags": [
+      "vegan",
+      "bakliyat",
+      "baharatlı"
+    ],
+    "prepMin": 15,
+    "cookMin": 35,
+    "description": "Zerdeçalla pişen kırmızı mercimek; baharatı tereyağında kızdırılan \"tadka\" ile tamamlanır.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "kirmizi-mercimek",
+        "amount": 1,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "su",
+        "amount": 4,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "zerdecal",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "tereyagi",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "kimyon",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "sarimsak",
+        "amount": 3,
+        "unit": "dis"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "zencefil",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "id": "i10",
+        "ingredientId": "domates",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i11",
+        "ingredientId": "pul-biber",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i12",
+        "ingredientId": "taze-kisnis",
+        "amount": 0.25,
+        "unit": "demet"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1"
+        ],
+        "techniqueId": "yika"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1",
+          "i2",
+          "i3",
+          "i4"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 25,
+        "note": "mercimek dağılana kadar"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i7",
+          "i8",
+          "i9"
+        ],
+        "techniqueId": "ince-dogra"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "i10"
+        ],
+        "techniqueId": "kup-dogra"
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "i5",
+          "i6",
+          "i11"
+        ],
+        "label": "Baharatı yağda kızdır (tadka)",
+        "kind": "pisirme",
+        "heat": "orta",
+        "durationMin": 1
+      },
+      {
+        "id": "s6",
+        "inputs": [
+          "s5",
+          "s3",
+          "s4"
+        ],
+        "techniqueId": "sotele",
+        "heat": "orta",
+        "durationMin": 6
+      },
+      {
+        "id": "s7",
+        "inputs": [
+          "s2",
+          "s6"
+        ],
+        "techniqueId": "ekle-ve-karistir"
+      },
+      {
+        "id": "s8",
+        "inputs": [
+          "s7",
+          "i12"
+        ],
+        "techniqueId": "uzerine-serp",
+        "note": "kıyılmış kişniş"
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "taze-kisnis",
+        "name": "Taze kişniş",
+        "category": "Baharat & Ot",
+        "defaultUnit": "demet",
+        "unitWeights": {
+          "demet": 50
+        },
+        "nutrition": {
+          "kcal": 23,
+          "protein": 2.13,
+          "carb": 3.67,
+          "fat": 0.52,
+          "fiber": 2.8,
+          "sugar": 0.87,
+          "satFat": 0.01,
+          "sodium": 46,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 169997,
+          "description": "Coriander (cilantro) leaves, raw"
+        }
+      },
+      {
+        "id": "zencefil",
+        "name": "Zencefil (taze)",
+        "category": "Baharat & Ot",
+        "defaultUnit": "g",
+        "nutrition": {
+          "kcal": 80,
+          "protein": 1.82,
+          "carb": 17.8,
+          "fat": 0.75,
+          "fiber": 2,
+          "sugar": 1.7,
+          "satFat": 0.2,
+          "sodium": 13,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 169231,
+          "description": "Ginger root, raw"
+        }
+      },
+      {
+        "id": "zerdecal",
+        "name": "Zerdeçal",
+        "category": "Baharat & Ot",
+        "defaultUnit": "cay-kasigi",
+        "density": 0.61,
+        "nutrition": {
+          "kcal": 312,
+          "protein": 9.68,
+          "carb": 67.1,
+          "fat": 3.25,
+          "fiber": 22.7,
+          "sugar": 3.21,
+          "satFat": 1.84,
+          "sodium": 27,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 172231,
+          "description": "Spices, turmeric, ground"
+        }
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "cuisine": "yunan",
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z",
+    "id": "yunan-salatasi",
+    "title": "Yunan Salatası (Horiatiki)",
+    "category": "Salata & Meze",
+    "tags": [
+      "vejetaryen",
+      "yaz",
+      "pratik"
+    ],
+    "prepMin": 15,
+    "cookMin": 0,
+    "description": "İri doğranmış sebzeler, zeytin ve bütün dilim beyaz peynirle; zeytinyağı ve kekikle.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "domates",
+        "amount": 3,
+        "unit": "adet"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "salatalik",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "sivri-biber",
+        "amount": 2,
+        "unit": "adet"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet",
+        "note": "kırmızı soğan"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "siyah-zeytin",
+        "amount": 12,
+        "unit": "adet"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "beyaz-peynir",
+        "amount": 150,
+        "unit": "g",
+        "note": "tek dilim"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "zeytinyagi",
+        "amount": 4,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "kekik",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "tuz",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2",
+          "i3"
+        ],
+        "techniqueId": "dogra",
+        "note": "iri"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i4"
+        ],
+        "techniqueId": "dilimle",
+        "note": "halka"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "s1",
+          "s2",
+          "i5",
+          "i9"
+        ],
+        "techniqueId": "karistir"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s3",
+          "i6",
+          "i7",
+          "i8"
+        ],
+        "techniqueId": "uzerine-gezdir",
+        "note": "peyniri bütün halde üstüne koy, yağ ve kekik gezdir"
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "siyah-zeytin",
+        "name": "Siyah zeytin",
+        "category": "Diğer",
+        "defaultUnit": "adet",
+        "unitWeights": {
+          "adet": 4.4
+        },
+        "nutrition": {
+          "kcal": 116,
+          "protein": 0.84,
+          "carb": 6.04,
+          "fat": 10.9,
+          "fiber": 1.6,
+          "sugar": 0,
+          "satFat": 2.28,
+          "sodium": 735,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 169094,
+          "description": "Olives, ripe, canned (small-extra large)"
+        }
+      }
+    ]
+  }
+]

@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Check, ExternalLink, Inbox, Pencil, RefreshCw, ShieldCheck, X } from 'lucide-react'
 import { APPROVE_LABEL, parseIssueBody, type SuggestionPayload } from '../../shared/suggestion.js'
-import { TECHNIQUE_KINDS, UNITS } from '../../shared/schema.js'
+import { TECHNIQUE_KINDS, UNITS, validateRecipe } from '../../shared/schema.js'
+import { computeNutrition } from '../lib/calc'
+import { cuisineLabel } from '../lib/describe'
 import { toast, useCatalog, useUser } from '../lib/store'
 import { addLabel, listSuggestionIssues, readGist, recipeFile, rejectIssue, REPO, updateSuggestionIssue, type Issue } from '../lib/github'
 import { IngredientFormDialog, TechniqueFormDialog } from '../components/CatalogDialogs'
@@ -11,7 +13,7 @@ import { CompletionNotice, UnsentPanel, useCanApprove, useUnsent } from '../comp
 import { DataTasks } from '../components/DataTasks'
 import { approvalIssues } from '../../shared/schema.js'
 import { TabularView } from '../components/TabularView'
-import { Badge, Button, Card, EmptyState, PageHeader, Spinner } from '../components/ui'
+import { Badge, Button, Card, EmptyState, PageHeader, Spinner, cx } from '../components/ui'
 
 export default function AdminPage() {
   const auth = useUser((s) => s.auth)
@@ -147,15 +149,19 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
       <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <Badge tone={payload?.type === 'recipe' ? 'brand' : payload?.type === 'technique' ? 'blue' : 'green'}>
-              {payload?.type === 'recipe' ? 'Tarif' : payload?.type === 'technique' ? 'Teknik' : payload?.type === 'ingredient' ? 'Malzeme' : payload?.type === 'ingredient-edit' ? 'Malzeme düzeltme' : 'Bilinmiyor'}
+            <Badge tone={payload?.type === 'recipe' || payload?.type === 'recipe-inline' ? 'brand' : payload?.type === 'technique' ? 'blue' : 'green'}>
+              {payload?.type === 'recipe' || payload?.type === 'recipe-inline' ? 'Tarif' : payload?.type === 'technique' ? 'Teknik' : payload?.type === 'ingredient' ? 'Malzeme' : payload?.type === 'ingredient-edit' ? 'Malzeme düzeltme' : 'Bilinmiyor'}
             </Badge>
             {approved && <Badge tone="amber">işleniyor…</Badge>}
             {(payload?.type === 'ingredient' || payload?.type === 'ingredient-edit') && approvalIssues(payload.item).length > 0 && <Badge tone="red">besin değerleri eksik</Badge>}
             <span className="text-xs text-stone-500">#{issue.number} · @{issue.user.login} · {new Date(issue.created_at).toLocaleDateString('tr-TR')}</span>
           </div>
           <h3 className="mt-1 font-semibold">
-            {payload && payload.type !== 'recipe' ? payload.item.name : issue.title.replace(/^\[Öneri\]\s*/, '')}
+            {payload?.type === 'recipe-inline'
+              ? payload.recipe.title
+              : payload && payload.type !== 'recipe'
+                ? payload.item.name
+                : issue.title.replace(/^\[Öneri\]\s*/, '')}
           </h3>
         </div>
         <div className="flex w-full flex-wrap gap-2 sm:w-auto">
@@ -166,6 +172,11 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
             <Button size="sm" variant="secondary" className="flex-1 sm:flex-none" disabled={!auth || busy || approved} icon={<Pencil size={14} />} onClick={() => setEditing(true)}>
               Düzenle
             </Button>
+          )}
+          {payload?.type === 'recipe-inline' && (
+            <Link to={`/yonetim/oneri/${issue.number}`} className={cx('flex-1 sm:flex-none', (!auth || approved) && 'pointer-events-none opacity-60')}>
+              <Button size="sm" variant="secondary" className="w-full" icon={<Pencil size={14} />}>Düzenle</Button>
+            </Link>
           )}
           <Button size="sm" variant="secondary" className="flex-1 text-red-600 sm:flex-none" disabled={!auth || busy} icon={<X size={14} />} onClick={() => act('reject')}>
             Reddet
@@ -220,7 +231,40 @@ function PayloadPreview({ payload }: { payload: SuggestionPayload }) {
       </p>
     )
   }
+  if (payload.type === 'recipe-inline') return <InlineRecipePreview recipe={payload.recipe} />
   return <RecipePreview gistId={payload.gistId} recipeId={payload.recipeId} updatedAt={payload.updatedAt} />
+}
+
+/** Issue içinde gelen tarif: tablo, porsiyon kalorisi, kaynak ve tarifle gelecek yeni malzemeler */
+function InlineRecipePreview({ recipe }: { recipe: Recipe }) {
+  const catalog = useCatalog(recipe)
+  const n = useMemo(() => computeNutrition(recipe, catalog), [recipe, catalog])
+  const newIngredients = (recipe.customIngredients ?? []).filter((i) => catalog.ingredients.get(i.id)?.status !== 'approved')
+  const sets = { ingredients: new Set(catalog.ingredients.keys()), techniques: new Set(catalog.techniques.keys()) }
+  const errors = validateRecipe(recipe, sets)
+  return (
+    <div className="space-y-3">
+      <p className="text-sm text-stone-600 dark:text-stone-400">
+        {recipe.servings} kişilik{recipe.category ? ` · ${recipe.category}` : ''}{cuisineLabel(recipe) ? ` · ${cuisineLabel(recipe)}` : ''} · porsiyon ≈{' '}
+        <strong>{Math.round(n.perServing.kcal)} kcal</strong> (kapsama %{Math.round(n.coverage * 100)})
+      </p>
+      {recipe.description && <p className="text-sm text-stone-500">{recipe.description}</p>}
+      {recipe.attribution && (
+        <p className="text-xs text-stone-500">
+          Kaynak: {recipe.attribution.url ? <a className="underline" href={recipe.attribution.url} target="_blank" rel="noreferrer">{recipe.attribution.text}</a> : recipe.attribution.text}
+          {recipe.attribution.license && ` · ${recipe.attribution.license}`}
+        </p>
+      )}
+      {newIngredients.length > 0 && (
+        <p className="text-sm">
+          <span className="font-medium">Tarifle birlikte arşive eklenecek: </span>
+          {newIngredients.map((i) => `${i.name}${approvalIssues(i).length ? ' (eksik bilgi!)' : ''}`).join(', ')}
+        </p>
+      )}
+      {errors.length > 0 && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{errors.join(' · ')}</p>}
+      <TabularView recipe={recipe} catalog={catalog} compact />
+    </div>
+  )
 }
 
 function RecipePreview({ gistId, recipeId, updatedAt }: { gistId: string; recipeId: string; updatedAt: string }) {
