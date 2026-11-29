@@ -4,7 +4,7 @@ import { Check, ExternalLink, Inbox, Pencil, RefreshCw, ShieldCheck, X } from 'l
 import { APPROVE_LABEL, parseIssueBody, type SuggestionPayload } from '../../shared/suggestion.js'
 import { TECHNIQUE_KINDS, UNITS, validateRecipe } from '../../shared/schema.js'
 import { computeNutrition } from '../lib/calc'
-import { cuisineLabel } from '../lib/describe'
+import { attributionLabel, cuisineLabel } from '../lib/describe'
 import { toast, useCatalog, useUser } from '../lib/store'
 import { addLabel, listSuggestionIssues, readGist, recipeFile, rejectIssue, REPO, updateSuggestionIssue, type Issue } from '../lib/github'
 import { IngredientFormDialog, TechniqueFormDialog } from '../components/CatalogDialogs'
@@ -152,6 +152,8 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
             <Badge tone={payload?.type === 'recipe' || payload?.type === 'recipe-inline' ? 'brand' : payload?.type === 'technique' ? 'blue' : 'green'}>
               {payload?.type === 'recipe' || payload?.type === 'recipe-inline' ? 'Tarif' : payload?.type === 'technique' ? 'Teknik' : payload?.type === 'ingredient' ? 'Malzeme' : payload?.type === 'ingredient-edit' ? 'Malzeme düzeltme' : 'Bilinmiyor'}
             </Badge>
+            {payload?.type === 'recipe-inline' && payload.replaces && <Badge tone="violet">Güncelleme</Badge>}
+            {payload?.type === 'recipe-inline' && payload.recipe.review && <Badge tone="violet">Denendi</Badge>}
             {approved && <Badge tone="amber">işleniyor…</Badge>}
             {(payload?.type === 'ingredient' || payload?.type === 'ingredient-edit') && approvalIssues(payload.item).length > 0 && <Badge tone="red">besin değerleri eksik</Badge>}
             <span className="text-xs text-stone-500">#{issue.number} · @{issue.user.login} · {new Date(issue.created_at).toLocaleDateString('tr-TR')}</span>
@@ -251,7 +253,7 @@ function InlineRecipePreview({ recipe }: { recipe: Recipe }) {
       {recipe.description && <p className="text-sm text-stone-500">{recipe.description}</p>}
       {recipe.attribution && (
         <p className="text-xs text-stone-500">
-          Kaynak: {recipe.attribution.url ? <a className="underline" href={recipe.attribution.url} target="_blank" rel="noreferrer">{recipe.attribution.text}</a> : recipe.attribution.text}
+          {attributionLabel(recipe.attribution)}: {recipe.attribution.url ? <a className="underline" href={recipe.attribution.url} target="_blank" rel="noreferrer">{recipe.attribution.text}</a> : recipe.attribution.text}
           {recipe.attribution.license && ` · ${recipe.attribution.license}`}
         </p>
       )}

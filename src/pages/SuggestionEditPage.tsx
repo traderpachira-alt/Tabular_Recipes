@@ -14,7 +14,7 @@ export default function SuggestionEditPage() {
   const n = Number(number)
   const auth = useUser((s) => s.auth)
   const navigate = useNavigate()
-  const [state, setState] = useState<{ recipe?: Recipe; error?: string }>({})
+  const [state, setState] = useState<{ recipe?: Recipe; replaces?: string; error?: string }>({})
 
   useEffect(() => {
     getIssue(n, auth?.token)
@@ -22,7 +22,7 @@ export default function SuggestionEditPage() {
         const p = parseIssueBody(issue.body)
         if (p?.type !== 'recipe-inline') throw new Error('Bu öneri düzenlenebilir bir tarif içermiyor.')
         if (issue.state !== 'open') throw new Error('Bu öneri kapanmış.')
-        setState({ recipe: p.recipe })
+        setState({ recipe: p.recipe, replaces: p.replaces })
       })
       .catch((e) => setState({ error: (e as Error).message }))
   }, [n, auth?.token])
@@ -38,9 +38,10 @@ export default function SuggestionEditPage() {
         recipe: state.recipe,
         title: `Tarif önerisini düzenle (#${n})`,
         saveLabel: 'Öneriyi güncelle',
+        admin: true,
         onSave: async (recipe) => {
           try {
-            await updateSuggestionIssue(n, { type: 'recipe-inline', recipe }, auth.token)
+            await updateSuggestionIssue(n, { type: 'recipe-inline', recipe, ...(state.replaces ? { replaces: state.replaces } : {}) }, auth.token)
             toast('success', 'Öneri güncellendi. Yönetim sayfasından onaylayabilirsin.')
             navigate('/yonetim')
           } catch (e) {

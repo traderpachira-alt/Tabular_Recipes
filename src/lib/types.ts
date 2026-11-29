@@ -95,7 +95,9 @@ export interface Recipe {
   prepMin?: number
   cookMin?: number
   /** Uyarlandığı kaynak ve lisans, ör. { text: "Wikibooks Cookbook katkıcıları", url, license: "CC BY-SA 4.0" } */
-  attribution?: { text: string; url?: string; license?: string }
+  attribution?: Attribution
+  /** Yönetici tarifi denedi ve güncelledi */
+  review?: Review
   /** Pişmiş yemeğin toplam ağırlığı (g); verilirse "100 g yemekte" değerleri hesaplanır */
   cookedWeightG?: number
   ingredients: RecipeIngredient[]
@@ -106,6 +108,22 @@ export interface Recipe {
   /** Paylaşım için: tarifte kullanılan, henüz onaylanmamış kişisel arşiv kayıtları */
   customIngredients?: Ingredient[]
   customTechniques?: Technique[]
+}
+
+export interface Attribution {
+  text: string
+  url?: string
+  license?: string
+  /** uyarlama: tarif kaynaktan uyarlandı (varsayılan); esinlenme: tarif değişti, kaynak sadece ilham */
+  kind?: 'uyarlama' | 'esinlenme'
+}
+
+export interface Review {
+  /** Onaylayan yönetici (GitHub kullanıcı adı; onay Action'ı yazar) */
+  by: string
+  /** ISO tarih */
+  at: string
+  note?: string
 }
 
 export interface Price {

@@ -18,12 +18,13 @@ import {
   Trash2,
   Users,
   Wallet,
+  BadgeCheck,
 } from 'lucide-react'
 import { slugify } from '../../shared/schema.js'
 import { toast, useCatalog, usePublicData, useUser } from '../lib/store'
 import { readGist, recipeFile, suggestionUrl, writeGistFiles } from '../lib/github'
 import { computeCost, formatMoney, scaleRecipe } from '../lib/calc'
-import { cuisineLabel, formatDuration } from '../lib/describe'
+import { attributionLabel, cuisineLabel, formatDate, formatDuration } from '../lib/describe'
 import { isComplete } from '../lib/tree'
 import type { Recipe, UnitMode } from '../lib/types'
 import { KindLegend, TabularView } from '../components/TabularView'
@@ -75,6 +76,7 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
   const catalog = useCatalog(recipe)
   const unitMode = useUser((s) => s.unitMode)
   const setUnitMode = useUser((s) => s.setUnitMode)
+  const canEditGallery = useCanApprove()
   const prices = useUser((s) => s.prices)
   const auth = useUser((s) => s.auth)
   const saveRecipe = useUser((s) => s.saveRecipe)
@@ -182,6 +184,7 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
             {recipe.category && <Badge tone="brand">{recipe.category}</Badge>}
             {cuisineLabel(recipe) && <Badge>{cuisineLabel(recipe)}</Badge>}
             {source === 'gallery' && <Badge tone="green">Galeri</Badge>}
+            {recipe.review && <Badge tone="violet"><BadgeCheck size={13} /> Denendi</Badge>}
             {source === 'shared' && <Badge tone="blue">Paylaşılan</Badge>}
             {source === 'mine' && !complete && <Badge tone="amber">Taslak</Badge>}
             {recipe.tags?.map((t) => <Badge key={t}>#{t}</Badge>)}
@@ -194,9 +197,18 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
             {!!recipe.cookMin && <span className="inline-flex items-center gap-1.5"><Flame size={15} /> Pişirme {formatDuration(recipe.cookMin)}</span>}
             {recipe.author && <span className="inline-flex items-center gap-1.5"><UserRound size={15} /> {recipe.author}</span>}
           </div>
+          {recipe.review && (
+            <p className="mt-3 flex items-start gap-1.5 text-sm text-violet-700 dark:text-violet-300">
+              <BadgeCheck size={16} className="mt-0.5 shrink-0" />
+              <span>
+                {recipe.review.by} tarafından {formatDate(recipe.review.at)} tarihinde denendi ve güncellendi.
+                {recipe.review.note && <span className="text-stone-600 dark:text-stone-400"> {recipe.review.note}</span>}
+              </span>
+            </p>
+          )}
           {recipe.attribution && (
             <p className="mt-2 text-xs text-stone-500">
-              Uyarlandığı kaynak:{' '}
+              {attributionLabel(recipe.attribution)}:{' '}
               {recipe.attribution.url ? (
                 <a href={recipe.attribution.url} target="_blank" rel="noreferrer" className="underline">{recipe.attribution.text}</a>
               ) : (
@@ -227,6 +239,9 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
             </>
           ) : (
             <Button variant="secondary" icon={<Copy size={16} />} onClick={copyToMine}>Tariflerime kopyala</Button>
+          )}
+          {source === 'gallery' && canEditGallery && (
+            <Link to={`/yonetim/galeri/${recipe.id}`}><Button variant="secondary" icon={<Pencil size={16} />}>Güncelle (yönetici)</Button></Link>
           )}
           <Button variant="secondary" icon={<Download size={16} />} onClick={() => setExporting(true)}>İndir</Button>
           {source === 'mine' && <Button variant="ghost" icon={<Trash2 size={16} />} onClick={remove} aria-label="Sil" />}

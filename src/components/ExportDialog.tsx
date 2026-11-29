@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Check, Download, FileImage, FileText, Printer, Share2 } from 'lucide-react'
 import { slugify } from '../../shared/schema.js'
 import { computeNutrition } from '../lib/calc'
-import { cuisineLabel, formatDuration } from '../lib/describe'
+import { attributionLabel, cuisineLabel, formatDuration } from '../lib/describe'
 import { canvasToPdf, canvasToPng, deliverFile, isTouchDevice, renderToCanvas } from '../lib/exporter'
 import type { Catalog, Recipe, UnitMode } from '../lib/types'
 import { KindLegend, TabularView } from './TabularView'
@@ -39,7 +39,8 @@ export function RecipeExportCard({ recipe, catalog, unitMode }: { recipe: Recipe
         <KindLegend showPending={false} />
         <span>
           Miktarlar {UNIT_LABEL[unitMode]}{recipe.author ? ` · ${recipe.author}` : ''}
-          {recipe.attribution ? ` · Kaynak: ${recipe.attribution.text}${recipe.attribution.license ? ` (${recipe.attribution.license})` : ''}` : ''}
+          {recipe.review ? ` · Denendi: ${recipe.review.by}` : ''}
+          {recipe.attribution ? ` · ${attributionLabel(recipe.attribution)}: ${recipe.attribution.text}${recipe.attribution.license ? ` (${recipe.attribution.license})` : ''}` : ''}
         </span>
       </div>
     </div>

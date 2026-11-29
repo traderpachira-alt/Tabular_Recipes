@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, ChefHat, Clock, Plus, Search, ShoppingBasket, Users, X } from 'lucide-react'
+import { ArrowRight, BadgeCheck, BookOpen, ChefHat, Clock, Plus, Search, ShoppingBasket, Users, X } from 'lucide-react'
 import { CUISINES, RECIPE_CATEGORIES, normalizeTr } from '../../shared/schema.js'
 import { useCatalog, usePublicData, useUser } from '../lib/store'
 import { isComplete } from '../lib/tree'
@@ -28,6 +28,7 @@ function RecipeCard({ recipe, catalog, match }: { recipe: Recipe; catalog: Catal
             {recipe.category && <Badge tone="brand">{recipe.category}</Badge>}
             {cuisineLabel(recipe, false) && <Badge>{cuisineLabel(recipe, false)}</Badge>}
             {!isComplete(recipe) && <Badge tone="amber">Taslak</Badge>}
+            {recipe.review && <Badge tone="violet"><BadgeCheck size={12} /> Denendi</Badge>}
             {match && (
               <Badge tone={match.have === match.total ? 'green' : 'stone'}>
                 {match.have}/{match.total} malzeme sende

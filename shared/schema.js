@@ -256,7 +256,12 @@ export function validateRecipe(r, catalog) {
     else {
       if (a.url !== undefined && !(typeof a.url === 'string' && /^https:\/\/[^\s]{3,500}$/.test(a.url))) e.push('Kaynak bağlantısı https:// ile başlamalı')
       if (!optStr(a.license, 60)) e.push('Lisans adı en fazla 60 karakter')
+      if (a.kind !== undefined && a.kind !== 'uyarlama' && a.kind !== 'esinlenme') e.push('Atıf türü uyarlama ya da esinlenme olmalı')
     }
+  }
+  if (r.review !== undefined) {
+    const v = r.review
+    if (!isObj(v) || !isStr(v.by, 60) || !isStr(v.at, 40) || !optStr(v.note, 300)) e.push('Deneme bilgisi (review) geçersiz')
   }
   if (!Array.isArray(r.ingredients) || r.ingredients.length === 0) e.push('En az bir malzeme gerekli')
   if (!Array.isArray(r.steps)) e.push('steps dizi olmalı')

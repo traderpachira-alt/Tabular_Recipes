@@ -15,7 +15,7 @@ const done = (ok, message) => {
 const pick = (obj, keys) => Object.fromEntries(keys.filter((k) => obj[k] !== undefined).map((k) => [k, obj[k]]))
 const ING_KEYS = ['id', 'name', 'category', 'defaultUnit', 'density', 'unitWeights', 'nutrition', 'nutritionSource', 'aliases']
 const TECH_KEYS = ['id', 'name', 'kind', 'params', 'description']
-const RECIPE_KEYS = ['id', 'title', 'description', 'servings', 'category', 'cuisine', 'region', 'tags', 'prepMin', 'cookMin', 'cookedWeightG', 'attribution', 'ingredients', 'steps', 'createdAt', 'updatedAt']
+const RECIPE_KEYS = ['id', 'title', 'description', 'servings', 'category', 'cuisine', 'region', 'tags', 'prepMin', 'cookMin', 'cookedWeightG', 'attribution', 'review', 'ingredients', 'steps', 'createdAt', 'updatedAt']
 
 /** Yeni kaydı listeye ekler. Aynı adda kayıt varsa onun id'sini döner (eklemeden). */
 function addItem(list, raw, keys, validate, label) {
@@ -99,10 +99,17 @@ async function main() {
   if (payload.type === 'recipe-inline') {
     // Tarifin kendisi issue içinde (ör. hazırlanmış galeri tarifleri); yazar bilgisi tarifte verilir
     const raw = payload.recipe
+    if (typeof payload.replaces === 'string') {
+      // Yönetici güncellemesi: galerideki tarifin yerine geçer; yazar, kaynak ve oluşturulma tarihi korunur
+      const old = readData('recipes').find((r) => r.id === payload.replaces)
+      if (!old) done(false, `❌ Güncellenecek tarif galeride bulunamadı: \`${payload.replaces}\``)
+      publishRecipe({ ...raw, id: old.id, createdAt: old.createdAt }, { author: old.author, source: { ...old.source, revisionIssue: issue.number }, replace: true })
+      return
+    }
     publishRecipe(raw, { author: typeof raw?.author === 'string' && raw.author.trim() ? raw.author.trim().slice(0, 60) : issue.user.login, source: { issue: issue.number } })
   }
 
-  function publishRecipe(raw, { author, source }) {
+  function publishRecipe(raw, { author, source, replace = false }) {
     // Tarifte kullanılan, henüz arşivde olmayan kayıtlar da tarifle birlikte onaylanır (aynı onay şartlarıyla).
     const ingMap = new Map()
     const techMap = new Map()
@@ -128,6 +135,11 @@ async function main() {
     }))
     recipe.author = author
     recipe.source = source
+    // "Denendi" bilgisi: onaylayanın adı ve onay tarihi Action tarafından yazılır
+    if (recipe.review) {
+      const note = typeof recipe.review.note === 'string' && recipe.review.note.trim() ? recipe.review.note.trim().slice(0, 300) : undefined
+      recipe.review = { by: event.sender?.login ?? issue.user.login, at: new Date().toISOString(), ...(note ? { note } : {}) }
+    }
 
     const catalog = { ingredients: new Set(ingredients.map((i) => i.id)), techniques: new Set(techniques.map((t) => t.id)) }
     const errs = validateRecipe(recipe, catalog)
@@ -136,7 +148,7 @@ async function main() {
     const recipes = readData('recipes')
     const existing = recipes.findIndex((r) => r.id === recipe.id)
     let action = 'eklendi'
-    if (existing >= 0 && recipes[existing].author === recipe.author) {
+    if (existing >= 0 && (replace || recipes[existing].author === recipe.author)) {
       recipes[existing] = recipe
       action = 'güncellendi'
     } else {

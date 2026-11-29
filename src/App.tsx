@@ -7,6 +7,7 @@ import CatalogPage from './pages/CatalogPage'
 import SettingsPage from './pages/SettingsPage'
 import AdminPage from './pages/AdminPage'
 import LogPage from './pages/LogPage'
+import GalleryEditPage from './pages/GalleryEditPage'
 import SuggestionEditPage from './pages/SuggestionEditPage'
 import { CookRoute, SharedCookRoute } from './pages/CookPage'
 import { EmptyState } from './components/ui'
@@ -32,6 +33,7 @@ const router = createHashRouter([
       { path: '/ayarlar', element: <SettingsPage /> },
       { path: '/yonetim', element: <AdminPage /> },
       { path: '/yonetim/oneri/:number', element: <SuggestionEditPage /> },
+      { path: '/yonetim/galeri/:id', element: <GalleryEditPage /> },
       { path: '*', element: <EmptyState icon="🤷" title="Sayfa bulunamadı" /> },
     ],
   },

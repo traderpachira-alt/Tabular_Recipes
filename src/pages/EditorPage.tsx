@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { AdminRecipeMeta } from '../components/AdminRecipeMeta'
 import { useNavigate, useParams } from 'react-router-dom'
 import {
   AlertTriangle,
@@ -50,6 +51,8 @@ export interface ExternalEdit {
   title: string
   saveLabel: string
   onSave: (r: Recipe) => Promise<void>
+  /** Yönetici ayarlarını (denendi etiketi, kaynak atfı) göster */
+  admin?: boolean
 }
 
 export default function EditorPage({ external }: { external?: ExternalEdit } = {}) {
@@ -125,6 +128,8 @@ export default function EditorPage({ external }: { external?: ExternalEdit } = {
           ]}
         />
       </div>
+
+      {external?.admin && <AdminRecipeMeta draft={draft} setDraft={setDraft} original={external.recipe.attribution} />}
 
       {mode === 'sihirbaz' ? (
         <Wizard draft={draft} setDraft={setDraft} catalog={catalog} errors={errors} onSave={save} />

@@ -90,3 +90,14 @@ export function actionKind(catalog: Catalog, a: StepAction): 'hazirlik' | 'pisir
   if (a.kind) return kindGroup(a.kind)
   return kindGroup(a.techniqueId ? catalog.techniques.get(a.techniqueId)?.kind : undefined)
 }
+
+/** Atıf satırının başlığı: tarif kaynaktan uyarlandı mı, yoksa sadece esinlenildi mi */
+export function attributionLabel(a: { kind?: string }): string {
+  return a.kind === 'esinlenme' ? 'Esinlenilen kaynak' : 'Uyarlandığı kaynak'
+}
+
+/** "29 Kasım 2026" */
+export function formatDate(iso: string): string {
+  const d = new Date(iso)
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
+}

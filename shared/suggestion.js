@@ -9,10 +9,13 @@ const TYPE_LABELS = { ingredient: 'Malzeme', 'ingredient-edit': 'Malzeme düzelt
 
 /** @param {{type:'ingredient'|'technique', item:any} | {type:'recipe', gistId:string, recipeId:string, updatedAt:string, title:string}} payload */
 export function buildIssue(payload) {
+  const revision = payload.type === 'recipe-inline' && typeof payload.replaces === 'string'
   const name = payload.type === 'recipe' ? payload.title : payload.type === 'recipe-inline' ? payload.recipe.title : payload.item.name
-  const title = `${TITLE_PREFIX} ${TYPE_LABELS[payload.type]}: ${name}`
+  const title = `${TITLE_PREFIX} ${revision ? 'Tarif güncelleme' : TYPE_LABELS[payload.type]}: ${name}`
   const intro =
-    payload.type === 'recipe-inline'
+    revision
+      ? `Galerideki "${payload.replaces}" tarifinin yönetici tarafından güncellenmiş hâli. Onaylanınca galerideki tarifin yerine geçer.`
+      : payload.type === 'recipe-inline'
       ? `Galeride yayınlanması için hazırlanmış tarif önerisi${payload.recipe.attribution ? ` (kaynak: ${payload.recipe.attribution.text})` : ''}. Yönetim sayfasından önizleyip düzenleyebilir ve onaylayabilirsiniz.`
       : payload.type === 'recipe'
       ? `Galeride yayınlanması için tarif önerisi. Tarif, öneren kişinin Gist'inden okunur: https://gist.github.com/${payload.gistId}`
