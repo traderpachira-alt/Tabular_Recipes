@@ -1409,5 +1409,11 @@
     "name": "Tobiko",
     "category": "Balık & Deniz Ürünleri",
     "defaultUnit": "yemek-kasigi"
+  },
+  {
+    "id": "nori-yosun",
+    "name": "Nori (Yosun)",
+    "category": "Balık & Deniz Ürünleri",
+    "defaultUnit": "adet"
   }
 ]
