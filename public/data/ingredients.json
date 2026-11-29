@@ -1403,5 +1403,11 @@
     "unitWeights": {
       "adet": 200
     }
+  },
+  {
+    "id": "tobiko",
+    "name": "Tobiko",
+    "category": "Balık & Deniz Ürünleri",
+    "defaultUnit": "yemek-kasigi"
   }
 ]
