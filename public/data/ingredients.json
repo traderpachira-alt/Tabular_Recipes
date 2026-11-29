@@ -788,14 +788,13 @@
     "defaultUnit": "yemek-kasigi",
     "density": 1,
     "nutrition": {
-      "kcal": 230,
-      "protein": 6,
-      "carb": 4,
-      "fat": 21
+      "kcal": 200,
+      "fat": 18,
+      "carb": 5,
+      "protein": 5
     },
     "nutritionSource": {
-      "db": "tahmini",
-      "note": "USDA veri tabanında birebir karşılığı yok; yaklaşık değer"
+      "db": "kullanici"
     }
   },
   {
