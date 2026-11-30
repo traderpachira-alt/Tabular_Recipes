@@ -1,0 +1,618 @@
+[
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Ana Yemek",
+    "cuisine": "turk",
+    "collection": "dunya-ana-yemekleri",
+    "id": "kayseri-mantisi",
+    "title": "Mantı",
+    "region": "ic-anadolu",
+    "tags": [
+      "klasik",
+      "hamur",
+      "misafir"
+    ],
+    "prepMin": 90,
+    "cookMin": 15,
+    "description": "Kıymalı küçük bohçalar; sarımsaklı yoğurt ve salçalı tereyağıyla.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "bugday-unu",
+        "amount": 3,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "yumurta",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "su",
+        "amount": 0.75,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "dana-kiyma",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "karabiber",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "tuz",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "su",
+        "amount": 3,
+        "unit": "l",
+        "note": "haşlama suyu"
+      },
+      {
+        "id": "i10",
+        "ingredientId": "tarif--sarimsakli-yogurt",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "id": "i11",
+        "ingredientId": "tereyagi",
+        "amount": 3,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i12",
+        "ingredientId": "domates-salcasi",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i13",
+        "ingredientId": "pul-biber",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i14",
+        "ingredientId": "kuru-nane",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2",
+          "i3",
+          "i4"
+        ],
+        "techniqueId": "yogur",
+        "note": "sert bir hamur",
+        "then": [
+          {
+            "techniqueId": "dinlendir",
+            "durationMin": 30
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i6"
+        ],
+        "techniqueId": "rendele",
+        "note": "suyunu sık"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i5",
+          "s2",
+          "i7",
+          "i8"
+        ],
+        "techniqueId": "yogur",
+        "note": "iç harç"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s1"
+        ],
+        "label": "İnce aç, 2 cm kareler kes",
+        "note": "merdane ile"
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "s4",
+          "s3"
+        ],
+        "techniqueId": "doldur",
+        "note": "her kareye nohut kadar iç koy, dört ucunu birleştir"
+      },
+      {
+        "id": "s6",
+        "inputs": [
+          "s5",
+          "i9"
+        ],
+        "techniqueId": "hasla",
+        "durationMin": 10,
+        "note": "tuzlu suda, yüzeye çıkana kadar",
+        "then": [
+          {
+            "techniqueId": "suz"
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "inputs": [
+          "i11",
+          "i12",
+          "i13",
+          "i14"
+        ],
+        "techniqueId": "erit",
+        "heat": "kisik",
+        "durationMin": 2,
+        "note": "salçalı sos"
+      },
+      {
+        "id": "s8",
+        "inputs": [
+          "s6",
+          "i10",
+          "s7"
+        ],
+        "techniqueId": "uzerine-gezdir",
+        "note": "tabağa mantı, üstüne yoğurt, en üste sos"
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Ana Yemek",
+    "cuisine": "turk",
+    "collection": "dunya-ana-yemekleri",
+    "id": "hunkar-begendi",
+    "title": "Hünkâr Beğendi",
+    "region": "marmara",
+    "tags": [
+      "klasik",
+      "saray mutfağı",
+      "misafir"
+    ],
+    "prepMin": 30,
+    "cookMin": 90,
+    "description": "Domatesli kuzu yahnisi, közlenmiş patlıcanlı peynirli beğendinin üzerinde.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "kuzu-eti",
+        "amount": 600,
+        "unit": "g",
+        "note": "kuşbaşı"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "tereyagi",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "sogan",
+        "amount": 2,
+        "unit": "adet"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "sarimsak",
+        "amount": 2,
+        "unit": "dis"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "domates",
+        "amount": 2,
+        "unit": "adet"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "domates-salcasi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "sivri-biber",
+        "amount": 2,
+        "unit": "adet"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "sicak-su",
+        "amount": 2,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i10",
+        "ingredientId": "karabiber",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i11",
+        "ingredientId": "patlican",
+        "amount": 4,
+        "unit": "adet"
+      },
+      {
+        "id": "i12",
+        "ingredientId": "limon-suyu",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i13",
+        "ingredientId": "tarif--besamel-sos",
+        "amount": 400,
+        "unit": "ml"
+      },
+      {
+        "id": "i14",
+        "ingredientId": "kasar-peyniri",
+        "amount": 80,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2"
+        ],
+        "techniqueId": "kavur",
+        "heat": "yuksek",
+        "durationMin": 10,
+        "note": "suyunu salıp çekene kadar"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i3",
+          "i4"
+        ],
+        "techniqueId": "ince-dogra"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "s1",
+          "s2"
+        ],
+        "techniqueId": "sotele",
+        "heat": "orta",
+        "durationMin": 5
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "i5",
+          "i7"
+        ],
+        "techniqueId": "kup-dogra"
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "s3",
+          "i6",
+          "s4",
+          "i8",
+          "i9",
+          "i10"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 75,
+        "note": "et yumuşayana kadar"
+      },
+      {
+        "id": "s6",
+        "inputs": [
+          "i11"
+        ],
+        "techniqueId": "kozle",
+        "durationMin": 20,
+        "note": "ocak ateşinde, kabukları kararana kadar"
+      },
+      {
+        "id": "s7",
+        "inputs": [
+          "s6",
+          "i12"
+        ],
+        "label": "Kabuğunu soy, limonlu suda beklet, ince kıy",
+        "then": [
+          {
+            "techniqueId": "ez"
+          }
+        ]
+      },
+      {
+        "id": "s8",
+        "inputs": [
+          "i14"
+        ],
+        "techniqueId": "rendele"
+      },
+      {
+        "id": "s9",
+        "inputs": [
+          "s7",
+          "i13",
+          "s8"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 5,
+        "note": "beğendi: peynir eriyene kadar karıştır"
+      },
+      {
+        "id": "s10",
+        "inputs": [
+          "s9",
+          "s5"
+        ],
+        "techniqueId": "uzerine-gezdir",
+        "note": "tabağa beğendi, ortasına yahni"
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Ana Yemek",
+    "cuisine": "turk",
+    "collection": "dunya-ana-yemekleri",
+    "id": "izmir-kofte",
+    "title": "İzmir Köfte",
+    "region": "ege",
+    "tags": [
+      "klasik",
+      "fırın",
+      "köfte"
+    ],
+    "prepMin": 30,
+    "cookMin": 45,
+    "description": "Kızartılmış köfte, patates ve biberler domates soslu fırında.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "dana-kiyma",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "galeta-unu",
+        "amount": 0.5,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "yumurta",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "sarimsak",
+        "amount": 2,
+        "unit": "dis"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "maydanoz",
+        "amount": 0.25,
+        "unit": "demet"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "kimyon",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "karabiber",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i10",
+        "ingredientId": "patates",
+        "amount": 4,
+        "unit": "adet"
+      },
+      {
+        "id": "i11",
+        "ingredientId": "aycicek-yagi",
+        "amount": 1.5,
+        "unit": "su-bardagi",
+        "note": "kızartmalık",
+        "eatenPct": 15
+      },
+      {
+        "id": "i12",
+        "ingredientId": "sivri-biber",
+        "amount": 4,
+        "unit": "adet"
+      },
+      {
+        "id": "i13",
+        "ingredientId": "domates",
+        "amount": 2,
+        "unit": "adet"
+      },
+      {
+        "id": "i14",
+        "ingredientId": "domates-salcasi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i15",
+        "ingredientId": "sicak-su",
+        "amount": 1.5,
+        "unit": "su-bardagi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i4"
+        ],
+        "techniqueId": "rendele"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i5",
+          "i6"
+        ],
+        "techniqueId": "ince-dogra"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i1",
+          "i2",
+          "i3",
+          "s1",
+          "s2",
+          "i7",
+          "i8",
+          "i9"
+        ],
+        "techniqueId": "yogur",
+        "durationMin": 5,
+        "then": [
+          {
+            "techniqueId": "sekil-ver",
+            "note": "parmak köfte"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "i10"
+        ],
+        "techniqueId": "soy",
+        "then": [
+          {
+            "techniqueId": "dogra",
+            "note": "kalın elma dilim"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "s3",
+          "s4",
+          "i11"
+        ],
+        "techniqueId": "derin-yagda-kizart",
+        "tempC": 170,
+        "durationMin": 10,
+        "note": "köfte ve patatesi ayrı ayrı, hafif renk alana kadar"
+      },
+      {
+        "id": "s6",
+        "inputs": [
+          "i13"
+        ],
+        "techniqueId": "dilimle",
+        "note": "halka"
+      },
+      {
+        "id": "s7",
+        "inputs": [
+          "i14",
+          "i15"
+        ],
+        "techniqueId": "karistir",
+        "note": "salçalı su"
+      },
+      {
+        "id": "s8",
+        "inputs": [
+          "s5",
+          "i12",
+          "s6",
+          "s7"
+        ],
+        "techniqueId": "firinda-pisir",
+        "tempC": 190,
+        "durationMin": 30,
+        "note": "tepsiye sırayla diz, salçalı suyu gezdir"
+      }
+    ]
+  }
+]
