@@ -1,6 +1,7 @@
 // Bir JSON dosyasındaki tarifleri Yönetim paneline "tarif önerisi" (issue) olarak gönderir.
 // Arşive hiçbir şey yazmaz; her tarif yönetici onayıyla eklenir.
 // Kullanım (Action): SEED_FILE=scripts/seed/klasik-tarifler.json node scripts/open-suggestions.mjs
+import { fetchRetry } from './lib/http.mjs'
 import { readFileSync } from 'node:fs'
 import { resolve, sep } from 'node:path'
 import { baseIngredientIds, validateRecipe } from '../shared/schema.js'
@@ -14,7 +15,7 @@ if (!file.startsWith(seedDir) || !file.endsWith('.json')) throw new Error('SEED_
 if (!repo || !token) throw new Error('GITHUB_REPOSITORY ve GITHUB_TOKEN gerekli')
 
 const api = async (path, init = {}) => {
-  const res = await fetch(`https://api.github.com/repos/${repo}${path}`, {
+  const res = await fetchRetry(`https://api.github.com/repos/${repo}${path}`, {
     ...init,
     headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
   })

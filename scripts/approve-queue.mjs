@@ -3,6 +3,7 @@
 // nedeniyle iptal edilen çalışmaların işi kaybolmaz. Sıra: arşiv kayıtları →
 // temel tarifler → diğer tarifler (temel tarifi kullanan tarif ondan sonra gelir).
 // Issue içeriği güvenilmezdir: sadece dosya üzerinden apply-suggestion.mjs'e verilir.
+import { fetchRetry } from './lib/http.mjs'
 import { spawnSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -15,7 +16,7 @@ const token = process.env.GITHUB_TOKEN
 const tmp = mkdtempSync(join(tmpdir(), 'onay-'))
 
 async function api(path, init = {}) {
-  const res = await fetch(`${process.env.GITHUB_API_URL ?? 'https://api.github.com'}/repos/${repo}${path}`, {
+  const res = await fetchRetry(`${process.env.GITHUB_API_URL ?? 'https://api.github.com'}/repos/${repo}${path}`, {
     ...init,
     headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
   })
