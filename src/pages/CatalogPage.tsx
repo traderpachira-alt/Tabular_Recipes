@@ -27,6 +27,7 @@ export default function CatalogPage() {
   const ingredients = useMemo(() => {
     const nq = normalizeTr(q)
     return [...catalog.ingredients.values()]
+      .filter((i) => !i.baseRecipeId)
       .filter((i) => (!cat || i.category === cat) && (!onlyPending || i.status === 'pending'))
       .filter((i) => !nq || [i.name, ...(i.aliases ?? [])].some((n) => normalizeTr(n).includes(nq)))
       .sort((a, b) => (a.status === b.status ? a.name.localeCompare(b.name, 'tr') : a.status === 'pending' ? -1 : 1))

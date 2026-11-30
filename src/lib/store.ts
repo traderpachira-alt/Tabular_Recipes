@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { baseIngredients, isBaseRecipe } from './base'
 import { persist } from 'zustand/middleware'
 import { useMemo } from 'react'
 import type { Catalog, Ingredient, Price, Recipe, Technique, UnitMode } from './types'
@@ -399,6 +400,12 @@ export const useUser = create<UserState>()(
 export function useCatalog(extra?: Pick<Recipe, 'customIngredients' | 'customTechniques'> | null): Catalog {
   const ingredients = usePublicData((s) => s.ingredients)
   const techniques = usePublicData((s) => s.techniques)
+  const gallery = usePublicData((s) => s.gallery)
+  const bases = useMemo(() => {
+    const archive = new Map(ingredients.map((i) => [i.id, i]))
+    const recipes = new Map(gallery.filter(isBaseRecipe).map((r) => [r.id, r]))
+    return { items: baseIngredients(gallery, archive), recipes }
+  }, [gallery, ingredients])
   const ci = useUser((s) => s.customIngredients)
   const ct = useUser((s) => s.customTechniques)
   return useMemo(() => {
@@ -410,6 +417,7 @@ export function useCatalog(extra?: Pick<Recipe, 'customIngredients' | 'customTec
     for (const t of ct) tm.set(t.id, { ...t, status: 'pending' })
     for (const i of ingredients) im.set(i.id, { ...i, status: 'approved' })
     for (const t of techniques) tm.set(t.id, { ...t, status: 'approved' })
-    return { ingredients: im, techniques: tm }
-  }, [ingredients, techniques, ci, ct, extra])
+    for (const b of bases.items) im.set(b.id, b)
+    return { ingredients: im, techniques: tm, recipes: bases.recipes }
+  }, [ingredients, techniques, ci, ct, extra, bases])
 }

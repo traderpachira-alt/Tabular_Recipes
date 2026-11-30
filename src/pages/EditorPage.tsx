@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { unitLabel } from '../lib/units'
 import { AdminRecipeMeta } from '../components/AdminRecipeMeta'
 import { useNavigate, useParams } from 'react-router-dom'
 import {
@@ -18,7 +19,7 @@ import {
   Wand2,
   X,
 } from 'lucide-react'
-import { CUISINES, RECIPE_CATEGORIES, TURKISH_REGIONS, slugify, validateRecipe } from '../../shared/schema.js'
+import { BASE_CATEGORY, CUISINES, RECIPE_CATEGORIES, TURKISH_REGIONS, UNITS, slugify, validateRecipe } from '../../shared/schema.js'
 import { toast, useCatalog, useUser } from '../lib/store'
 import { addStep, getRoots, insertStepAfter, insertStepBefore, isComplete, newId, removeIngredient, removeStep, updateStep } from '../lib/tree'
 import { actionName, lineQuantity, nodeSummary, stepDetails, ingredientName } from '../lib/describe'
@@ -226,9 +227,28 @@ function InfoForm({ draft, setDraft }: Omit<EditorProps, 'catalog'>) {
       <Field label="Pişirme (dk)" className="sm:col-span-1">
         <Input inputMode="numeric" value={draft.cookMin ?? ''} onChange={(e) => set({ cookMin: num(e.target.value) })} />
       </Field>
-      <Field label="Pişmiş ağırlık (g)" hint="İsteğe bağlı; 100 g yemekteki besin değeri için" className="sm:col-span-2">
+      <Field label="Pişmiş ağırlık (g)" hint={draft.category === BASE_CATEGORY ? 'Temel tarifte zorunlu: toplam ağırlık' : 'İsteğe bağlı; 100 g yemekteki besin değeri için'} className="sm:col-span-2">
         <Input inputMode="numeric" value={draft.cookedWeightG ?? ''} onChange={(e) => set({ cookedWeightG: num(e.target.value) || undefined })} placeholder="ör. 1200" />
       </Field>
+      {draft.category === BASE_CATEGORY && (
+        <Field label="Verim" hint="Bu tarif ne kadar çıkarır? Diğer tariflerde bu birimle seçilir. Toplam ağırlığı da girmelisin." className="sm:col-span-6">
+          <div className="flex gap-2">
+            <Input
+              inputMode="decimal"
+              className="w-28"
+              value={draft.yield?.amount ?? ''}
+              onChange={(e) => {
+                const a = Number(e.target.value.replace(',', '.'))
+                set({ yield: a > 0 ? { amount: a, unit: draft.yield?.unit ?? 'ml' } : undefined })
+              }}
+              placeholder="ör. 1"
+            />
+            <Select value={draft.yield?.unit ?? 'ml'} onChange={(e) => set({ yield: { amount: draft.yield?.amount ?? 1, unit: e.target.value } })}>
+              {['ml', 'l', 'g', 'kg', 'su-bardagi', 'yemek-kasigi', 'adet'].filter((u) => u in UNITS).map((u) => <option key={u} value={u}>{unitLabel(u)}</option>)}
+            </Select>
+          </div>
+        </Field>
+      )}
       <Field label="Etiketler" hint="Virgülle ayırın" className="sm:col-span-6">
         <Input
           value={tags}

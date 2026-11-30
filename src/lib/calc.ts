@@ -5,12 +5,17 @@ import type { Catalog, Price, Recipe } from './types'
 /** Tarifi hedef porsiyona ölçekler (miktarlar orantılı çarpılır). */
 export function scaleRecipe(recipe: Recipe, servings: number): Recipe {
   if (!servings || servings === recipe.servings) return recipe
-  const f = servings / recipe.servings
+  return { ...scaleBy(recipe, servings / recipe.servings), servings }
+}
+
+/** Tüm miktarları f ile çarpar (porsiyon sayısı aynı kalır; temel tarifin kullanılan kısmı için) */
+export function scaleBy(recipe: Recipe, f: number): Recipe {
+  if (f === 1) return recipe
   return {
     ...recipe,
-    servings,
     ingredients: recipe.ingredients.map((i) => ({ ...i, amount: i.amount === null ? null : i.amount * f })),
     ...(recipe.cookedWeightG ? { cookedWeightG: recipe.cookedWeightG * f } : {}),
+    ...(recipe.yield ? { yield: { ...recipe.yield, amount: recipe.yield.amount * f } } : {}),
   }
 }
 
@@ -96,7 +101,7 @@ export interface CostSummary {
   missing: string[]
 }
 
-export function computeCost(recipe: Recipe, catalog: Catalog, prices: Record<string, Price>): CostSummary {
+export function computeCost(recipe: Recipe, catalog: Catalog, prices: Record<string, Price>, depth = 0): CostSummary {
   let total = 0
   const lines: { name: string; cost: number }[] = []
   const missing: string[] = []
@@ -105,6 +110,18 @@ export function computeCost(recipe: Recipe, catalog: Catalog, prices: Record<str
     const name = ing?.name ?? line.ingredientId
     const p = prices[line.ingredientId]
     if (line.amount === null) continue
+    const base = ing?.baseRecipeId ? catalog.recipes?.get(ing.baseRecipeId) : undefined
+    if (base && !p) {
+      // Temel tarif: kullanılan kısmın malzeme maliyeti
+      const g = toGrams(line.amount, line.unit, ing)
+      if (g === null || depth > 3) { missing.push(name); continue }
+      const sub = computeCost(base, catalog, prices, depth + 1)
+      const cost = (sub.total * g) / base.cookedWeightG!
+      total += cost
+      lines.push({ name, cost })
+      missing.push(...sub.missing.map((m) => `${m} (${name})`))
+      continue
+    }
     if (!p) { missing.push(name); continue }
     const q = convertUnit(line.amount, line.unit, p.per, ing)
     if (q === null) { missing.push(name); continue }

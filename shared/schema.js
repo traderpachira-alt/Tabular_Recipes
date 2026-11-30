@@ -82,8 +82,18 @@ export const RECIPE_CATEGORIES = [
   'Tatlı',
   'İçecek',
   'Sos',
+  'Temel Tarif',
   'Diğer',
 ]
+
+/** Temel tarif (ara ürün): galeride onaylanınca diğer tariflerde malzeme gibi seçilebilir */
+export const BASE_CATEGORY = 'Temel Tarif'
+export const BASE_PREFIX = 'tarif--'
+/** Temel tarifin malzeme olarak kullanıldığı kimlik, ör. tarif--besamel */
+export const baseIngredientId = (recipeId) => `${BASE_PREFIX}${recipeId}`
+export const baseRecipeIdOf = (ingredientId) => (typeof ingredientId === 'string' && ingredientId.startsWith(BASE_PREFIX) ? ingredientId.slice(BASE_PREFIX.length) : null)
+/** Galerideki temel tariflerin malzeme kimlikleri (doğrulama için) */
+export const baseIngredientIds = (recipes) => recipes.filter((r) => r.category === BASE_CATEGORY && r.yield && r.cookedWeightG).map((r) => baseIngredientId(r.id))
 
 /** Mutfaklar (ülke/bölge). id kalıcıdır, etiket değişebilir. */
 export const CUISINES = [
@@ -250,6 +260,11 @@ export function validateRecipe(r, catalog) {
     e.push('Etiketler en fazla 20 adet ve 40 karakter olmalı')
   if (!optNum(r.prepMin, 0, 10000) || !optNum(r.cookMin, 0, 10000)) e.push('Süreler 0–10000 dk olmalı')
   if (!optNum(r.cookedWeightG, 1, 100000)) e.push('Pişmiş ağırlık 1–100000 g olmalı')
+  if (r.yield !== undefined && !(isObj(r.yield) && isNum(r.yield.amount) && r.yield.amount > 0 && r.yield.amount < 1e5 && r.yield.unit in UNITS))
+    e.push('Verim geçersiz (miktar ve birim gerekli)')
+  if (r.category === BASE_CATEGORY && (r.yield === undefined || r.cookedWeightG === undefined))
+    e.push('Temel tarifte verim (ör. 1 litre) ve toplam ağırlık (g) gerekli')
+  if (r.collection !== undefined && !(typeof r.collection === 'string' && ID_RE.test(r.collection))) e.push('Geçersiz koleksiyon')
   if (r.attribution !== undefined) {
     const a = r.attribution
     if (!isObj(a) || !isStr(a.text, 300)) e.push('Kaynak bilgisi (attribution.text) gerekli, en fazla 300 karakter')
@@ -275,7 +290,9 @@ export function validateRecipe(r, catalog) {
     if (known.has(line.id)) e.push(`Tekrarlanan düğüm id: ${line.id}`)
     known.set(line.id, 'ing')
     if (!ID_RE.test(line.ingredientId ?? '')) e.push(`Geçersiz malzeme referansı: ${line.ingredientId}`)
-    else if (catalog && !catalog.ingredients.has(line.ingredientId)) e.push(`Arşivde olmayan malzeme: ${line.ingredientId}`)
+    else if (catalog && !catalog.ingredients.has(line.ingredientId))
+      e.push(line.ingredientId.startsWith(BASE_PREFIX) ? `Galeride olmayan temel tarif: ${line.ingredientId.slice(BASE_PREFIX.length)}` : `Arşivde olmayan malzeme: ${line.ingredientId}`)
+    else if (line.ingredientId === `${BASE_PREFIX}${r.id}`) e.push('Temel tarif kendini malzeme olarak kullanamaz')
     if (!(line.unit in UNITS)) e.push(`Geçersiz birim: ${line.unit}`)
     if (!(line.amount === null || line.amount === undefined || (isNum(line.amount) && line.amount >= 0 && line.amount < 1e6)))
       e.push(`Geçersiz miktar: ${line.amount}`)

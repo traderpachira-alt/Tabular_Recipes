@@ -27,3 +27,8 @@ export declare function validateRecipe(
   r: unknown,
   catalog?: { ingredients: Set<string>; techniques: Set<string> },
 ): string[]
+export declare const BASE_CATEGORY: string
+export declare const BASE_PREFIX: string
+export declare function baseIngredientId(recipeId: string): string
+export declare function baseRecipeIdOf(ingredientId: string): string | null
+export declare function baseIngredientIds(recipes: { id: string; category?: string; yield?: unknown; cookedWeightG?: number }[]): string[]

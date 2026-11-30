@@ -1,7 +1,7 @@
 // GitHub Action: "onaylandı" etiketi eklenen öneri issue'sunu arşive / galeriye işler.
 // Issue içeriği güvenilmezdir: sadece JSON olarak ayrıştırılır ve sıkı şekilde doğrulanır, asla çalıştırılmaz.
 import { readFileSync, writeFileSync } from 'node:fs'
-import { approvalIssues, validateIngredient, validateTechnique, validateRecipe, normalizeTr, slugify } from '../shared/schema.js'
+import { approvalIssues, baseIngredientId, baseIngredientIds, validateIngredient, validateTechnique, validateRecipe, normalizeTr, slugify } from '../shared/schema.js'
 import { parseIssueBody } from '../shared/suggestion.js'
 import { readData, writeData } from './lib/data.mjs'
 
@@ -15,7 +15,7 @@ const done = (ok, message) => {
 const pick = (obj, keys) => Object.fromEntries(keys.filter((k) => obj[k] !== undefined).map((k) => [k, obj[k]]))
 const ING_KEYS = ['id', 'name', 'category', 'defaultUnit', 'density', 'unitWeights', 'nutrition', 'nutritionSource', 'aliases']
 const TECH_KEYS = ['id', 'name', 'kind', 'params', 'description']
-const RECIPE_KEYS = ['id', 'title', 'description', 'servings', 'category', 'cuisine', 'region', 'tags', 'prepMin', 'cookMin', 'cookedWeightG', 'attribution', 'review', 'ingredients', 'steps', 'createdAt', 'updatedAt']
+const RECIPE_KEYS = ['id', 'title', 'description', 'servings', 'category', 'cuisine', 'region', 'tags', 'prepMin', 'cookMin', 'cookedWeightG', 'yield', 'collection', 'attribution', 'review', 'ingredients', 'steps', 'createdAt', 'updatedAt']
 
 /** Yeni kaydı listeye ekler. Aynı adda kayıt varsa onun id'sini döner (eklemeden). */
 function addItem(list, raw, keys, validate, label) {
@@ -141,7 +141,7 @@ async function main() {
       recipe.review = { by: event.sender?.login ?? issue.user.login, at: new Date().toISOString(), ...(note ? { note } : {}) }
     }
 
-    const catalog = { ingredients: new Set(ingredients.map((i) => i.id)), techniques: new Set(techniques.map((t) => t.id)) }
+    const catalog = { ingredients: new Set([...ingredients.map((i) => i.id), ...baseIngredientIds(readData('recipes'))]), techniques: new Set(techniques.map((t) => t.id)) }
     const errs = validateRecipe(recipe, catalog)
     if (errs.length) throw new Error(`Tarif geçersiz:\n- ${errs.join('\n- ')}`)
 
@@ -149,6 +149,11 @@ async function main() {
     const existing = recipes.findIndex((r) => r.id === recipe.id)
     let action = 'eklendi'
     if (existing >= 0 && (replace || recipes[existing].author === recipe.author)) {
+      // Kullanımdaki bir temel tarif, temel tarif olmaktan çıkarılamaz
+      const bid = baseIngredientId(recipe.id)
+      const users = recipes.filter((r) => r.id !== recipe.id && r.ingredients.some((l) => l.ingredientId === bid)).map((r) => r.title)
+      if (users.length && !baseIngredientIds([recipe]).length)
+        throw new Error(`Bu temel tarifi kullanan tarifler var (${users.join(', ')}); kategorisi ve verimi korunmalı.`)
       recipes[existing] = recipe
       action = 'güncellendi'
     } else {

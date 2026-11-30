@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import {
+  Layers,
   ArrowLeft,
   Check,
   ChefHat,
@@ -17,7 +18,9 @@ import {
   X,
 } from 'lucide-react'
 import { toast, useCatalog, usePublicData, useUser } from '../lib/store'
-import { scaleRecipe } from '../lib/calc'
+import { scaleBy, scaleRecipe } from '../lib/calc'
+import { usedBaseRecipes } from '../lib/base'
+import { toGrams } from '../lib/units'
 import {
   clearSession,
   formatClock,
@@ -47,8 +50,12 @@ export function CookRoute() {
   const mine = useUser((s) => s.recipes[id])
   const gallery = usePublicData((s) => s.gallery.find((r) => r.id === id))
   const loaded = usePublicData((s) => s.loaded)
-  const recipe = mine ?? gallery
-  if (recipe) return <Cook recipe={recipe} backTo={`/tarif/${id}`} />
+  const [params] = useSearchParams()
+  const olcek = Number(params.get('olcek'))
+  const found = mine ?? gallery
+  // Temel tarif başka bir tariften açıldığında kullanılan miktara ölçeklenir (?olcek=0.5)
+  const recipe = useMemo(() => (found && olcek > 0 && olcek < 50 ? scaleBy(found, olcek) : found), [found, olcek])
+  if (recipe) return <Cook key={`${id}-${olcek}`} recipe={recipe} backTo={`/tarif/${id}`} />
   if (!loaded) return <div className="grid min-h-screen place-items-center"><Spinner /></div>
   return <div className="p-6"><EmptyState icon={<ChefHat />} title="Tarif bulunamadı" /></div>
 }
@@ -368,6 +375,21 @@ function Prep({
     <div>
       <h1 className="text-2xl font-bold tracking-tight">Malzemeleri hazırla</h1>
       <p className="mt-1 text-stone-500">Hepsini tezgâha çıkar; hazır olanlara dokun.</p>
+      {usedBaseRecipes(recipe, catalog).map(({ line, base }) => {
+        const g = toGrams(line.amount ?? 0, line.unit, catalog.ingredients.get(line.ingredientId))
+        const f = g ? g / base.cookedWeightG! : 1
+        return (
+          <Link
+            key={line.id}
+            to={`/pisir/${base.id}?olcek=${Math.round(f * 1000) / 1000}`}
+            className="mt-4 flex items-center gap-3 rounded-2xl bg-violet-50 px-4 py-3 text-sm text-violet-900 ring-1 ring-violet-200 dark:bg-violet-500/10 dark:text-violet-100 dark:ring-violet-500/30"
+          >
+            <Layers size={18} className="shrink-0" />
+            <span className="flex-1"><strong>Önce hazırla:</strong> {lineQuantity(line, catalog, unitMode)} {base.title}</span>
+            <span className="font-semibold">Başla →</span>
+          </Link>
+        )
+      })}
       <div className="my-5 flex flex-wrap items-center gap-3">
         <NumberStepper value={session.servings} onChange={(v) => setSession((s) => ({ ...s, servings: v }))} label="kişilik" />
         <span className="text-sm text-stone-500">

@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { Check, Download, FileImage, FileText, Printer, Share2 } from 'lucide-react'
 import { slugify } from '../../shared/schema.js'
 import { computeNutrition } from '../lib/calc'
-import { attributionLabel, cuisineLabel, formatDuration } from '../lib/describe'
+import { attributionLabel, cuisineLabel, formatDuration, lineQuantity } from '../lib/describe'
+import { usedBaseRecipes } from '../lib/base'
 import { canvasToPdf, canvasToPng, deliverFile, isTouchDevice, renderToCanvas } from '../lib/exporter'
 import type { Catalog, Recipe, UnitMode } from '../lib/types'
 import { KindLegend, TabularView } from './TabularView'
@@ -35,6 +36,12 @@ export function RecipeExportCard({ recipe, catalog, unitMode }: { recipe: Recipe
         </div>
       </div>
       <TabularView recipe={recipe} catalog={catalog} unitMode={unitMode} />
+      {usedBaseRecipes(recipe, catalog).map(({ line, base, scaled }) => (
+        <div key={line.id} className="mt-8">
+          <h2 className="mb-2 text-xl font-semibold">Önce hazırla: {base.title} <span className="text-base font-normal text-stone-500">({lineQuantity(line, catalog, unitMode)} için)</span></h2>
+          <TabularView recipe={scaled} catalog={catalog} unitMode={unitMode} compact />
+        </div>
+      ))}
       <div className="mt-4 flex items-center justify-between gap-6 text-xs text-stone-400">
         <KindLegend showPending={false} />
         <span>

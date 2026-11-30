@@ -19,7 +19,7 @@ export interface Nutrition {
 
 export interface NutritionSource {
   /** usda-fdc: USDA FoodData Central; tahmini: kaynaksız yaklaşık değer; kullanici: öneren kişinin girdiği */
-  db: 'usda-fdc' | 'tahmini' | 'kullanici'
+  db: 'usda-fdc' | 'tahmini' | 'kullanici' | 'tarif'
   fdcId?: number
   description?: string
   note?: string
@@ -38,6 +38,8 @@ export interface Ingredient {
   nutritionSource?: NutritionSource
   aliases?: string[]
   status?: ItemStatus
+  /** Temel tariften türetilmiş sanal malzeme ise o tarifin id'si */
+  baseRecipeId?: string
 }
 
 export interface Technique {
@@ -100,6 +102,10 @@ export interface Recipe {
   review?: Review
   /** Pişmiş yemeğin toplam ağırlığı (g); verilirse "100 g yemekte" değerleri hesaplanır */
   cookedWeightG?: number
+  /** Temel tariflerde verim, ör. { amount: 1, unit: 'l' }; toplam ağırlık cookedWeightG'dir */
+  yield?: { amount: number; unit: string }
+  /** Ait olduğu koleksiyon (collections.json) */
+  collection?: string
   ingredients: RecipeIngredient[]
   steps: RecipeStep[]
   author?: string
@@ -137,4 +143,6 @@ export type UnitMode = 'orijinal' | 'metrik' | 'gram'
 export interface Catalog {
   ingredients: Map<string, Ingredient>
   techniques: Map<string, Technique>
+  /** Temel tarifler (sanal malzemelerin kaynağı) */
+  recipes?: Map<string, Recipe>
 }

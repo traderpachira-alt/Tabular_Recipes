@@ -40,13 +40,14 @@ export function amountToText(a: number | null | undefined): string {
 
 export function ingredientItems(catalog: Catalog): ComboItem[] {
   return [...catalog.ingredients.values()]
-    .sort((a, b) => a.category.localeCompare(b.category, 'tr') || a.name.localeCompare(b.name, 'tr'))
+    // Temel tarifler (beşamel, et suyu…) listenin başında kendi grubunda
+    .sort((a, b) => +!a.baseRecipeId - +!b.baseRecipeId || a.category.localeCompare(b.category, 'tr') || a.name.localeCompare(b.name, 'tr'))
     .map((i) => ({
       id: i.id,
       label: i.name,
-      group: i.category,
+      group: i.baseRecipeId ? 'Temel tarifler (galeriden)' : i.category,
       keywords: i.aliases,
-      hint: i.status === 'pending' ? 'onay bekliyor' : undefined,
+      hint: i.status === 'pending' ? 'onay bekliyor' : i.baseRecipeId ? 'temel tarif' : undefined,
     }))
 }
 

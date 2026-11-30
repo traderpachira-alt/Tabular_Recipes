@@ -1,4 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
+import { isBaseRecipe, usedBaseRecipes } from '../lib/base'
+import { baseIngredientId } from '../../shared/schema.js'
+import { formatQuantity } from '../lib/units'
 import { createPortal } from 'react-dom'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
@@ -19,14 +22,15 @@ import {
   Users,
   Wallet,
   BadgeCheck,
+  Layers,
 } from 'lucide-react'
 import { slugify } from '../../shared/schema.js'
 import { toast, useCatalog, usePublicData, useUser } from '../lib/store'
 import { readGist, recipeFile, suggestionUrl, writeGistFiles } from '../lib/github'
 import { computeCost, formatMoney, scaleRecipe } from '../lib/calc'
-import { attributionLabel, cuisineLabel, formatDate, formatDuration } from '../lib/describe'
+import { attributionLabel, cuisineLabel, formatDate, formatDuration, lineQuantity } from '../lib/describe'
 import { isComplete } from '../lib/tree'
-import type { Recipe, UnitMode } from '../lib/types'
+import type { Catalog, Recipe, UnitMode } from '../lib/types'
 import { KindLegend, TabularView } from '../components/TabularView'
 import { ExportDialog } from '../components/ExportDialog'
 import { AddLogDialog } from '../components/AddLogDialog'
@@ -281,6 +285,9 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
         <ExportDialog open={exporting} onClose={() => setExporting(false)} recipe={scaled} catalog={catalog} unitMode={unitMode} />
       </Card>
 
+      <BaseRecipesSection recipe={scaled} catalog={catalog} unitMode={unitMode} />
+      {isBaseRecipe(recipe) && <BaseUsage recipe={scaled} />}
+
       {fullscreen && createPortal(
         <div className="fixed inset-0 z-[70] flex flex-col bg-white pb-[env(safe-area-inset-bottom)] dark:bg-stone-950" role="dialog" aria-label="Tablo tam ekran">
           <div className="flex items-center gap-3 border-b border-stone-200 px-4 py-3 dark:border-stone-800">
@@ -331,6 +338,53 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
         </Card>
       </div>
     </article>
+  )
+}
+
+/** Tarifte kullanılan temel tarifler: kullanılan miktara ölçeklenmiş tablolarıyla */
+function BaseRecipesSection({ recipe, catalog, unitMode }: { recipe: Recipe; catalog: Catalog; unitMode: UnitMode }) {
+  const used = useMemo(() => usedBaseRecipes(recipe, catalog), [recipe, catalog])
+  if (!used.length) return null
+  return (
+    <section className="space-y-3">
+      {used.map(({ line, base, scaled }) => (
+        <Card key={line.id} className="p-4 sm:p-5">
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="flex items-center gap-2 font-semibold">
+              <Layers size={17} className="text-violet-600" /> Önce hazırla: {base.title}
+              <span className="text-sm font-normal text-stone-500">({lineQuantity(line, catalog, unitMode)} için)</span>
+            </h2>
+            <Link to={`/tarif/${base.id}`} className="text-sm font-medium text-violet-700 hover:underline print:hidden dark:text-violet-300">Temel tarifi aç</Link>
+          </div>
+          <TabularView recipe={scaled} catalog={catalog} unitMode={unitMode} compact />
+        </Card>
+      ))}
+    </section>
+  )
+}
+
+/** Temel tarif sayfasında: verim ve bu temel tarifi kullanan galeri tarifleri */
+function BaseUsage({ recipe }: { recipe: Recipe }) {
+  const gallery = usePublicData((s) => s.gallery)
+  const bid = baseIngredientId(recipe.id)
+  const users = gallery.filter((r) => r.ingredients.some((l) => l.ingredientId === bid))
+  return (
+    <Card className="p-4 sm:p-5">
+      <p className="flex items-center gap-2 text-sm">
+        <Layers size={16} className="text-violet-600" />
+        <span>
+          <strong>Temel tarif.</strong> Verim: {formatQuantity(recipe.yield!.amount, recipe.yield!.unit)} (≈{Math.round(recipe.cookedWeightG!)} g). Diğer tariflerde malzeme olarak seçilebilir.
+        </span>
+      </p>
+      {users.length > 0 && (
+        <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
+          Kullanan tarifler:{' '}
+          {users.map((u, i) => (
+            <span key={u.id}>{i > 0 && ', '}<Link to={`/tarif/${u.id}`} className="font-medium text-brand-700 hover:underline dark:text-brand-300">{u.title}</Link></span>
+          ))}
+        </p>
+      )}
+    </Card>
   )
 }
 

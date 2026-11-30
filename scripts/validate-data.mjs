@@ -1,5 +1,5 @@
 // Depodaki genel veriyi (arşiv + galeri) doğrular. CI'da çalışır.
-import { validateIngredient, validateTechnique, validateRecipe, normalizeTr } from '../shared/schema.js'
+import { baseIngredientIds, validateIngredient, validateTechnique, validateRecipe, normalizeTr } from '../shared/schema.js'
 import { readData } from './lib/data.mjs'
 
 const errors = []
@@ -20,7 +20,8 @@ const check = (label, list, fn) => {
 const ingredients = check('Malzeme', readData('ingredients'), validateIngredient)
 const techniques = check('Teknik', readData('techniques'), validateTechnique)
 const recipes = readData('recipes')
-check('Tarif', recipes, (r) => validateRecipe(r, { ingredients, techniques }))
+const withBase = new Set([...ingredients, ...baseIngredientIds(recipes)])
+check('Tarif', recipes, (r) => validateRecipe(r, { ingredients: withBase, techniques }))
 
 // Uyarılar: besin hesabını eksik bırakan malzemeler (hata değil)
 const { UNITS } = await import('../shared/schema.js')

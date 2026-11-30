@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ArrowDown, Check, ChevronsRight, Clock } from 'lucide-react'
+import { ArrowDown, Check, ChevronsRight, Clock, Layers } from 'lucide-react'
 import { computeLayout, layoutRows } from '../lib/tree'
 import { actionKind, actionName, kindStyles, lineQuantity, stepActions, stepDetails } from '../lib/describe'
 import type { Catalog, Recipe, UnitMode } from '../lib/types'
@@ -70,7 +70,18 @@ export function TabularView({ recipe, catalog, unitMode = 'orijinal', selected, 
                           </span>
                         )}
                         {qty && <span className="whitespace-nowrap font-semibold tabular-nums text-stone-900 dark:text-white">{qty}</span>}
-                        <span className="min-w-20 text-stone-700 dark:text-stone-300">{ing?.name ?? line.ingredientId}</span>
+                        {ing?.baseRecipeId ? (
+                          // Temel tarif: kendi tablosuna bağlantı (düzenleyicide sadece işaret)
+                          interactive ? (
+                            <span className="inline-flex min-w-20 items-center gap-1 font-medium text-violet-700 dark:text-violet-300"><Layers size={13} className="shrink-0" />{ing.name}</span>
+                          ) : (
+                            <a href={`#/tarif/${ing.baseRecipeId}`} title="Temel tarif: tablosunu aç" className="inline-flex min-w-20 items-center gap-1 font-medium text-violet-700 underline decoration-violet-300 underline-offset-2 hover:decoration-violet-600 dark:text-violet-300">
+                              <Layers size={13} className="shrink-0" />{ing.name}
+                            </a>
+                          )
+                        ) : (
+                          <span className="min-w-20 text-stone-700 dark:text-stone-300">{ing?.name ?? line.ingredientId}</span>
+                        )}
                         {ing?.status === 'pending' && (
                           <span title="Onay bekleyen kişisel malzeme" className="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-amber-500" />
                         )}
