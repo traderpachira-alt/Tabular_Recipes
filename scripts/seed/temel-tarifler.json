@@ -1,0 +1,2026 @@
+[
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Temel Tarif",
+    "collection": "temel-tarifler",
+    "id": "besamel-sos",
+    "title": "Beşamel Sos",
+    "cuisine": "fransiz",
+    "tags": [
+      "sos",
+      "temel"
+    ],
+    "prepMin": 2,
+    "cookMin": 15,
+    "yield": {
+      "amount": 1,
+      "unit": "l"
+    },
+    "cookedWeightG": 1050,
+    "description": "Tereyağı ve undan meyane, üzerine süt: lazanya, musakka, fırın yemekleri için beyaz sos.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "tereyagi",
+        "amount": 50,
+        "unit": "g"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "bugday-unu",
+        "amount": 50,
+        "unit": "g"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "sut",
+        "amount": 1,
+        "unit": "l",
+        "note": "ılık"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "karabiber",
+        "amount": 1,
+        "unit": "tutam",
+        "note": "beyaz biber olabilir"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "muskat",
+        "amount": 1,
+        "unit": "tutam"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1"
+        ],
+        "techniqueId": "erit",
+        "heat": "kisik"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1",
+          "i2"
+        ],
+        "techniqueId": "kavur",
+        "heat": "kisik",
+        "durationMin": 2,
+        "note": "renk almadan, meyane"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "s2",
+          "i3"
+        ],
+        "label": "Sütü azar azar ekleyerek çırp",
+        "kind": "pisirme",
+        "note": "topaklanmadan"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s3",
+          "i4",
+          "i5",
+          "i6"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 10,
+        "note": "kaşığın arkasını kaplayana kadar"
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "muskat",
+        "name": "Muskat (hindistan cevizi)",
+        "category": "Baharat & Ot",
+        "defaultUnit": "tutam",
+        "density": 0.47,
+        "nutrition": {
+          "kcal": 525,
+          "protein": 5.84,
+          "carb": 49.3,
+          "fat": 36.3,
+          "fiber": 20.8,
+          "sugar": 2.99,
+          "satFat": 25.9,
+          "sodium": 16,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 171326,
+          "description": "Spices, nutmeg, ground"
+        }
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Temel Tarif",
+    "collection": "temel-tarifler",
+    "id": "domates-sosu",
+    "title": "Domates Sosu",
+    "cuisine": "italyan",
+    "tags": [
+      "sos",
+      "temel",
+      "vegan"
+    ],
+    "prepMin": 15,
+    "cookMin": 40,
+    "yield": {
+      "amount": 1,
+      "unit": "l"
+    },
+    "cookedWeightG": 1000,
+    "description": "Zeytinyağında sarımsak ve soğanla ağır ağır koyulaşan sade domates sosu; makarna ve pizza için.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "domates",
+        "amount": 1.5,
+        "unit": "kg",
+        "note": "olgun"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "zeytinyagi",
+        "amount": 4,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "sarimsak",
+        "amount": 3,
+        "unit": "dis"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "toz-seker",
+        "amount": 1,
+        "unit": "cay-kasigi",
+        "note": "ekşiliği dengeler"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "taze-feslegen",
+        "amount": 0.25,
+        "unit": "demet"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1"
+        ],
+        "techniqueId": "rendele",
+        "note": "kabukları ayır"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i3",
+          "i4"
+        ],
+        "techniqueId": "ince-dogra"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i2",
+          "s2"
+        ],
+        "techniqueId": "sotele",
+        "heat": "orta",
+        "durationMin": 5
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s3",
+          "s1",
+          "i5",
+          "i6"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 35,
+        "note": "koyulaşana kadar"
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "s4",
+          "i7"
+        ],
+        "techniqueId": "ekle-ve-karistir",
+        "note": "yaprakları elle kopar"
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "taze-feslegen",
+        "name": "Taze fesleğen",
+        "category": "Baharat & Ot",
+        "defaultUnit": "demet",
+        "unitWeights": {
+          "demet": 40
+        },
+        "aliases": [
+          "reyhan",
+          "basil"
+        ],
+        "nutrition": {
+          "kcal": 23,
+          "protein": 3.15,
+          "carb": 2.65,
+          "fat": 0.64,
+          "fiber": 1.6,
+          "sugar": 0.3,
+          "satFat": 0.04,
+          "sodium": 4,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 172232,
+          "description": "Basil, fresh"
+        }
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Temel Tarif",
+    "collection": "temel-tarifler",
+    "id": "bolonez-sos",
+    "title": "Bolonez Sos (Ragù)",
+    "cuisine": "italyan",
+    "tags": [
+      "sos",
+      "temel",
+      "et"
+    ],
+    "prepMin": 20,
+    "cookMin": 120,
+    "yield": {
+      "amount": 1300,
+      "unit": "g"
+    },
+    "cookedWeightG": 1300,
+    "description": "Kıymanın sebzeler, domates ve sütle iki saat kısık ateşte piştiği klasik ragù; lazanya ve makarna için.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "zeytinyagi",
+        "amount": 3,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "havuc",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "kereviz-sapi",
+        "amount": 1,
+        "unit": "adet"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "dana-kiyma",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "domates-salcasi",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "domates",
+        "amount": 800,
+        "unit": "g"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "sut",
+        "amount": 1,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "et-suyu",
+        "amount": 1,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i10",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      },
+      {
+        "id": "i11",
+        "ingredientId": "karabiber",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i2",
+          "i3",
+          "i4"
+        ],
+        "techniqueId": "ince-dogra",
+        "note": "soffritto"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i1",
+          "s1"
+        ],
+        "techniqueId": "sotele",
+        "heat": "orta",
+        "durationMin": 8
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "s2",
+          "i5"
+        ],
+        "techniqueId": "kavur",
+        "heat": "yuksek",
+        "durationMin": 8,
+        "note": "suyunu çekip kızarana kadar"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "i7"
+        ],
+        "techniqueId": "rendele"
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "s3",
+          "i6",
+          "s4",
+          "i8",
+          "i9",
+          "i10",
+          "i11"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 120,
+        "note": "kapak aralık, ara ara karıştır"
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "kereviz-sapi",
+        "name": "Kereviz sapı",
+        "category": "Sebze",
+        "defaultUnit": "adet",
+        "unitWeights": {
+          "adet": 40
+        },
+        "aliases": [
+          "sap kereviz",
+          "celery"
+        ],
+        "nutrition": {
+          "kcal": 14,
+          "protein": 0.69,
+          "carb": 2.97,
+          "fat": 0.17,
+          "fiber": 1.6,
+          "sugar": 1.34,
+          "satFat": 0.04,
+          "sodium": 80,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 169988,
+          "description": "Celery, raw"
+        }
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Temel Tarif",
+    "collection": "temel-tarifler",
+    "id": "pesto-sos",
+    "title": "Pesto (Cenova Usulü)",
+    "cuisine": "italyan",
+    "tags": [
+      "sos",
+      "temel",
+      "vejetaryen"
+    ],
+    "prepMin": 10,
+    "cookMin": 0,
+    "yield": {
+      "amount": 240,
+      "unit": "g"
+    },
+    "cookedWeightG": 240,
+    "description": "Fesleğen, çam fıstığı, parmesan, sarımsak ve zeytinyağı; makarna, sandviç ve çorbalar için.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "taze-feslegen",
+        "amount": 1.25,
+        "unit": "demet",
+        "note": "yalnız yaprakları"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "cam-fistigi",
+        "amount": 30,
+        "unit": "g"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "sarimsak",
+        "amount": 1,
+        "unit": "dis"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "parmesan",
+        "amount": 50,
+        "unit": "g"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "zeytinyagi",
+        "amount": 120,
+        "unit": "ml"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tutam"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i2"
+        ],
+        "techniqueId": "kavur",
+        "heat": "kisik",
+        "durationMin": 3,
+        "note": "yağsız tavada, hafif renk alana kadar"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i4"
+        ],
+        "techniqueId": "rendele"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "i1",
+          "s1",
+          "i3",
+          "s2",
+          "i6"
+        ],
+        "techniqueId": "rondodan-gecir",
+        "note": "kısa aralıklarla"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s3",
+          "i5"
+        ],
+        "label": "Zeytinyağını ince akıtarak karıştır"
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "taze-feslegen",
+        "name": "Taze fesleğen",
+        "category": "Baharat & Ot",
+        "defaultUnit": "demet",
+        "unitWeights": {
+          "demet": 40
+        },
+        "aliases": [
+          "reyhan",
+          "basil"
+        ],
+        "nutrition": {
+          "kcal": 23,
+          "protein": 3.15,
+          "carb": 2.65,
+          "fat": 0.64,
+          "fiber": 1.6,
+          "sugar": 0.3,
+          "satFat": 0.04,
+          "sodium": 4,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 172232,
+          "description": "Basil, fresh"
+        }
+      },
+      {
+        "id": "cam-fistigi",
+        "name": "Çam fıstığı",
+        "category": "Kuruyemiş & Tohum",
+        "defaultUnit": "g",
+        "density": 0.57,
+        "nutrition": {
+          "kcal": 673,
+          "protein": 13.7,
+          "carb": 13.1,
+          "fat": 68.4,
+          "fiber": 3.7,
+          "sugar": 3.59,
+          "satFat": 4.9,
+          "sodium": 2,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 170591,
+          "description": "Nuts, pine nuts, dried"
+        }
+      },
+      {
+        "id": "parmesan",
+        "name": "Parmesan peyniri",
+        "category": "Süt Ürünleri",
+        "defaultUnit": "g",
+        "nutrition": {
+          "kcal": 392,
+          "protein": 35.8,
+          "carb": 3.22,
+          "fat": 25,
+          "fiber": 0,
+          "sugar": 0.11,
+          "satFat": 14.8,
+          "sodium": 1180,
+          "cholesterol": 68
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 170848,
+          "description": "Cheese, parmesan, hard"
+        }
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Temel Tarif",
+    "collection": "temel-tarifler",
+    "id": "tavuk-suyu",
+    "title": "Tavuk Suyu",
+    "cuisine": "dunya",
+    "tags": [
+      "et suyu",
+      "temel"
+    ],
+    "prepMin": 10,
+    "cookMin": 120,
+    "yield": {
+      "amount": 2,
+      "unit": "l"
+    },
+    "cookedWeightG": 2000,
+    "description": "Kemikli tavuk ve sebzelerle kısık ateşte demlenen berrak et suyu; çorba, pilav ve soslar için.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "tavuk-but",
+        "amount": 1,
+        "unit": "kg",
+        "note": "kemikli",
+        "eatenPct": 20
+      },
+      {
+        "id": "i2",
+        "ingredientId": "su",
+        "amount": 3,
+        "unit": "l",
+        "note": "soğuk"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet",
+        "eatenPct": 10
+      },
+      {
+        "id": "i4",
+        "ingredientId": "havuc",
+        "amount": 1,
+        "unit": "adet",
+        "eatenPct": 10
+      },
+      {
+        "id": "i5",
+        "ingredientId": "kereviz-sapi",
+        "amount": 1,
+        "unit": "adet",
+        "eatenPct": 10
+      },
+      {
+        "id": "i6",
+        "ingredientId": "defne-yapragi",
+        "amount": 2,
+        "unit": "adet"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "karabiber",
+        "amount": 1,
+        "unit": "tutam",
+        "note": "tane"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2"
+        ],
+        "techniqueId": "kaynat",
+        "note": "köpüğünü al"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i3",
+          "i4",
+          "i5"
+        ],
+        "techniqueId": "dogra",
+        "note": "iri"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "s1",
+          "s2",
+          "i6",
+          "i7",
+          "i8"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 120,
+        "note": "kaynamadan, hafif fokurdayarak"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s3"
+        ],
+        "techniqueId": "suz",
+        "note": "ince süzgeçten",
+        "then": [
+          {
+            "techniqueId": "sogut"
+          }
+        ]
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "kereviz-sapi",
+        "name": "Kereviz sapı",
+        "category": "Sebze",
+        "defaultUnit": "adet",
+        "unitWeights": {
+          "adet": 40
+        },
+        "aliases": [
+          "sap kereviz",
+          "celery"
+        ],
+        "nutrition": {
+          "kcal": 14,
+          "protein": 0.69,
+          "carb": 2.97,
+          "fat": 0.17,
+          "fiber": 1.6,
+          "sugar": 1.34,
+          "satFat": 0.04,
+          "sodium": 80,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 169988,
+          "description": "Celery, raw"
+        }
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Temel Tarif",
+    "collection": "temel-tarifler",
+    "id": "sebze-suyu",
+    "title": "Sebze Suyu",
+    "cuisine": "dunya",
+    "tags": [
+      "et suyu",
+      "temel",
+      "vegan"
+    ],
+    "prepMin": 10,
+    "cookMin": 45,
+    "yield": {
+      "amount": 2,
+      "unit": "l"
+    },
+    "cookedWeightG": 2000,
+    "description": "Soğan, havuç, kereviz ve otlarla hafif sebze suyu; vejetaryen çorba ve risotto için.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "sogan",
+        "amount": 2,
+        "unit": "adet",
+        "eatenPct": 30
+      },
+      {
+        "id": "i2",
+        "ingredientId": "havuc",
+        "amount": 2,
+        "unit": "adet",
+        "eatenPct": 30
+      },
+      {
+        "id": "i3",
+        "ingredientId": "kereviz-sapi",
+        "amount": 2,
+        "unit": "adet",
+        "eatenPct": 30
+      },
+      {
+        "id": "i4",
+        "ingredientId": "mantar",
+        "amount": 100,
+        "unit": "g",
+        "eatenPct": 30
+      },
+      {
+        "id": "i5",
+        "ingredientId": "zeytinyagi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "su",
+        "amount": 2.5,
+        "unit": "l"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "maydanoz",
+        "amount": 0.5,
+        "unit": "demet",
+        "note": "sapları da olur",
+        "eatenPct": 30
+      },
+      {
+        "id": "i8",
+        "ingredientId": "defne-yapragi",
+        "amount": 2,
+        "unit": "adet"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2",
+          "i3",
+          "i4"
+        ],
+        "techniqueId": "dogra",
+        "note": "iri"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i5",
+          "s1"
+        ],
+        "techniqueId": "sotele",
+        "heat": "orta",
+        "durationMin": 5
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "s2",
+          "i6",
+          "i7",
+          "i8",
+          "i9"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 40
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s3"
+        ],
+        "techniqueId": "suz",
+        "then": [
+          {
+            "techniqueId": "sogut"
+          }
+        ]
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "kereviz-sapi",
+        "name": "Kereviz sapı",
+        "category": "Sebze",
+        "defaultUnit": "adet",
+        "unitWeights": {
+          "adet": 40
+        },
+        "aliases": [
+          "sap kereviz",
+          "celery"
+        ],
+        "nutrition": {
+          "kcal": 14,
+          "protein": 0.69,
+          "carb": 2.97,
+          "fat": 0.17,
+          "fiber": 1.6,
+          "sugar": 1.34,
+          "satFat": 0.04,
+          "sodium": 80,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 169988,
+          "description": "Celery, raw"
+        }
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Temel Tarif",
+    "collection": "temel-tarifler",
+    "id": "kemik-suyu",
+    "title": "Kemik Suyu (Dana)",
+    "cuisine": "dunya",
+    "tags": [
+      "et suyu",
+      "temel"
+    ],
+    "prepMin": 15,
+    "cookMin": 240,
+    "yield": {
+      "amount": 2.5,
+      "unit": "l"
+    },
+    "cookedWeightG": 2500,
+    "description": "Fırında kızartılan kemikli incik ve sebzelerle uzun süre demlenen koyu et suyu; çorbalar ve soslar için.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "dana-incik",
+        "amount": 1.5,
+        "unit": "kg",
+        "eatenPct": 25
+      },
+      {
+        "id": "i2",
+        "ingredientId": "sogan",
+        "amount": 1,
+        "unit": "adet",
+        "eatenPct": 10
+      },
+      {
+        "id": "i3",
+        "ingredientId": "havuc",
+        "amount": 2,
+        "unit": "adet",
+        "eatenPct": 10
+      },
+      {
+        "id": "i4",
+        "ingredientId": "kereviz-sapi",
+        "amount": 1,
+        "unit": "adet",
+        "eatenPct": 10
+      },
+      {
+        "id": "i5",
+        "ingredientId": "domates-salcasi",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "su",
+        "amount": 4,
+        "unit": "l",
+        "note": "soğuk"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "defne-yapragi",
+        "amount": 2,
+        "unit": "adet"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tatli-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i2",
+          "i3",
+          "i4"
+        ],
+        "techniqueId": "dogra",
+        "note": "iri"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i1",
+          "s1",
+          "i5"
+        ],
+        "techniqueId": "firinda-pisir",
+        "tempC": 220,
+        "durationMin": 40,
+        "note": "kemikler kızarana kadar"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "s2",
+          "i6",
+          "i7",
+          "i8"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 200,
+        "note": "köpüğünü alarak"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s3"
+        ],
+        "techniqueId": "suz",
+        "then": [
+          {
+            "techniqueId": "sogut"
+          },
+          {
+            "techniqueId": "buzdolabinda-beklet",
+            "note": "üstte donan yağı al"
+          }
+        ]
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "kereviz-sapi",
+        "name": "Kereviz sapı",
+        "category": "Sebze",
+        "defaultUnit": "adet",
+        "unitWeights": {
+          "adet": 40
+        },
+        "aliases": [
+          "sap kereviz",
+          "celery"
+        ],
+        "nutrition": {
+          "kcal": 14,
+          "protein": 0.69,
+          "carb": 2.97,
+          "fat": 0.17,
+          "fiber": 1.6,
+          "sugar": 1.34,
+          "satFat": 0.04,
+          "sodium": 80,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 169988,
+          "description": "Celery, raw"
+        }
+      },
+      {
+        "id": "dana-incik",
+        "name": "Dana incik (kemikli)",
+        "category": "Et & Tavuk",
+        "defaultUnit": "g",
+        "aliases": [
+          "kemikli et"
+        ],
+        "nutrition": {
+          "kcal": 128,
+          "protein": 21.8,
+          "carb": 0,
+          "fat": 3.85,
+          "fiber": 0,
+          "satFat": 1.28,
+          "sodium": 63,
+          "cholesterol": 39
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 169441,
+          "description": "Beef, shank crosscuts, separable lean only, trimmed to 1/4\" fat, choice, raw",
+          "note": "Kemik ağırlığı hariç değerler"
+        }
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Temel Tarif",
+    "collection": "temel-tarifler",
+    "id": "dashi",
+    "title": "Dashi",
+    "cuisine": "japon",
+    "tags": [
+      "et suyu",
+      "temel"
+    ],
+    "prepMin": 30,
+    "cookMin": 15,
+    "yield": {
+      "amount": 1,
+      "unit": "l"
+    },
+    "cookedWeightG": 950,
+    "description": "Kombu ve palamut talaşıyla Japon mutfağının temel suyu; miso çorbası, ramen ve soslar için.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "su",
+        "amount": 1.1,
+        "unit": "l"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "kombu",
+        "amount": 10,
+        "unit": "g",
+        "eatenPct": 20
+      },
+      {
+        "id": "i3",
+        "ingredientId": "katsuobushi",
+        "amount": 15,
+        "unit": "g",
+        "eatenPct": 20
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2"
+        ],
+        "techniqueId": "islat",
+        "durationMin": 30
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1"
+        ],
+        "techniqueId": "kisik-ateste-pisir",
+        "durationMin": 10,
+        "note": "kaynamadan hemen önce kombuyu çıkar"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "s2",
+          "i3"
+        ],
+        "techniqueId": "demle",
+        "durationMin": 5,
+        "note": "ocaktan al, talaş dibe çökene kadar"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s3"
+        ],
+        "techniqueId": "suz",
+        "note": "sıkmadan"
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "kombu",
+        "name": "Kombu (kurutulmuş yosun)",
+        "category": "Diğer",
+        "defaultUnit": "g",
+        "aliases": [
+          "kelp"
+        ],
+        "nutrition": {
+          "kcal": 43,
+          "protein": 1.68,
+          "carb": 9.57,
+          "fat": 0.56,
+          "fiber": 1.3,
+          "sugar": 0.6,
+          "satFat": 0.25,
+          "sodium": 233,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 168457,
+          "description": "Seaweed, kelp, raw",
+          "note": "En yakın karşılık: çiğ kelp"
+        }
+      },
+      {
+        "id": "katsuobushi",
+        "name": "Katsuobushi (palamut talaşı)",
+        "category": "Balık & Deniz Ürünleri",
+        "defaultUnit": "g",
+        "aliases": [
+          "bonito"
+        ],
+        "nutrition": {
+          "kcal": 330,
+          "protein": 75,
+          "carb": 0,
+          "fat": 3,
+          "sodium": 300,
+          "cholesterol": 180
+        },
+        "nutritionSource": {
+          "db": "tahmini",
+          "note": "USDA çiğ palamut (skipjack, 175156) değerlerinden kurutma (≈%15 nem) ile tahmin"
+        }
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Temel Tarif",
+    "collection": "temel-tarifler",
+    "id": "mayonez-ev",
+    "title": "Mayonez",
+    "cuisine": "fransiz",
+    "tags": [
+      "sos",
+      "temel",
+      "soğuk"
+    ],
+    "prepMin": 10,
+    "cookMin": 0,
+    "yield": {
+      "amount": 240,
+      "unit": "ml"
+    },
+    "cookedWeightG": 220,
+    "description": "Yumurta sarısına yağı damla damla ekleyerek yapılan ev mayonezi.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "yumurta-sarisi",
+        "amount": 1,
+        "unit": "adet",
+        "note": "oda sıcaklığında"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "hardal",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "limon-suyu",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "aycicek-yagi",
+        "amount": 200,
+        "unit": "ml"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tutam"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2",
+          "i5"
+        ],
+        "techniqueId": "cirp"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1",
+          "i4"
+        ],
+        "label": "Yağı damla damla ekleyerek çırp",
+        "note": "koyulaşınca ince akıt"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "s2",
+          "i3"
+        ],
+        "techniqueId": "ekle-ve-karistir",
+        "then": [
+          {
+            "techniqueId": "buzdolabinda-beklet",
+            "note": "2–3 gün içinde tüket"
+          }
+        ]
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "yumurta-sarisi",
+        "name": "Yumurta sarısı",
+        "category": "Süt Ürünleri",
+        "defaultUnit": "adet",
+        "unitWeights": {
+          "adet": 17
+        },
+        "nutrition": {
+          "kcal": 322,
+          "protein": 15.9,
+          "carb": 3.59,
+          "fat": 26.5,
+          "fiber": 0,
+          "sugar": 0.56,
+          "satFat": 9.55,
+          "sodium": 48,
+          "cholesterol": 1080
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 172184,
+          "description": "Egg, yolk, raw, fresh"
+        }
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Temel Tarif",
+    "collection": "temel-tarifler",
+    "id": "vinegret",
+    "title": "Vinegret",
+    "cuisine": "fransiz",
+    "tags": [
+      "sos",
+      "temel",
+      "vegan",
+      "salata"
+    ],
+    "prepMin": 5,
+    "cookMin": 0,
+    "yield": {
+      "amount": 125,
+      "unit": "ml"
+    },
+    "cookedWeightG": 117,
+    "description": "Üç ölçü yağa bir ölçü sirke, hardalla bağlanan klasik salata sosu.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "zeytinyagi",
+        "amount": 6,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "sirke",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "hardal",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "tuz",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "karabiber",
+        "amount": 1,
+        "unit": "tutam"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i2",
+          "i3",
+          "i4",
+          "i5"
+        ],
+        "techniqueId": "karistir"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1",
+          "i1"
+        ],
+        "techniqueId": "cirp",
+        "note": "yağı yavaşça ekleyerek"
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Temel Tarif",
+    "collection": "temel-tarifler",
+    "id": "hollandez-sos",
+    "title": "Hollandez Sos",
+    "cuisine": "fransiz",
+    "tags": [
+      "sos",
+      "temel"
+    ],
+    "prepMin": 5,
+    "cookMin": 10,
+    "yield": {
+      "amount": 200,
+      "unit": "ml"
+    },
+    "cookedWeightG": 210,
+    "description": "Benmari üzerinde yumurta sarısı ve eritilmiş tereyağıyla; Benedict yumurta, kuşkonmaz ve balık için.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "tereyagi",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "yumurta-sarisi",
+        "amount": 3,
+        "unit": "adet"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "su",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "limon-suyu",
+        "amount": 1,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "tuz",
+        "amount": 1,
+        "unit": "tutam"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1"
+        ],
+        "techniqueId": "erit",
+        "heat": "kisik",
+        "note": "sıcak tut"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i2",
+          "i3"
+        ],
+        "techniqueId": "cirp",
+        "note": "benmari üzerinde, koyulaşıp açılana kadar"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "s2",
+          "s1"
+        ],
+        "label": "Tereyağını ince akıtarak çırp",
+        "kind": "pisirme",
+        "heat": "kisik",
+        "note": "benmari, kesilmemesi için"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s3",
+          "i4",
+          "i5"
+        ],
+        "techniqueId": "ekle-ve-karistir",
+        "note": "hemen kullan"
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "yumurta-sarisi",
+        "name": "Yumurta sarısı",
+        "category": "Süt Ürünleri",
+        "defaultUnit": "adet",
+        "unitWeights": {
+          "adet": 17
+        },
+        "nutrition": {
+          "kcal": 322,
+          "protein": 15.9,
+          "carb": 3.59,
+          "fat": 26.5,
+          "fiber": 0,
+          "sugar": 0.56,
+          "satFat": 9.55,
+          "sodium": 48,
+          "cholesterol": 1080
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 172184,
+          "description": "Egg, yolk, raw, fresh"
+        }
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Temel Tarif",
+    "collection": "temel-tarifler",
+    "id": "sarimsakli-yogurt",
+    "title": "Sarımsaklı Yoğurt",
+    "cuisine": "turk",
+    "tags": [
+      "sos",
+      "temel",
+      "vejetaryen"
+    ],
+    "prepMin": 5,
+    "cookMin": 0,
+    "yield": {
+      "amount": 510,
+      "unit": "g"
+    },
+    "cookedWeightG": 510,
+    "description": "Mantı, çılbır, kızartma ve meze için ezilmiş sarımsaklı yoğurt.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "yogurt",
+        "amount": 500,
+        "unit": "g",
+        "note": "süzme olursa daha koyu"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "sarimsak",
+        "amount": 2,
+        "unit": "dis"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "tuz",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i2",
+          "i3"
+        ],
+        "techniqueId": "ez",
+        "note": "tuzla birlikte"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i1",
+          "s1"
+        ],
+        "techniqueId": "cirp",
+        "note": "pürüzsüz olana kadar"
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Temel Tarif",
+    "collection": "temel-tarifler",
+    "id": "pizza-hamuru",
+    "title": "Pizza Hamuru",
+    "cuisine": "italyan",
+    "tags": [
+      "hamur",
+      "temel",
+      "vegan"
+    ],
+    "prepMin": 20,
+    "cookMin": 0,
+    "yield": {
+      "amount": 2,
+      "unit": "adet"
+    },
+    "cookedWeightG": 870,
+    "description": "İnce tabanlı iki adet 30 cm pizza için mayalı hamur.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "bugday-unu",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "kuru-maya",
+        "amount": 7,
+        "unit": "g"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "toz-seker",
+        "amount": 1,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "su",
+        "amount": 325,
+        "unit": "ml",
+        "note": "ılık"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "tuz",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "zeytinyagi",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i2",
+          "i3",
+          "i4"
+        ],
+        "techniqueId": "karistir",
+        "then": [
+          {
+            "techniqueId": "dinlendir",
+            "durationMin": 10,
+            "note": "köpürene kadar"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "i1",
+          "i5",
+          "s1",
+          "i6"
+        ],
+        "techniqueId": "yogur",
+        "durationMin": 10,
+        "note": "pürüzsüz ve elastik olana kadar"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "s2"
+        ],
+        "techniqueId": "mayalandir",
+        "durationMin": 90,
+        "note": "iki katına çıkana kadar"
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "s3"
+        ],
+        "label": "İkiye böl, top yap",
+        "then": [
+          {
+            "techniqueId": "dinlendir",
+            "durationMin": 20
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Temel Tarif",
+    "collection": "temel-tarifler",
+    "id": "tart-hamuru",
+    "title": "Tart Hamuru (Brisé)",
+    "cuisine": "fransiz",
+    "tags": [
+      "hamur",
+      "temel"
+    ],
+    "prepMin": 15,
+    "cookMin": 0,
+    "yield": {
+      "amount": 1,
+      "unit": "adet"
+    },
+    "cookedWeightG": 438,
+    "description": "Tuzlu tartlar (kiş) ve turtalar için 26 cm kalıba bir adet gevrek hamur.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "bugday-unu",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "tereyagi",
+        "amount": 125,
+        "unit": "g",
+        "note": "soğuk, küp"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "tuz",
+        "amount": 0.5,
+        "unit": "cay-kasigi"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "su",
+        "amount": 60,
+        "unit": "ml",
+        "note": "buz gibi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i3",
+          "i2"
+        ],
+        "label": "Parmak uçlarıyla kum gibi ovala"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1",
+          "i4"
+        ],
+        "techniqueId": "yogur",
+        "note": "toparlanana kadar, fazla yoğurmadan"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "s2"
+        ],
+        "techniqueId": "buzdolabinda-beklet",
+        "durationMin": 30,
+        "note": "streç filme sarılı"
+      }
+    ]
+  },
+  {
+    "servings": 4,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-11-30T12:00:00.000Z",
+    "updatedAt": "2026-11-30T12:00:00.000Z",
+    "category": "Temel Tarif",
+    "collection": "temel-tarifler",
+    "id": "garam-masala",
+    "title": "Garam Masala",
+    "cuisine": "hint",
+    "tags": [
+      "baharat",
+      "temel",
+      "vegan"
+    ],
+    "prepMin": 5,
+    "cookMin": 5,
+    "yield": {
+      "amount": 6,
+      "unit": "yemek-kasigi"
+    },
+    "cookedWeightG": 38,
+    "description": "Kavrulup öğütülen bütün baharatlarla Hint mutfağının sıcak baharat karışımı.",
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "kisnis-tohumu",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "kimyon",
+        "amount": 2,
+        "unit": "yemek-kasigi",
+        "note": "tane"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "karabiber",
+        "amount": 1,
+        "unit": "yemek-kasigi",
+        "note": "tane"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "kakule",
+        "amount": 1,
+        "unit": "yemek-kasigi",
+        "note": "tohumları"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "karanfil",
+        "amount": 1,
+        "unit": "cay-kasigi",
+        "note": "bütün"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "tarcin",
+        "amount": 1,
+        "unit": "tatli-kasigi",
+        "note": "çubuk tarçının kırığı"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2",
+          "i3",
+          "i4",
+          "i5",
+          "i6"
+        ],
+        "techniqueId": "kavur",
+        "heat": "orta",
+        "durationMin": 3,
+        "note": "yağsız tavada, kokusu çıkana kadar"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1"
+        ],
+        "techniqueId": "sogut"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "s2"
+        ],
+        "techniqueId": "blenderdan-gecir",
+        "note": "baharat değirmeninde ince toz"
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "kisnis-tohumu",
+        "name": "Kişniş tohumu",
+        "category": "Baharat & Ot",
+        "defaultUnit": "yemek-kasigi",
+        "density": 0.33,
+        "nutrition": {
+          "kcal": 298,
+          "protein": 12.4,
+          "carb": 55,
+          "fat": 17.8,
+          "fiber": 41.9,
+          "satFat": 0.99,
+          "sodium": 35,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 170922,
+          "description": "Spices, coriander seed"
+        }
+      },
+      {
+        "id": "karanfil",
+        "name": "Karanfil",
+        "category": "Baharat & Ot",
+        "defaultUnit": "cay-kasigi",
+        "density": 0.45,
+        "nutrition": {
+          "kcal": 274,
+          "protein": 5.97,
+          "carb": 65.5,
+          "fat": 13,
+          "fiber": 33.9,
+          "sugar": 2.38,
+          "satFat": 3.95,
+          "sodium": 277,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 171321,
+          "description": "Spices, cloves, ground"
+        }
+      },
+      {
+        "id": "kakule",
+        "name": "Kakule",
+        "category": "Baharat & Ot",
+        "defaultUnit": "cay-kasigi",
+        "density": 0.4,
+        "nutrition": {
+          "kcal": 311,
+          "protein": 10.8,
+          "carb": 68.5,
+          "fat": 6.7,
+          "fiber": 28,
+          "satFat": 0.68,
+          "sodium": 18,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 170919,
+          "description": "Spices, cardamom"
+        }
+      }
+    ]
+  }
+]
