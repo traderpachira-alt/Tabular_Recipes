@@ -116,10 +116,11 @@ export function computeCost(recipe: Recipe, catalog: Catalog, prices: Record<str
       const g = toGrams(line.amount, line.unit, ing)
       if (g === null || depth > 3) { missing.push(name); continue }
       const sub = computeCost(base, catalog, prices, depth + 1)
+      missing.push(...sub.missing.map((m) => `${m} (${name})`))
+      if (!sub.lines.length) continue
       const cost = (sub.total * g) / base.cookedWeightG!
       total += cost
       lines.push({ name, cost })
-      missing.push(...sub.missing.map((m) => `${m} (${name})`))
       continue
     }
     if (!p) { missing.push(name); continue }

@@ -20,6 +20,8 @@ const check = (label, list, fn) => {
 const ingredients = check('Malzeme', readData('ingredients'), validateIngredient)
 const techniques = check('Teknik', readData('techniques'), validateTechnique)
 const recipes = readData('recipes')
+const collections = new Set(readData('collections').map((c) => c.id))
+for (const r of recipes) if (r.collection && !collections.has(r.collection)) errors.push(`Tarif ${r.id}: bilinmeyen koleksiyon ${r.collection}`)
 const withBase = new Set([...ingredients, ...baseIngredientIds(recipes)])
 check('Tarif', recipes, (r) => validateRecipe(r, { ingredients: withBase, techniques }))
 

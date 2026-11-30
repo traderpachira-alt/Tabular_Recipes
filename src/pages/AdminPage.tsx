@@ -5,7 +5,7 @@ import { APPROVE_LABEL, parseIssueBody, type SuggestionPayload } from '../../sha
 import { TECHNIQUE_KINDS, UNITS, validateRecipe } from '../../shared/schema.js'
 import { computeNutrition } from '../lib/calc'
 import { attributionLabel, cuisineLabel } from '../lib/describe'
-import { toast, useCatalog, useUser } from '../lib/store'
+import { toast, useCatalog, usePublicData, useUser } from '../lib/store'
 import { addLabel, listSuggestionIssues, readGist, recipeFile, rejectIssue, REPO, updateSuggestionIssue, type Issue } from '../lib/github'
 import { IngredientFormDialog, TechniqueFormDialog } from '../components/CatalogDialogs'
 import type { Ingredient, Recipe, Technique } from '../lib/types'
@@ -32,6 +32,35 @@ export default function AdminPage() {
   // Yöneticiysen kendi önerilerini doğrudan onaylayabilirsin
   const canApprove = useCanApprove()
   const unsent = useUnsent()
+
+  // Koleksiyona göre gruplama: bir seti topluca incele / onayla
+  const collections = usePublicData((s) => s.collections)
+  const [setFilter, setSetFilter] = useState<string | null>(null)
+  const collectionOf = (i: Issue) => {
+    const p = parseIssueBody(i.body)
+    return p?.type === 'recipe-inline' ? (p.recipe.collection ?? '') : ''
+  }
+  const sets = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const i of issues ?? []) counts.set(collectionOf(i), (counts.get(collectionOf(i)) ?? 0) + 1)
+    return [...counts].map(([id, n]) => ({ id, n, title: id ? (collections.find((c) => c.id === id)?.title ?? id) : 'Koleksiyonsuz' }))
+  }, [issues, collections])
+  const shown = setFilter === null ? issues : issues?.filter((i) => collectionOf(i) === setFilter)
+  const [bulk, setBulk] = useState(false)
+  const approveAll = async () => {
+    const todo = (shown ?? []).filter((i) => !i.labels.some((l) => l.name === APPROVE_LABEL))
+    if (!auth || !todo.length || !confirm(`${todo.length} öneri onaylanacak. Temel tarifler ve yeni malzemeler önce işlenir. Devam edilsin mi?`)) return
+    setBulk(true)
+    try {
+      for (const i of todo) await addLabel(i.number, APPROVE_LABEL, auth.token)
+      toast('success', `${todo.length} öneri onaylandı; birkaç dakika içinde galeriye eklenir. Hatalı olan olursa issue'sunda açıklanır.`)
+    } catch (e) {
+      toast('error', (e as Error).message)
+    } finally {
+      setBulk(false)
+      load()
+    }
+  }
 
   return (
     <div>
@@ -70,8 +99,30 @@ export default function AdminPage() {
       {error && <EmptyState icon={<X />} title="Öneriler yüklenemedi">{error}</EmptyState>}
       {!issues && !error && <div className="grid place-items-center py-16"><Spinner /></div>}
       {issues?.length === 0 && <EmptyState icon={<Inbox />} title="Bekleyen öneri yok">Yeni öneriler burada listelenir.</EmptyState>}
+      {sets.length > 1 && (
+        <div className="mb-4 flex flex-wrap items-center gap-1.5">
+          {[{ id: null as string | null, n: issues?.length ?? 0, title: 'Tümü' }, ...sets].map((x) => (
+            <button
+              key={x.id ?? 'all'}
+              onClick={() => setSetFilter(x.id)}
+              className={cx(
+                'rounded-full px-3 py-1 text-sm font-medium transition',
+                setFilter === x.id ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900' : 'bg-white text-stone-600 ring-1 ring-stone-200 dark:bg-stone-900 dark:text-stone-300 dark:ring-stone-800',
+              )}
+            >
+              {x.title} <span className="opacity-60">{x.n}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {canApprove && setFilter !== null && (shown?.length ?? 0) > 1 && (
+        <Card className="mb-4 flex flex-wrap items-center justify-between gap-3 p-4 text-sm">
+          <span>Bu setteki önerileri tek tek inceledikten sonra hepsini birden onaylayabilirsin.</span>
+          <Button size="sm" icon={bulk ? <Spinner /> : <Check size={14} />} disabled={bulk} onClick={approveAll}>Setteki {shown!.length} öneriyi onayla</Button>
+        </Card>
+      )}
       <div className="space-y-4">
-        {issues?.map((i) => <SuggestionCard key={i.number} issue={i} onDone={load} />)}
+        {shown?.map((i) => <SuggestionCard key={i.number} issue={i} onDone={load} />)}
       </div>
     </div>
   )
@@ -79,6 +130,8 @@ export default function AdminPage() {
 
 function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void }) {
   const auth = useUser((s) => s.auth)
+  const collections = usePublicData((s) => s.collections)
+  const collectionTitle = (id: string) => collections.find((c) => c.id === id)?.title ?? id
   const [payload, setPayload] = useState<SuggestionPayload | null>(() => parseIssueBody(issue.body))
   const [busy, setBusy] = useState(false)
   const [editing, setEditing] = useState(false)
@@ -153,6 +206,8 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
               {payload?.type === 'recipe' || payload?.type === 'recipe-inline' ? 'Tarif' : payload?.type === 'technique' ? 'Teknik' : payload?.type === 'ingredient' ? 'Malzeme' : payload?.type === 'ingredient-edit' ? 'Malzeme düzeltme' : 'Bilinmiyor'}
             </Badge>
             {payload?.type === 'recipe-inline' && payload.replaces && <Badge tone="violet">Güncelleme</Badge>}
+            {payload?.type === 'recipe-inline' && payload.recipe.category === 'Temel Tarif' && <Badge tone="violet">Temel tarif</Badge>}
+            {payload?.type === 'recipe-inline' && payload.recipe.collection && <Badge>{collectionTitle(payload.recipe.collection)}</Badge>}
             {payload?.type === 'recipe-inline' && payload.recipe.review && <Badge tone="violet">Denendi</Badge>}
             {approved && <Badge tone="amber">işleniyor…</Badge>}
             {(payload?.type === 'ingredient' || payload?.type === 'ingredient-edit') && approvalIssues(payload.item).length > 0 && <Badge tone="red">besin değerleri eksik</Badge>}

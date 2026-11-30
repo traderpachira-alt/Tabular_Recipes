@@ -11,7 +11,7 @@ import { ingredientItems } from '../components/EditorForms'
 import { TabularView } from '../components/TabularView'
 import { Badge, Button, Card, EmptyState, Input, PageHeader, Spinner, cx } from '../components/ui'
 
-function RecipeCard({ recipe, catalog, match }: { recipe: Recipe; catalog: Catalog; match?: { have: number; total: number } }) {
+export function RecipeCard({ recipe, catalog, match }: { recipe: Recipe; catalog: Catalog; match?: { have: number; total: number } }) {
   const names = [...new Set(recipe.ingredients.map((l) => ingredientName(catalog, l.ingredientId)))]
   const time = (recipe.prepMin ?? 0) + (recipe.cookMin ?? 0)
   return (
@@ -160,6 +160,38 @@ function RecipeGrid({ recipes, emptyTitle, emptyBody }: { recipes: Recipe[]; emp
   )
 }
 
+/** Galeri üstündeki koleksiyon kartları */
+function Collections() {
+  const collections = usePublicData((s) => s.collections)
+  const gallery = usePublicData((s) => s.gallery)
+  const list = collections.map((c) => ({ c, recipes: gallery.filter((r) => r.collection === c.id) })).filter((x) => x.recipes.length > 0)
+  if (!list.length) return null
+  return (
+    <section className="mb-10">
+      <h2 className="mb-3 text-xl font-bold tracking-tight">Koleksiyonlar</h2>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {list.map(({ c, recipes }) => {
+          const flags = [...new Set(recipes.map((r) => CUISINES.find((x) => x.id === r.cuisine)?.flag).filter(Boolean))]
+          return (
+            <Link key={c.id} to={`/koleksiyon/${c.id}`} className="group">
+              <Card className="flex h-full items-start gap-3 p-4 transition group-hover:-translate-y-0.5 group-hover:shadow-lg">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-2xl dark:bg-brand-500/10">{c.icon ?? '📚'}</span>
+                <span className="min-w-0">
+                  <span className="block font-semibold group-hover:text-brand-700 dark:group-hover:text-brand-300">{c.title}</span>
+                  <span className="mt-0.5 line-clamp-2 block text-sm text-stone-500">{c.description}</span>
+                  <span className="mt-1.5 block text-xs text-stone-500">
+                    {recipes.length} tarif{flags.length > 1 ? ` · ${flags.slice(0, 10).join(' ')}` : ''}
+                  </span>
+                </span>
+              </Card>
+            </Link>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
 export function HomePage() {
   const gallery = usePublicData((s) => s.gallery)
   const loaded = usePublicData((s) => s.loaded)
@@ -187,6 +219,7 @@ export function HomePage() {
       </section>
 
       <div id="galeri" className="scroll-mt-24">
+        <Collections />
         <PageHeader title="Galeri" subtitle="Topluluk tarafından eklenen ve onaylanan tarifler" />
         {!loaded ? (
           <div className="grid place-items-center py-16"><Spinner /></div>

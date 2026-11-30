@@ -354,7 +354,8 @@
         ],
         "techniqueId": "uzerine-gezdir"
       }
-    ]
+    ],
+    "collection": "dunya-corbalari"
   },
   {
     "servings": 4,
@@ -541,7 +542,8 @@
         "durationMin": 30,
         "note": "biberleri üstüne diz, salçalı suyu gezdir"
       }
-    ]
+    ],
+    "collection": "dunya-ana-yemekleri"
   },
   {
     "servings": 4,
@@ -869,7 +871,8 @@
           }
         ]
       }
-    ]
+    ],
+    "collection": "dunya-ana-yemekleri"
   },
   {
     "servings": 4,
@@ -2095,7 +2098,8 @@
         ],
         "techniqueId": "uzerine-gezdir"
       }
-    ]
+    ],
+    "collection": "dunya-corbalari"
   },
   {
     "servings": 2,
@@ -2427,7 +2431,8 @@
           "note": "En yakın karşılık: orta taneli beyaz pirinç"
         }
       }
-    ]
+    ],
+    "collection": "dunya-ana-yemekleri"
   },
   {
     "servings": 4,
@@ -2809,7 +2814,8 @@
         "durationMin": 35,
         "note": "kapak kapalı"
       }
-    ]
+    ],
+    "collection": "dunya-ana-yemekleri"
   },
   {
     "servings": 4,
@@ -2979,7 +2985,8 @@
           "description": "Ginger root, raw"
         }
       }
-    ]
+    ],
+    "collection": "dunya-ana-yemekleri"
   },
   {
     "servings": 4,
@@ -3220,7 +3227,8 @@
           "description": "Spices, turmeric, ground"
         }
       }
-    ]
+    ],
+    "collection": "dunya-ana-yemekleri"
   },
   {
     "servings": 4,

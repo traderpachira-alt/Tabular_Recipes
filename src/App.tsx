@@ -7,6 +7,7 @@ import CatalogPage from './pages/CatalogPage'
 import SettingsPage from './pages/SettingsPage'
 import AdminPage from './pages/AdminPage'
 import LogPage from './pages/LogPage'
+import CollectionPage from './pages/CollectionPage'
 import GalleryEditPage from './pages/GalleryEditPage'
 import SuggestionEditPage from './pages/SuggestionEditPage'
 import { CookRoute, SharedCookRoute } from './pages/CookPage'
@@ -24,6 +25,7 @@ const router = createHashRouter([
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/tariflerim', element: <MyRecipesPage /> },
+      { path: '/koleksiyon/:id', element: <CollectionPage /> },
       { path: '/gunluk', element: <LogPage /> },
       { path: '/yeni', element: <EditorPage /> },
       { path: '/duzenle/:id', element: <EditorPage key="edit" /> },

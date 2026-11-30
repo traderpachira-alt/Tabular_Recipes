@@ -1,0 +1,25 @@
+[
+  {
+    "id": "temel-tarifler",
+    "title": "Temel Tarifler",
+    "description": "Soslar, et suları, hamurlar: başka tariflerde malzeme olarak seçilebilen ara ürünler.",
+    "icon": "🥣",
+    "groupBy": "none"
+  },
+  {
+    "id": "dunya-corbalari",
+    "title": "Dünya Çorbaları",
+    "description": "On mutfaktan, her birinin en bilinen üç çorbası.",
+    "icon": "🍲",
+    "groupBy": "cuisine",
+    "perGroup": 3
+  },
+  {
+    "id": "dunya-ana-yemekleri",
+    "title": "Dünya Ana Yemekleri",
+    "description": "On mutfaktan, her birinin en bilinen beş ana yemeği.",
+    "icon": "🍽️",
+    "groupBy": "cuisine",
+    "perGroup": 5
+  }
+]

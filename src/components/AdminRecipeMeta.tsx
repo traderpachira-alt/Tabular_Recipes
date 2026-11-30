@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { BadgeCheck, Quote } from 'lucide-react'
-import { useUser } from '../lib/store'
+import { usePublicData, useUser } from '../lib/store'
 import type { Attribution, Recipe } from '../lib/types'
-import { Card, Input, Segmented } from './ui'
+import { Card, Field, Input, Segmented, Select } from './ui'
 
 type AttrMode = 'uyarlama' | 'esinlenme' | 'yok'
 
@@ -23,6 +23,7 @@ export function AdminRecipeMeta({
   const [kept] = useState<Attribution | undefined>(original)
   const mode: AttrMode = !draft.attribution ? 'yok' : draft.attribution.kind === 'esinlenme' ? 'esinlenme' : 'uyarlama'
   const reviewed = !!draft.review
+  const collections = usePublicData((s) => s.collections)
   const login = useUser((s) => s.auth?.login) ?? 'yonetici'
   // Ad ve tarih geçici; onay Action'ı onaylayanın adıyla ve onay anıyla yeniden yazar
   const stamp = () => ({ by: login, at: new Date().toISOString() })
@@ -41,6 +42,21 @@ export function AdminRecipeMeta({
   return (
     <Card className="mb-5 space-y-4 border-violet-200 p-4 dark:border-violet-500/30">
       <p className="text-xs font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-300">Yönetici ayarları</p>
+
+      <Field label="Koleksiyon">
+        <Select
+          value={draft.collection ?? ''}
+          onChange={(e) =>
+            setDraft((d) => {
+              const { collection: _c, ...rest } = d
+              return e.target.value ? { ...rest, collection: e.target.value } : rest
+            })
+          }
+        >
+          <option value="">Koleksiyona ait değil</option>
+          {collections.map((c) => <option key={c.id} value={c.id}>{c.icon} {c.title}</option>)}
+        </Select>
+      </Field>
 
       <label className="flex cursor-pointer items-start gap-3">
         <input

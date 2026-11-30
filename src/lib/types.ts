@@ -146,3 +146,15 @@ export interface Catalog {
   /** Temel tarifler (sanal malzemelerin kaynağı) */
   recipes?: Map<string, Recipe>
 }
+
+/** Galeri koleksiyonu (set); üyelik tarifteki collection alanıyla */
+export interface Collection {
+  id: string
+  title: string
+  description?: string
+  icon?: string
+  /** Koleksiyon sayfasında gruplama: mutfağa göre ya da düz liste */
+  groupBy?: 'cuisine' | 'none'
+  /** Her grupta hedeflenen tarif sayısı (ilerleme göstergesi için) */
+  perGroup?: number
+}

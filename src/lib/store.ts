@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { baseIngredients, isBaseRecipe } from './base'
 import { persist } from 'zustand/middleware'
 import { useMemo } from 'react'
-import type { Catalog, Ingredient, Price, Recipe, Technique, UnitMode } from './types'
+import type { Catalog, Collection, Ingredient, Price, Recipe, Technique, UnitMode } from './types'
 import { DEFAULT_GOALS, LOG_FILE_RE, buildLogFile, logFileName, mergeLogs, monthOf, newLogId, type Goals, type LogEntry, type LogFile } from './log'
 import {
   findOrCreateGist,
@@ -22,6 +22,7 @@ interface PublicData {
   ingredients: Ingredient[]
   techniques: Technique[]
   gallery: Recipe[]
+  collections: Collection[]
   load: () => Promise<void>
 }
 
@@ -32,6 +33,7 @@ export const usePublicData = create<PublicData>((set, get) => ({
   ingredients: [],
   techniques: [],
   gallery: [],
+  collections: [],
   load: async () => {
     if (get().loaded) return
     try {
@@ -43,7 +45,9 @@ export const usePublicData = create<PublicData>((set, get) => ({
           }),
         ),
       )
-      set({ loaded: true, ingredients, techniques, gallery })
+      // Koleksiyonlar isteğe bağlı: dosya yoksa galeri yine çalışır
+      const collections = await fetch(dataUrl('collections'), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => [])
+      set({ loaded: true, ingredients, techniques, gallery, collections })
     } catch (e) {
       set({ loaded: true, error: (e as Error).message })
     }
