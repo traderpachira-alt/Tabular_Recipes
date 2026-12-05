@@ -1,0 +1,276 @@
+[
+  {
+    "servings": 8,
+    "author": "tabular-tarifler",
+    "createdAt": "2026-12-05T12:00:00.000Z",
+    "updatedAt": "2026-12-05T12:00:00.000Z",
+    "id": "tiramisu",
+    "title": "Tiramisu",
+    "category": "Tatlı",
+    "cuisine": "italyan",
+    "tags": [
+      "tatlı",
+      "pişmeyen",
+      "misafir",
+      "buzdolabı"
+    ],
+    "prepMin": 30,
+    "cookMin": 10,
+    "description": "Sıcak şeker şurubuyla çırpılan yumurta sarılı mascarpone kreması ve kahveye batırılmış kedi dilleri. Şurup ne kadar koyu olursa krema o kadar sıkı olur.",
+    "attribution": {
+      "text": "Krema ölçüleri ve yöntemi: @cakallezzetler (Instagram). Kahve, dizme ve kakao adımları standart tiramisu yönteminden eklendi.",
+      "kind": "uyarlama"
+    },
+    "ingredients": [
+      {
+        "id": "i1",
+        "ingredientId": "toz-seker",
+        "amount": 140,
+        "unit": "g",
+        "note": "≈ 8 yemek kaşığı"
+      },
+      {
+        "id": "i2",
+        "ingredientId": "su",
+        "amount": 60,
+        "unit": "ml"
+      },
+      {
+        "id": "i3",
+        "ingredientId": "yumurta-sarisi",
+        "amount": 5,
+        "unit": "adet"
+      },
+      {
+        "id": "i4",
+        "ingredientId": "mascarpone",
+        "amount": 700,
+        "unit": "g",
+        "note": "2 paket × 350 g"
+      },
+      {
+        "id": "i5",
+        "ingredientId": "vanilin",
+        "amount": 1,
+        "unit": "paket"
+      },
+      {
+        "id": "i6",
+        "ingredientId": "granul-kahve",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      },
+      {
+        "id": "i7",
+        "ingredientId": "sicak-su",
+        "amount": 1.5,
+        "unit": "su-bardagi"
+      },
+      {
+        "id": "i8",
+        "ingredientId": "kedi-dili",
+        "amount": 300,
+        "unit": "g",
+        "note": "200 g’lık paketten 1,5 paket (2 paket alın)"
+      },
+      {
+        "id": "i9",
+        "ingredientId": "kakao",
+        "amount": 2,
+        "unit": "yemek-kasigi"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "inputs": [
+          "i1",
+          "i2"
+        ],
+        "label": "Şeker şurubu yap",
+        "kind": "pisirme",
+        "heat": "kisik",
+        "note": "mümkün olduğunca koyu; sıvı kalırsa krema cıvık olur"
+      },
+      {
+        "id": "s2",
+        "inputs": [
+          "s1",
+          "i3"
+        ],
+        "techniqueId": "cirp",
+        "durationMin": 5,
+        "note": "sıcak şurubu ince akıtarak mikserle aralıksız; hacimlenip koyulaşana kadar"
+      },
+      {
+        "id": "s3",
+        "inputs": [
+          "s2",
+          "i4",
+          "i5"
+        ],
+        "techniqueId": "karistir",
+        "note": "az, sadece birleşene kadar",
+        "then": [
+          {
+            "techniqueId": "buzdolabinda-beklet"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "inputs": [
+          "i6",
+          "i7"
+        ],
+        "techniqueId": "karistir",
+        "note": "kahve",
+        "then": [
+          {
+            "techniqueId": "sogut"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "inputs": [
+          "i8",
+          "s4"
+        ],
+        "label": "Kahveye hızlıca batır, kaba diz",
+        "note": "bisküviler yumuşayıp dağılmasın"
+      },
+      {
+        "id": "s6",
+        "inputs": [
+          "s5",
+          "s3"
+        ],
+        "label": "Kat kat diz",
+        "note": "bisküvi, krema, bisküvi, krema",
+        "then": [
+          {
+            "techniqueId": "buzdolabinda-beklet",
+            "durationMin": 360,
+            "note": "en az 6 saat, tercihen bir gece"
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "inputs": [
+          "s6",
+          "i9"
+        ],
+        "techniqueId": "uzerine-serp",
+        "note": "servisten hemen önce, süzgeçle"
+      }
+    ],
+    "customIngredients": [
+      {
+        "id": "mascarpone",
+        "name": "Mascarpone peyniri",
+        "category": "Süt Ürünleri",
+        "defaultUnit": "g",
+        "unitWeights": {
+          "paket": 350
+        },
+        "nutrition": {
+          "kcal": 430,
+          "protein": 4.6,
+          "carb": 3.6,
+          "sugar": 3.6,
+          "fat": 44,
+          "satFat": 30,
+          "sodium": 40,
+          "cholesterol": 120
+        },
+        "nutritionSource": {
+          "db": "tahmini",
+          "note": "USDA kaydı yok; ambalaj etiketlerindeki tipik değerler (paket üzerinden kontrol edin)"
+        }
+      },
+      {
+        "id": "kedi-dili",
+        "name": "Kedi dili bisküvi",
+        "category": "Diğer",
+        "defaultUnit": "g",
+        "unitWeights": {
+          "paket": 200,
+          "adet": 10
+        },
+        "aliases": [
+          "savoiardi",
+          "ladyfinger"
+        ],
+        "nutrition": {
+          "kcal": 363,
+          "protein": 10.6,
+          "carb": 59.7,
+          "fat": 9.1,
+          "fiber": 1,
+          "satFat": 3.02,
+          "sodium": 147,
+          "cholesterol": 221
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 172821,
+          "description": "Cookies, ladyfingers, without lemon juice and rind"
+        }
+      },
+      {
+        "id": "granul-kahve",
+        "name": "Granül kahve",
+        "category": "Diğer",
+        "defaultUnit": "tatli-kasigi",
+        "density": 0.2,
+        "aliases": [
+          "hazır kahve",
+          "neskafe"
+        ],
+        "nutrition": {
+          "kcal": 353,
+          "protein": 12.2,
+          "carb": 75.4,
+          "fat": 0.5,
+          "fiber": 0,
+          "sugar": 0,
+          "satFat": 0.2,
+          "sodium": 37,
+          "cholesterol": 0
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 171893,
+          "description": "Beverages, coffee, instant, regular, powder"
+        }
+      },
+      {
+        "id": "yumurta-sarisi",
+        "name": "Yumurta sarısı",
+        "category": "Süt Ürünleri",
+        "defaultUnit": "adet",
+        "unitWeights": {
+          "adet": 17
+        },
+        "nutrition": {
+          "kcal": 322,
+          "protein": 15.9,
+          "carb": 3.59,
+          "fat": 26.5,
+          "fiber": 0,
+          "sugar": 0.56,
+          "satFat": 9.55,
+          "sodium": 48,
+          "cholesterol": 1080
+        },
+        "nutritionSource": {
+          "db": "usda-fdc",
+          "fdcId": 172184,
+          "description": "Egg, yolk, raw, fresh"
+        }
+      }
+    ]
+  }
+]
