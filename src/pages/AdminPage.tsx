@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Check, ExternalLink, Inbox, Pencil, RefreshCw, ShieldCheck, X } from 'lucide-react'
 import { APPROVE_LABEL, parseIssueBody, type SuggestionPayload } from '../../shared/suggestion.js'
-import { TECHNIQUE_KINDS, UNITS, validateRecipe } from '../../shared/schema.js'
+import { TECHNIQUE_KINDS, UNITS, baseIngredientId, validateRecipe } from '../../shared/schema.js'
 import { computeNutrition } from '../lib/calc'
 import { attributionLabel, cuisineLabel } from '../lib/describe'
 import { toast, useCatalog, usePublicData, useUser } from '../lib/store'
@@ -180,7 +180,7 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
 
   /** Düzeltilmiş öneriyi issue'ya yazar; istenirse ardından onaylar. */
   const saveEdit = async (item: Ingredient | Technique, thenApprove: boolean) => {
-    if (!auth || !payload || payload.type === 'recipe') return
+    if (!auth || !payload || payload.type === 'recipe' || payload.type === 'recipe-delete') return
     const next = { type: payload.type, item } as SuggestionPayload
     try {
       await updateSuggestionIssue(issue.number, next, auth.token)
@@ -202,8 +202,8 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
       <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <Badge tone={payload?.type === 'recipe' || payload?.type === 'recipe-inline' ? 'brand' : payload?.type === 'technique' ? 'blue' : 'green'}>
-              {payload?.type === 'recipe' || payload?.type === 'recipe-inline' ? 'Tarif' : payload?.type === 'technique' ? 'Teknik' : payload?.type === 'ingredient' ? 'Malzeme' : payload?.type === 'ingredient-edit' ? 'Malzeme düzeltme' : 'Bilinmiyor'}
+            <Badge tone={payload?.type === 'recipe-delete' ? 'red' : payload?.type === 'recipe' || payload?.type === 'recipe-inline' ? 'brand' : payload?.type === 'technique' ? 'blue' : 'green'}>
+              {payload?.type === 'recipe' || payload?.type === 'recipe-inline' ? 'Tarif' : payload?.type === 'technique' ? 'Teknik' : payload?.type === 'recipe-delete' ? 'Tarif kaldırma' : payload?.type === 'ingredient' ? 'Malzeme' : payload?.type === 'ingredient-edit' ? 'Malzeme düzeltme' : 'Bilinmiyor'}
             </Badge>
             {payload?.type === 'recipe-inline' && payload.replaces && <Badge tone="violet">Güncelleme</Badge>}
             {payload?.type === 'recipe-inline' && payload.recipe.category === 'Temel Tarif' && <Badge tone="violet">Temel tarif</Badge>}
@@ -216,6 +216,8 @@ function SuggestionCard({ issue, onDone }: { issue: Issue; onDone: () => void })
           <h3 className="mt-1 font-semibold">
             {payload?.type === 'recipe-inline'
               ? payload.recipe.title
+              : payload?.type === 'recipe-delete'
+                ? payload.title
               : payload && payload.type !== 'recipe'
                 ? payload.item.name
                 : issue.title.replace(/^\[Öneri\]\s*/, '')}
@@ -289,7 +291,34 @@ function PayloadPreview({ payload }: { payload: SuggestionPayload }) {
     )
   }
   if (payload.type === 'recipe-inline') return <InlineRecipePreview recipe={payload.recipe} />
+  if (payload.type === 'recipe-delete') return <DeletePreview recipeId={payload.recipeId} reason={payload.reason} />
   return <RecipePreview gistId={payload.gistId} recipeId={payload.recipeId} updatedAt={payload.updatedAt} />
+}
+
+/** Silme önerisi: hangi tarif, nerede kullanılıyor (temel tarifse onay reddedilir) */
+function DeletePreview({ recipeId, reason }: { recipeId: string; reason?: string }) {
+  const gallery = usePublicData((s) => s.gallery)
+  const target = gallery.find((r) => r.id === recipeId)
+  const bid = baseIngredientId(recipeId)
+  const users = gallery.filter((r) => r.id !== recipeId && r.ingredients.some((l) => l.ingredientId === bid))
+  return (
+    <div className="space-y-1 text-sm">
+      {target ? (
+        <p>
+          Galeriden kaldırılacak: <Link to={`/tarif/${recipeId}`} className="font-medium text-brand-700 hover:underline dark:text-brand-300">{target.title}</Link>
+          <span className="text-stone-500"> · {target.category}</span>
+        </p>
+      ) : (
+        <p className="text-stone-500">Bu tarif galeride artık yok; onaylanırsa değişiklik yapılmaz.</p>
+      )}
+      {reason && <p className="text-stone-600 dark:text-stone-400">Gerekçe: {reason}</p>}
+      {users.length > 0 && (
+        <p className="rounded-lg bg-red-50 px-3 py-2 text-red-800 dark:bg-red-500/10 dark:text-red-200">
+          Temel tarif olarak kullanılıyor: {users.map((u) => u.title).join(', ')}. Bu haliyle onaylanırsa silme reddedilir.
+        </p>
+      )}
+    </div>
+  )
 }
 
 /** Issue içinde gelen tarif: tablo, porsiyon kalorisi, kaynak ve tarifle gelecek yeni malzemeler */

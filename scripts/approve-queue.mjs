@@ -1,7 +1,8 @@
 // GitHub Action: "onaylandı" etiketli tüm açık önerileri sırayla işler.
 // Her çalışma kuyruğun tamamını süpürür; böylece topluca onaylanıp eşzamanlılık
 // nedeniyle iptal edilen çalışmaların işi kaybolmaz. Sıra: arşiv kayıtları →
-// temel tarifler → diğer tarifler (temel tarifi kullanan tarif ondan sonra gelir).
+// temel tarifler → diğer tarifler (temel tarifi kullanan tarif ondan sonra gelir) → silmeler
+// (aynı süpürmede bir temel tarifi kullanmaya başlayan tarif varsa silme engellenir).
 // Issue içeriği güvenilmezdir: sadece dosya üzerinden apply-suggestion.mjs'e verilir.
 import { fetchRetry } from './lib/http.mjs'
 import { spawnSync } from 'node:child_process'
@@ -33,6 +34,7 @@ const git = (...args) => {
 const rank = (issue) => {
   const p = parseIssueBody(issue.body)
   if (!p) return 9
+  if (p.type === 'recipe-delete') return 3
   if (p.type !== 'recipe' && p.type !== 'recipe-inline') return 0
   return p.type === 'recipe-inline' && p.recipe.category === BASE_CATEGORY ? 1 : 2
 }

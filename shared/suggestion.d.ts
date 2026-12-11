@@ -5,6 +5,7 @@ export type SuggestionPayload =
   | { type: 'technique'; item: Technique }
   | { type: 'recipe'; gistId: string; recipeId: string; updatedAt: string; title: string }
   | { type: 'recipe-inline'; recipe: Recipe; /** Galerideki bu id'li tarifin yerine geçer (yönetici güncellemesi) */ replaces?: string }
+  | { type: 'recipe-delete'; recipeId: string; title: string; reason?: string }
 export declare const SUGGESTION_MARKER: string
 export declare const APPROVE_LABEL: string
 export declare const TITLE_PREFIX: string

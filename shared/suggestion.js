@@ -5,15 +5,17 @@ export const SUGGESTION_MARKER = '<!-- tabular-recipes:suggestion v1 -->'
 export const APPROVE_LABEL = 'onaylandı'
 export const TITLE_PREFIX = '[Öneri]'
 
-const TYPE_LABELS = { ingredient: 'Malzeme', 'ingredient-edit': 'Malzeme düzeltme', technique: 'Teknik', recipe: 'Tarif', 'recipe-inline': 'Tarif' }
+const TYPE_LABELS = { ingredient: 'Malzeme', 'ingredient-edit': 'Malzeme düzeltme', technique: 'Teknik', recipe: 'Tarif', 'recipe-inline': 'Tarif', 'recipe-delete': 'Tarif kaldırma' }
 
 /** @param {{type:'ingredient'|'technique', item:any} | {type:'recipe', gistId:string, recipeId:string, updatedAt:string, title:string}} payload */
 export function buildIssue(payload) {
   const revision = payload.type === 'recipe-inline' && typeof payload.replaces === 'string'
-  const name = payload.type === 'recipe' ? payload.title : payload.type === 'recipe-inline' ? payload.recipe.title : payload.item.name
+  const name = payload.type === 'recipe' || payload.type === 'recipe-delete' ? payload.title : payload.type === 'recipe-inline' ? payload.recipe.title : payload.item.name
   const title = `${TITLE_PREFIX} ${revision ? 'Tarif güncelleme' : TYPE_LABELS[payload.type]}: ${name}`
   const intro =
-    revision
+    payload.type === 'recipe-delete'
+      ? `Galerideki "${payload.recipeId}" tarifinin arşivden kaldırılması.${payload.reason ? ` Gerekçe: ${payload.reason}` : ''} Onaylanınca tarif silinir; temel tarif olarak başka tariflerde kullanılıyorsa silinmez.`
+      : revision
       ? `Galerideki "${payload.replaces}" tarifinin yönetici tarafından güncellenmiş hâli. Onaylanınca galerideki tarifin yerine geçer.`
       : payload.type === 'recipe-inline'
       ? `Galeride yayınlanması için hazırlanmış tarif önerisi${payload.recipe.attribution ? ` (kaynak: ${payload.recipe.attribution.text})` : ''}. Yönetim sayfasından önizleyip düzenleyebilir ve onaylayabilirsiniz.`
@@ -46,6 +48,7 @@ export function parseIssueBody(body) {
     if (!p || typeof p !== 'object') return null
     if ((p.type === 'ingredient' || p.type === 'ingredient-edit' || p.type === 'technique') && p.item && typeof p.item === 'object') return p
     if (p.type === 'recipe' && /^[0-9a-f]{20,40}$/i.test(p.gistId ?? '') && typeof p.recipeId === 'string') return p
+    if (p.type === 'recipe-delete' && typeof p.recipeId === 'string' && /^[a-z0-9-]{1,80}$/.test(p.recipeId) && typeof p.title === 'string') return p
     if (p.type === 'recipe-inline' && p.recipe && typeof p.recipe === 'object' && typeof p.recipe.title === 'string') return p
     return null
   } catch {

@@ -96,6 +96,19 @@ async function main() {
     publishRecipe(raw, { author: issue.user.login, source: { gistId: payload.gistId, issue: issue.number } })
   }
 
+  if (payload.type === 'recipe-delete') {
+    // Yönetici: galerideki tarifi kaldırır. Koleksiyon üyeliği tarifin kendi alanında olduğundan ayrıca temizlik gerekmez.
+    const recipes = readData('recipes')
+    const target = recipes.find((r) => r.id === payload.recipeId)
+    if (!target) done(true, `ℹ️ \`${payload.recipeId}\` zaten galeride yok, değişiklik yapılmadı.`)
+    const bid = baseIngredientId(target.id)
+    const users = recipes.filter((r) => r.id !== target.id && r.ingredients.some((l) => l.ingredientId === bid))
+    if (users.length)
+      throw new Error(`"${target.title}" temel tarif olarak şu tariflerde kullanılıyor: ${users.map((r) => `${r.title} (\`${r.id}\`)`).join(', ')}. Önce bu tariflerden çıkarın ya da onları da kaldırın.`)
+    writeData('recipes', recipes.filter((r) => r.id !== target.id))
+    done(true, `🗑️ Tarif galeriden kaldırıldı: **${target.title}** (\`${target.id}\`). Site birkaç dakika içinde güncellenecek.`)
+  }
+
   if (payload.type === 'recipe-inline') {
     // Tarifin kendisi issue içinde (ör. hazırlanmış galeri tarifleri); yazar bilgisi tarifte verilir
     const raw = payload.recipe

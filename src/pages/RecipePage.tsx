@@ -26,7 +26,7 @@ import {
 } from 'lucide-react'
 import { slugify } from '../../shared/schema.js'
 import { toast, useCatalog, usePublicData, useUser } from '../lib/store'
-import { readGist, recipeFile, suggestionUrl, writeGistFiles } from '../lib/github'
+import { createSuggestionIssue, readGist, recipeFile, suggestionUrl, writeGistFiles } from '../lib/github'
 import { computeCost, formatMoney, scaleRecipe } from '../lib/calc'
 import { attributionLabel, cuisineLabel, formatDate, formatDuration, lineQuantity } from '../lib/describe'
 import { isComplete } from '../lib/tree'
@@ -167,6 +167,31 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
     }
   }
 
+  const gallery = usePublicData((s) => s.gallery)
+  /** Yönetici: galeriden kaldırma önerisi açar; Yönetim sayfasında onaylanınca Action siler */
+  const proposeDelete = async () => {
+    if (!auth) return
+    const bid = baseIngredientId(recipe.id)
+    const users = gallery.filter((r) => r.id !== recipe.id && r.ingredients.some((l) => l.ingredientId === bid))
+    if (users.length) {
+      toast('error', `Bu temel tarif şu tariflerde kullanılıyor: ${users.map((u) => u.title).join(', ')}. Önce onlardan çıkarın.`)
+      return
+    }
+    const reason = prompt(`"${recipe.title}" arşivden kaldırılsın mı?\n\nKaldırma önerisi açılır; Yönetim sayfasında onaylayınca silinir. Gerekçe (isteğe bağlı):`)
+    if (reason === null) return
+    setBusy(true)
+    try {
+      const r = reason.trim().slice(0, 300)
+      await createSuggestionIssue({ type: 'recipe-delete', recipeId: recipe.id, title: recipe.title, ...(r ? { reason: r } : {}) }, auth.token)
+      toast('success', 'Kaldırma önerisi açıldı. Yönetim sayfasında onaylayınca tarif silinecek.')
+      navigate('/yonetim')
+    } catch (e) {
+      toast('error', (e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const remove = () => {
     if (!confirm(`"${recipe.title}" silinsin mi?`)) return
     deleteRecipe(recipe.id)
@@ -249,6 +274,9 @@ function RecipeDetail({ recipe, source }: { recipe: Recipe; source: Source }) {
           )}
           <Button variant="secondary" icon={<Download size={16} />} onClick={() => setExporting(true)}>İndir</Button>
           {source === 'mine' && <Button variant="ghost" icon={<Trash2 size={16} />} onClick={remove} aria-label="Sil" />}
+          {source === 'gallery' && canEditGallery && (
+            <Button variant="ghost" className="text-red-600" icon={<Trash2 size={16} />} disabled={busy} onClick={proposeDelete}>Arşivden kaldır</Button>
+          )}
         </div>
       </header>
 
