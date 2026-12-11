@@ -3,6 +3,7 @@ import { Layout } from './components/Layout'
 import { HomePage, MyRecipesPage } from './pages/HomePage'
 import { RecipeRoute, SharedRecipeRoute } from './pages/RecipePage'
 import EditorPage from './pages/EditorPage'
+import ImportPage from './pages/ImportPage'
 import CatalogPage from './pages/CatalogPage'
 import SettingsPage from './pages/SettingsPage'
 import AdminPage from './pages/AdminPage'
@@ -28,6 +29,7 @@ const router = createHashRouter([
       { path: '/koleksiyon/:id', element: <CollectionPage /> },
       { path: '/gunluk', element: <LogPage /> },
       { path: '/yeni', element: <EditorPage /> },
+      { path: '/ice-aktar', element: <ImportPage /> },
       { path: '/duzenle/:id', element: <EditorPage key="edit" /> },
       { path: '/tarif/:id', element: <RecipeRoute /> },
       { path: '/paylasim/:gistId/:recipeId', element: <SharedRecipeRoute /> },
