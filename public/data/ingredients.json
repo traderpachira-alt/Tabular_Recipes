@@ -2496,5 +2496,55 @@
       "description": "Vinegar, distilled",
       "note": "En yakın karşılık: sade sirke (tatlandırılmamış)"
     }
+  },
+  {
+    "id": "kori",
+    "name": "Köri",
+    "category": "Baharat & Ot",
+    "defaultUnit": "g",
+    "nutrition": {
+      "kcal": 325,
+      "fat": 14,
+      "satFat": 1.65,
+      "carb": 55.8,
+      "sugar": 2.76,
+      "fiber": 53.2,
+      "protein": 14.3,
+      "sodium": 52,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170924,
+      "description": "Spices, curry powder"
+    }
+  },
+  {
+    "id": "panko",
+    "name": "Panko",
+    "category": "Tahıl & Un",
+    "defaultUnit": "paket",
+    "unitWeights": {
+      "paket": 200
+    },
+    "nutrition": {
+      "kcal": 395,
+      "fat": 5.3,
+      "satFat": 1.2,
+      "carb": 72,
+      "sugar": 6.2,
+      "fiber": 4.5,
+      "protein": 13.4,
+      "sodium": 732,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 174928,
+      "description": "Bread, crumbs, dry, grated, plain"
+    },
+    "aliases": [
+      "Japon Kırıntısı"
+    ]
   }
 ]
