@@ -2496,5 +2496,27 @@
       "description": "Vinegar, distilled",
       "note": "En yakın karşılık: sade sirke (tatlandırılmamış)"
     }
+  },
+  {
+    "id": "kori",
+    "name": "Köri",
+    "category": "Baharat & Ot",
+    "defaultUnit": "g",
+    "nutrition": {
+      "kcal": 325,
+      "fat": 14,
+      "satFat": 1.65,
+      "carb": 55.8,
+      "sugar": 2.76,
+      "fiber": 53.2,
+      "protein": 14.3,
+      "sodium": 52,
+      "cholesterol": 0
+    },
+    "nutritionSource": {
+      "db": "usda-fdc",
+      "fdcId": 170924,
+      "description": "Spices, curry powder"
+    }
   }
 ]
